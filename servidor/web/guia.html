@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia da API · Farol</title>
+<meta name="description" content="Como conversar com o servidor do Farol sem o aplicativo: ver se está no ar, fazer a primeira pergunta, continuar a conversa e receber a resposta frase por frase.">
+<meta name="theme-color" content="#0c0f13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 32 32%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient id=%22fa-t%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23262e3b%22/%3E%3Cstop offset=%221%22 stop-color=%22%2311161d%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22fa-b%22 cx=%2211%22 cy=%2216%22 r=%2213%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23f5c76b%22 stop-opacity=%22.26%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f5c76b%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22fa-l%22 x1=%225%22 y1=%229%22 x2=%2215%22 y2=%2223%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe9b8%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23f5c76b%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e3a03a%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22fa-f%22 x1=%2217%22 y1=%220%22 x2=%2226%22 y2=%220%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffdc94%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f0b24a%22 stop-opacity=%22.8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22url%28%23fa-t%29%22/%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22url%28%23fa-b%29%22/%3E%3Crect x=%22.3%22 y=%22.3%22 width=%2231.4%22 height=%2231.4%22 rx=%228.7%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.1%22 stroke-width=%22.6%22/%3E%3Cpath d=%22M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z%22 fill=%22url%28%23fa-l%29%22/%3E%3Cpath d=%22M11.2 12.1c-1.9.3-3.1 1.8-3.2 3.6%22 fill=%22none%22 stroke=%22%23fffaea%22 stroke-opacity=%22.8%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22url%28%23fa-f%29%22 stroke-width=%222.1%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M17.3 10.9 22.2 12.6%22/%3E%3Cpath d=%22M17.3 14.3 25.4 17.1%22/%3E%3Cpath d=%22M17.3 17.7 25.4 20.5%22/%3E%3Cpath d=%22M17.3 21.1 22.2 22.8%22/%3E%3C/g%3E%3C/svg%3E">
+<!--
+  Guia da API (14/12/2026). Escrito para quem nunca viu o servidor: cada passo
+  tem um comando para copiar e a resposta que ele devolveu de verdade, colada
+  da execução contra o servidor local nesse dia (índice de 791 trechos, sem
+  LLM). Os textos longos foram cortados com "..." e nada foi inventado.
+  O protocolo completo, com todas as regras, continua no README do servidor;
+  esta página é a porta de entrada, não a especificação.
+  Movimento: só a troca de mensagens do passo 6 se mexe, e só com
+  html[data-anim="on"] (mesma regra da landing).
+-->
+<script>
+  (function () {
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calmo) document.documentElement.setAttribute("data-anim", "on");
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/farol.css">
+<style>
+body{margin:0; background:var(--noite); color:var(--tinta); font:400 17px/1.65 var(--f); -webkit-font-smoothing:antialiased}
+a{color:var(--luz-texto)}
+.largura{width:min(1080px, 100% - 32px); margin-inline:auto}
+.barra{position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--noite) 80%, transparent);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--linha-suave)}
+.barra .largura{display:flex; align-items:center; gap:24px; height:64px}
+.marca{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--tinta); font:700 19px/1 var(--f)}
+.marca svg{width:28px; height:28px}
+.barra nav{margin-left:auto; display:flex; gap:20px}
+.barra nav a{color:var(--tinta-2); text-decoration:none; font-size:15px; font-weight:500}
+.barra nav a:hover{color:var(--tinta)}
+
+.cabeca{padding:64px 0 24px}
+h1{font:700 clamp(32px, 4vw, 48px)/1.1 var(--f); letter-spacing:-.015em; margin:0 0 16px}
+.lide{color:var(--tinta-2); font-size:19px; max-width:40em; margin:0}
+.antes{margin-top:24px; padding:16px 18px; border-radius:var(--raio-p); background:var(--casco); border:1px solid var(--linha-suave);
+  color:var(--tinta-2); font-size:15.5px; max-width:46em}
+.antes b{color:var(--tinta)}
+
+.corpo{display:grid; grid-template-columns:220px minmax(0,1fr); gap:56px; padding:32px 0 96px}
+.indice{position:sticky; top:96px; align-self:start; font-size:15px}
+.indice ol{list-style:none; margin:0; padding:0; display:grid; gap:2px; counter-reset:i}
+.indice a{display:flex; gap:10px; padding:7px 10px; border-radius:10px; color:var(--tinta-2); text-decoration:none; transition:background-color .2s, color .2s}
+.indice a::before{counter-increment:i; content:counter(i); color:var(--tinta-3); font-variant-numeric:tabular-nums; width:1ch}
+.indice a:hover{background:var(--casco); color:var(--tinta)}
+.indice a[aria-current="true"]{background:var(--casco-2); color:var(--tinta)}
+.indice a[aria-current="true"]::before{color:var(--luz)}
+
+.passo{padding:8px 0 48px; border-bottom:1px solid var(--linha-suave); margin-bottom:48px; scroll-margin-top:88px}
+.passo:last-child{border-bottom:0}
+.passo h2{font:600 26px/1.2 var(--f); letter-spacing:-.01em; margin:0 0 12px; display:flex; align-items:baseline; gap:12px}
+.passo h2 .n{font-size:15px; font-weight:600; color:var(--luz); background:var(--luz-fundo); border-radius:8px; padding:3px 9px; flex:none}
+.passo p{color:var(--tinta-2); margin:0 0 14px; max-width:44em}
+.passo p b, .passo li b{color:var(--tinta); font-weight:600}
+.passo ul{color:var(--tinta-2); padding-left:20px; margin:0 0 14px; max-width:44em}
+code{font:500 .92em/1 var(--f-codigo); background:var(--casco-2); padding:2px 6px; border-radius:6px; color:var(--tinta)}
+
+.bloco{position:relative; margin:0 0 16px; border-radius:var(--raio-p); background:#0a0d10; border:1px solid var(--linha-suave); overflow:hidden}
+.bloco .rotulo{display:flex; align-items:center; justify-content:space-between; padding:8px 12px 8px 16px; border-bottom:1px solid var(--linha-suave);
+  font-size:13px; color:var(--tinta-3)}
+.bloco pre{margin:0; padding:16px; overflow-x:auto; font:400 14px/1.6 var(--f-codigo); color:#e8e5de}
+.bloco pre .c{color:#7d796f}
+.bloco pre .s{color:#f5c76b}
+.bloco.saida{background:var(--casco)}
+.bloco.saida pre{color:var(--tinta-2)}
+.copiar{border:1px solid var(--linha); background:transparent; color:var(--tinta-2); font:500 13px/1 var(--f); padding:6px 10px; border-radius:8px; cursor:pointer;
+  transition:color .2s, border-color .2s, transform .15s var(--mola)}
+.copiar:hover{color:var(--tinta); border-color:var(--tinta-3)}
+.copiar:active{transform:scale(.95)}
+.copiar[data-ok]{color:var(--verde); border-color:var(--verde)}
+
+table{border-collapse:collapse; width:100%; font-size:15px; margin:0 0 16px}
+th, td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--linha-suave); vertical-align:top}
+th{color:var(--tinta-3); font-weight:500; font-size:13.5px}
+td{color:var(--tinta-2)}
+td:first-child{white-space:nowrap}
+
+/* a troca de mensagens do WebSocket, quadro a quadro */
+.troca{display:grid; gap:10px; margin:0 0 20px; padding:20px; border-radius:var(--raio); background:var(--casco); border:1px solid var(--linha-suave)}
+.troca .lado{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); font-size:13px; color:var(--tinta-3); margin-bottom:4px}
+.troca .lado span:last-child{text-align:right}
+.msg{max-width:78%; padding:10px 14px; border-radius:14px; font-size:14.5px; line-height:1.45}
+.msg code{background:transparent; padding:0; font-weight:600}
+.msg small{display:block; color:var(--tinta-3); font-size:13px; margin-top:2px}
+.msg.vai{justify-self:start; background:var(--casco-2); border-bottom-left-radius:4px}
+.msg.vem{justify-self:end; background:var(--luz-fundo); color:var(--luz-clara); border-bottom-right-radius:4px}
+.msg.vem small{color:color-mix(in srgb, var(--luz-clara) 65%, transparent)}
+html[data-anim="on"] .troca:not(.tocou) .msg{opacity:0; transform:translateY(8px)}
+html[data-anim="on"] .troca .msg{transition:opacity .45s var(--sai), transform .45s var(--sai); transition-delay:calc(var(--i) * 420ms)}
+.rever{justify-self:start; margin-top:6px}
+
+.erro-codigo{font:600 14px/1 var(--f-codigo); color:var(--aviso)}
+.rodape{border-top:1px solid var(--linha-suave); padding:28px 0 40px; color:var(--tinta-3); font-size:14px}
+.rodape a{color:var(--tinta-2)}
+
+@media (max-width: 860px){
+  .corpo{grid-template-columns:1fr; gap:24px}
+  .indice{position:static}
+  .indice ol{grid-auto-flow:column; grid-auto-columns:max-content; overflow-x:auto}
+  .barra nav a:not(:last-child){display:none}
+  .msg{max-width:92%}
+}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="largura">
+    <a class="marca" href="/" aria-label="Farol, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fa-t-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262e3b"/><stop offset="1" stop-color="#11161d"/></linearGradient><radialGradient id="fa-b-1" cx="11" cy="16" r="13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f5c76b" stop-opacity=".26"/><stop offset="1" stop-color="#f5c76b" stop-opacity="0"/></radialGradient><linearGradient id="fa-l-1" x1="5" y1="9" x2="15" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".5" stop-color="#f5c76b"/><stop offset="1" stop-color="#e3a03a"/></linearGradient><linearGradient id="fa-f-1" x1="17" y1="0" x2="26" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffdc94"/><stop offset="1" stop-color="#f0b24a" stop-opacity=".8"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#fa-t-1)"/><rect width="32" height="32" rx="9" fill="url(#fa-b-1)"/><rect x=".3" y=".3" width="31.4" height="31.4" rx="8.7" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width=".6"/><path d="M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z" fill="url(#fa-l-1)"/><path d="M11.2 12.1c-1.9.3-3.1 1.8-3.2 3.6" fill="none" stroke="#fffaea" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/><g fill="none" stroke="url(#fa-f-1)" stroke-width="2.1" stroke-linecap="round"><path d="M17.3 10.9 22.2 12.6"/><path d="M17.3 14.3 25.4 17.1"/><path d="M17.3 17.7 25.4 20.5"/><path d="M17.3 21.1 22.2 22.8"/></g></svg>
+      Farol
+    </a>
+    <nav aria-label="Páginas">
+      <a href="/">Início</a>
+      <a href="https://github.com/LeonardoPCavalcanti/farol-assistente-veicular/blob/main/servidor/README.md#protocolo-do-websocket-vers%C3%A3o-1">Protocolo completo</a>
+      <a href="https://github.com/LeonardoPCavalcanti/farol-assistente-veicular">Código</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="largura cabeca">
+    <h1>Guia da API</h1>
+    <p class="lide">O aplicativo é só um jeito de falar com o servidor do Farol. Este guia mostra como fazer o mesmo de um terminal, de um script ou de outro programa, em sete passos curtos.</p>
+    <p class="antes"><b>Antes de começar:</b> você precisa do servidor rodando (passo 1) e de um terminal. Os comandos usam <code>curl</code>, que já vem no Windows 10 e 11, no macOS e no Linux. No PowerShell, escreva <code>curl.exe</code> em vez de <code>curl</code>. As respostas mostradas são reais, copiadas do servidor rodando no meu computador; textos longos foram cortados com "...".</p>
+  </div>
+
+  <div class="largura corpo">
+    <nav class="indice" aria-label="Passos do guia">
+      <ol>
+        <li><a href="#ligar">Ligar o servidor</a></li>
+        <li><a href="#saude">Ver se está no ar</a></li>
+        <li><a href="#perguntar">Primeira pergunta</a></li>
+        <li><a href="#sessao">Continuar a conversa</a></li>
+        <li><a href="#token">De outro aparelho</a></li>
+        <li><a href="#ws">Resposta em tempo real</a></li>
+        <li><a href="#erros">Quando dá errado</a></li>
+      </ol>
+    </nav>
+
+    <div>
+      <section class="passo" id="ligar">
+        <h2><span class="n">1</span>Ligar o servidor</h2>
+        <p>O servidor é um programa Node.js (versão 22 ou mais nova). Na primeira vez, gere o índice do manual a partir do PDF, que não vem no repositório por ser da Volkswagen. Depois é só iniciar.</p>
+        <div class="bloco"><div class="rotulo"><span>terminal, dentro da pasta servidor</span><button class="copiar" type="button">Copiar</button></div>
+<pre>npm install
+<span class="c"># só na primeira vez: o PDF vai em dados/manual-polo-2019.pdf</span>
+npm run indexar
+npm start</pre></div>
+        <p>Quando aparecer a linha com a porta <code>8787</code>, ele está esperando perguntas. Deixe esse terminal aberto e use outro para os próximos passos.</p>
+      </section>
+
+      <section class="passo" id="saude">
+        <h2><span class="n">2</span>Ver se está no ar</h2>
+        <p>A rota <code>/saude</code> responde em JSON o que o servidor carregou. É a primeira coisa que o aplicativo pergunta ao conectar.</p>
+        <div class="bloco"><div class="rotulo"><span>comando</span><button class="copiar" type="button">Copiar</button></div>
+<pre>curl http://localhost:8787/saude</pre></div>
+        <div class="bloco saida"><div class="rotulo"><span>resposta</span></div>
+<pre>{"ok":true,"protocolo":1,"llm":null,"voz":"nenhum","busca":"lexical",
+ "trechos":791,"simbolos":35,"dominios":["simbolos","manual","conect2ai"]}</pre></div>
+        <p>O que olhar: <b>trechos</b> é quantos pedaços do manual estão no índice (zero quer dizer que falta o passo 1); <b>llm</b> é <code>null</code> quando não há modelo de linguagem configurado, e nesse caso as respostas do manual saem como trechos copiados dele; <b>protocolo</b> é a versão das mensagens do passo 6.</p>
+      </section>
+
+      <section class="passo" id="perguntar">
+        <h2><span class="n">3</span>Primeira pergunta</h2>
+        <p>A rota <code>/perguntar</code> recebe o texto em <code>?q=</code> e devolve a resposta inteira de uma vez. É o jeito mais simples de testar. No navegador, espaços viram <code>%20</code> sozinhos; no terminal, use aspas.</p>
+        <div class="bloco"><div class="rotulo"><span>comando</span><button class="copiar" type="button">Copiar</button></div>
+<pre>curl "http://localhost:8787/perguntar?q=o%20que%20significa%20a%20luz%20do%20oleo"</pre></div>
+        <div class="bloco saida"><div class="rotulo"><span>resposta (resumida)</span></div>
+<pre>{
+ "resposta": {
+  "texto": "Tem mais de uma luz assim no painel, e a cor muda o que ela quer dizer. Ela é amarela ou vermelha?",
+  "fonte": "pedido de descricao",
+  "confianca": 0.5
+ },
+ "dominio": "simbolos",
+ "id_sessao": "e80ada27-3b78-44e9-8bf3-c67986d44278",
+ "abriu_pendencia": true
+}</pre></div>
+        <p>Os campos que importam:</p>
+        <table>
+          <tr><th>campo</th><th>o que é</th></tr>
+          <tr><td><code>resposta.texto</code></td><td>o que o assistente falaria</td></tr>
+          <tr><td><code>resposta.fonte</code></td><td>de onde veio: a página do manual, ou o motivo quando não veio do manual</td></tr>
+          <tr><td><code>dominio</code></td><td>quem respondeu: <code>simbolos</code> (luzes do painel), <code>manual</code> ou <code>conect2ai</code> (dados da viagem)</td></tr>
+          <tr><td><code>id_sessao</code></td><td>a conversa a que esta pergunta pertence; serve no passo seguinte</td></tr>
+          <tr><td><code>abriu_pendencia</code></td><td><code>true</code> quando o assistente fez uma pergunta de volta e espera a resposta</td></tr>
+        </table>
+        <p>Aqui o óleo tem duas luzes, uma amarela e uma vermelha, e o assistente pergunta em vez de chutar.</p>
+      </section>
+
+      <section class="passo" id="sessao">
+        <h2><span class="n">4</span>Continuar a conversa</h2>
+        <p>Para responder à pergunta de volta, mande a próxima fala com o mesmo <code>?sessao=</code>. Sem ele, cada chamada é uma conversa nova e o servidor não lembra do que perguntou. O valor pode ser qualquer texto curto de letras, números e hífen.</p>
+        <div class="bloco"><div class="rotulo"><span>comandos</span><button class="copiar" type="button">Copiar</button></div>
+<pre>curl "http://localhost:8787/perguntar?sessao=teste-1&amp;q=o%20que%20significa%20a%20luz%20do%20oleo"
+curl "http://localhost:8787/perguntar?sessao=teste-1&amp;q=vermelha"</pre></div>
+        <div class="bloco saida"><div class="rotulo"><span>resposta da segunda chamada (resumida)</span></div>
+<pre>{
+ "resposta": {
+  "texto": "A luz vermelha que acendeu pode indicar que a pressão do óleo do motor está muito baixa. Depois de parar, desligue o motor e confira o óleo na vareta. ...",
+  "fonte": "manual, pagina 190",
+  "confianca": 0.912
+ },
+ "dominio": "simbolos",
+ "fechou_pendencia": true
+}</pre></div>
+        <p>Se a próxima fala for uma pergunta nova ("quem ganhou a copa?"), a pergunta de volta é descartada e a fala nova é tratada do zero.</p>
+      </section>
+
+      <section class="passo" id="token">
+        <h2><span class="n">5</span>De outro aparelho</h2>
+        <p>Do próprio computador tudo funciona sem senha. De outro aparelho na rede (o celular, outro computador), o servidor recusa com <span class="erro-codigo">401</span> até receber a chave. Ela fica no arquivo <code>.env</code> do servidor, que nunca vai para o Git:</p>
+        <div class="bloco"><div class="rotulo"><span>gerar uma chave e colocar no .env</span><button class="copiar" type="button">Copiar</button></div>
+<pre>node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"
+<span class="c"># no servidor/.env:  API_TOKEN=&lt;o valor gerado&gt;</span></pre></div>
+        <p>Depois de reiniciar o servidor, mande a chave no cabeçalho <code>Authorization</code>. Troque o endereço pelo IP do computador que roda o servidor.</p>
+        <div class="bloco"><div class="rotulo"><span>comando, de outro aparelho</span><button class="copiar" type="button">Copiar</button></div>
+<pre>curl -H "Authorization: Bearer SUA_CHAVE" http://192.168.0.10:8787/saude</pre></div>
+        <p>No aplicativo, a mesma chave vai na tela de ajustes. No navegador, a página <a href="/entrar">/entrar</a> troca a chave por um acesso de 12 horas.</p>
+      </section>
+
+      <section class="passo" id="ws">
+        <h2><span class="n">6</span>Resposta em tempo real</h2>
+        <p>O aplicativo não usa <code>/perguntar</code>. Ele abre uma conexão WebSocket em <code>/ws/dialogo</code> e recebe a resposta <b>frase por frase</b>, para começar a falar antes de o texto inteiro ficar pronto. Cada mensagem é um JSON com um campo <code>tipo</code>.</p>
+        <div class="troca" aria-label="Exemplo de troca de mensagens numa pergunta">
+          <div class="lado"><span>seu programa</span><span>servidor</span></div>
+          <div class="msg vai" style="--i:0"><code>pergunta</code><small>texto: "qual a calibragem do pneu", id_turno: "t1"</small></div>
+          <div class="msg vem" style="--i:1"><code>sessao</code><small>o id da conversa, só na primeira pergunta</small></div>
+          <div class="msg vem" style="--i:2"><code>parcial</code> seq 1<small>"Segundo o manual, na página 211: Uma pressão dos pneus inadequada ..."</small></div>
+          <div class="msg vem" style="--i:3"><code>parcial</code> seq 2<small>"A pressão dos pneus indicada na etiqueta é válida para um pneu frio."</small></div>
+          <div class="msg vem" style="--i:4"><code>resposta</code><small>o texto inteiro, com fonte e domínio</small></div>
+          <div class="msg vem" style="--i:5"><code>fim</code><small>o turno acabou, com os tempos medidos</small></div>
+          <button class="copiar rever" type="button" hidden>Ver de novo</button>
+        </div>
+        <p>Um programa mínimo, em Node.js 22 (salve como <code>pergunta.mjs</code> e rode <code>node pergunta.mjs</code>):</p>
+        <div class="bloco"><div class="rotulo"><span>pergunta.mjs</span><button class="copiar" type="button">Copiar</button></div>
+<pre>const ws = new WebSocket("ws://localhost:8787/ws/dialogo");
+
+ws.onopen = () =&gt; ws.send(JSON.stringify({
+  tipo: "pergunta",
+  texto: "qual a calibragem do pneu",
+  id_turno: "t1",
+}));
+
+ws.onmessage = (e) =&gt; {
+  const m = JSON.parse(e.data);
+  if (m.tipo === "parcial") console.log("frase:", m.texto);
+  if (m.tipo === "resposta") console.log("fonte:", m.fonte);
+  if (m.tipo === "fim") ws.close();
+};</pre></div>
+        <p>Para fazer várias perguntas na mesma conversa, guarde o <code>id_sessao</code> que chega na mensagem <code>sessao</code> e mande-o nas próximas perguntas. Para cortar uma resposta no meio, mande <code>{"tipo":"interromper","id_turno":"t1"}</code>. A lista completa de mensagens e regras está no <a href="https://github.com/LeonardoPCavalcanti/farol-assistente-veicular/blob/main/servidor/README.md#protocolo-do-websocket-vers%C3%A3o-1">README do servidor</a>.</p>
+      </section>
+
+      <section class="passo" id="erros">
+        <h2><span class="n">7</span>Quando dá errado</h2>
+        <table>
+          <tr><th>resposta</th><th>o que quer dizer</th><th>o que fazer</th></tr>
+          <tr><td><span class="erro-codigo">400</span></td><td>faltou <code>?q=</code>, ou a pergunta passou de 1.000 caracteres</td><td>confira a URL e as aspas no terminal</td></tr>
+          <tr><td><span class="erro-codigo">401</span></td><td>o pedido veio de outro aparelho sem a chave certa</td><td>veja o passo 5</td></tr>
+          <tr><td><span class="erro-codigo">404</span></td><td>a rota não existe</td><td>a resposta traz a lista de rotas que existem</td></tr>
+          <tr><td><span class="erro-codigo">429</span></td><td>chave errada 8 vezes em 15 minutos na página de entrada</td><td>espere a janela passar</td></tr>
+          <tr><td>conexão recusada</td><td>o servidor não está rodando, ou a porta é outra</td><td>volte ao passo 1; do celular, confira se os dois estão no mesmo Wi-Fi</td></tr>
+          <tr><td><code>trechos: 0</code></td><td>o índice do manual não foi gerado</td><td>rode <code>npm run indexar</code> com o PDF no lugar</td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="largura">Farol, trabalho de conclusão de curso de Leonardo Pessoa Cavalcanti, Engenharia de Computação, UFRN, 2026. <a href="/">Voltar ao início</a></div>
+</footer>
+
+<script>
+  // Copiar: pega o texto do <pre> do mesmo bloco, sem os comentários.
+  document.querySelectorAll(".bloco .copiar").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var pre = b.closest(".bloco").querySelector("pre");
+      var linhas = pre.innerText.split("\n").filter(function (l) { return !/^\s*#/.test(l); });
+      var texto = linhas.join("\n").trim();
+      var pronto = function () {
+        b.textContent = "Copiado"; b.setAttribute("data-ok", "");
+        setTimeout(function () { b.textContent = "Copiar"; b.removeAttribute("data-ok"); }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(pronto, function () {});
+      else {
+        var t = document.createElement("textarea"); t.value = texto; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); pronto(); } catch (e) {} t.remove();
+      }
+    });
+  });
+
+  // A troca de mensagens toca quando entra na tela, uma vez; o botão repete.
+  var troca = document.querySelector(".troca");
+  var rever = troca.querySelector(".rever");
+  if (document.documentElement.getAttribute("data-anim") === "on" && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es, obs) {
+      if (es[0].isIntersecting) { troca.classList.add("tocou"); obs.disconnect(); setTimeout(function () { rever.hidden = false; }, 2800); }
+    }, { threshold: .4 }).observe(troca);
+    rever.addEventListener("click", function () {
+      // Some de uma vez e volta a tocar; sem isso as mensagens sumiriam uma a uma.
+      var msgs = troca.querySelectorAll(".msg");
+      msgs.forEach(function (m) { m.style.transition = "none"; });
+      troca.classList.remove("tocou"); void troca.offsetWidth;
+      msgs.forEach(function (m) { m.style.transition = ""; });
+      requestAnimationFrame(function () { troca.classList.add("tocou"); });
+    });
+  }
+
+  // Índice: marca o passo que está na tela.
+  var links = document.querySelectorAll(".indice a");
+  if ("IntersectionObserver" in window) {
+    var marcar = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id ? "true" : "false"); });
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll(".passo").forEach(function (s) { marcar.observe(s); });
+  }
+</script>
+</body>
+</html>

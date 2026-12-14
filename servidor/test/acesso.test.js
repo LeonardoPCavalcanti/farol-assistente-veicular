@@ -69,7 +69,7 @@ test("servidor.js passa toda requisicao HTTP e todo handshake pela regra", async
   assert.deepEqual(antes, ['path.join(RAIZ, "web", ARQUIVOS_PUBLICOS[caminho])'], "arquivo servido antes da regra");
   const publicos = /const ARQUIVOS_PUBLICOS = (\{[^}]+\});/.exec(fonte);
   assert.ok(publicos, "falta a lista de arquivos publicos");
-  assert.deepEqual(Object.keys(JSON.parse(publicos[1])).sort(), ["/", "/cena.js", "/entrar", "/farol.css"], "arquivo publico a mais");
+  assert.deepEqual(Object.keys(JSON.parse(publicos[1])).sort(), ["/", "/cena.js", "/entrar", "/farol.css", "/guia", "/telas/alerta.webp", "/telas/luz-do-pneu.webp", "/telas/pergunta-de-volta.webp", "/telas/recusa.webp"], "arquivo publico a mais");
   assert.ok(regra < fonte.indexOf('servirArquivo(res, path.join(RAIZ, "web", "console.html"))'), "a regra precisa vir antes do console");
   assert.match(fonte, /const verifyClient = \(\{ req \}\) => permitido\(req, config\.tokenApi\);/);
   // Os dois WebSockets, o do dialogo e o do monitor, recusam no handshake.
@@ -119,8 +119,11 @@ test("so a landing e a entrada sao publicas", () => {
   assert.equal(rotaPublica("POST", "/sair"), true);
   assert.equal(rotaPublica("GET", "/farol.css"), true);
   assert.equal(rotaPublica("GET", "/cena.js"), true);
+  // 14/12: o guia da API e as telas do app nao mostram nada do servidor.
+  assert.equal(rotaPublica("GET", "/guia"), true);
+  assert.equal(rotaPublica("GET", "/telas/recusa.webp"), true);
   for (const [m, c] of [["POST", "/"], ["GET", "/console"], ["GET", "/monitor"], ["GET", "/saude"], ["GET", "/sair"],
-    ["POST", "/api/julgamentos"], ["GET", "/entrar/x"], ["POST", "/farol.css"], ["GET", "/farol.js"], ["POST", "/cena.js"], ["GET", "/cena.js/x"]]) assert.equal(rotaPublica(m, c), false, `${m} ${c}`);
+    ["POST", "/api/julgamentos"], ["GET", "/entrar/x"], ["POST", "/farol.css"], ["GET", "/farol.js"], ["POST", "/cena.js"], ["GET", "/cena.js/x"], ["POST", "/guia"], ["GET", "/telas/outra.webp"], ["GET", "/telas/../.env"]]) assert.equal(rotaPublica(m, c), false, `${m} ${c}`);
 });
 
 test("o limite de entrada bloqueia depois de 8 erros e solta quando a janela passa", () => {

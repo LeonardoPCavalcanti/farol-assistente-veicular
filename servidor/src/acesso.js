@@ -90,11 +90,16 @@ export function origemAceita(req) {
 }
 
 /** A landing e a entrada abrem sem credencial; o resto passa por permitido. */
+const ESTATICOS_ABERTOS = new Set(["/guia", "/telas/alerta.webp", "/telas/luz-do-pneu.webp", "/telas/pergunta-de-volta.webp", "/telas/recusa.webp"]);
+
 export function rotaPublica(metodo, caminho) {
   // farol.css e o sistema visual e cena.js desenha a pista da abertura e da
   // entrada: as duas paginas precisam deles antes de haver sessao, e nenhum
   // dos dois tem nada do servidor.
   if (caminho === "/farol.css" || caminho === "/cena.js") return metodo === "GET" || metodo === "HEAD";
+  // 14/12: o guia da API e as quatro telas do app que a landing mostra. Lista
+  // fechada: outro nome em /telas/ continua pedindo credencial.
+  if (ESTATICOS_ABERTOS.has(caminho)) return metodo === "GET" || metodo === "HEAD";
   if (caminho === "/" || caminho === "/entrar") return metodo === "GET" || metodo === "HEAD" || (caminho === "/entrar" && metodo === "POST");
   return caminho === "/sair" && metodo === "POST";
 }

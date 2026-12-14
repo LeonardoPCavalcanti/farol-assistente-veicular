@@ -40,7 +40,9 @@ achou, em vez de inventar.
 
 2. **Navegador.** Abra `http://localhost:8787`. A página inicial explica o
    projeto, e o console (`/console`) aceita perguntas digitadas e mostra qual
-   fonte respondeu.
+   fonte respondeu. Para falar com o servidor de um terminal ou de outro
+   programa, o guia em `http://localhost:8787/guia` mostra, passo a passo e
+   com respostas reais, as rotas HTTP e o WebSocket que o aplicativo usa.
 
 3. **Celular (opcional).** Instale o aplicativo (instruções em
    [`aplicativo/README.md`](aplicativo/README.md)), abra os ajustes, cole o

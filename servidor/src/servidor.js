@@ -188,6 +188,7 @@ const TIPOS = {
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".json": "application/json; charset=utf-8",
 };
 
@@ -254,7 +255,9 @@ function estadoDoServidor() {
 // Paginas que o navegador abre: sem credencial, vao para a entrada em vez de
 // um 401 em JSON, que para quem navega parece site quebrado.
 const PAGINAS = new Set(["/console", "/monitor", "/conferencia"]);
-const ARQUIVOS_PUBLICOS = { "/": "inicio.html", "/entrar": "entrar.html", "/farol.css": "farol.css", "/cena.js": "cena.js" };
+const ARQUIVOS_PUBLICOS = { "/": "inicio.html", "/entrar": "entrar.html", "/farol.css": "farol.css", "/cena.js": "cena.js", "/guia": "guia.html",
+  "/telas/alerta.webp": "telas/alerta.webp", "/telas/luz-do-pneu.webp": "telas/luz-do-pneu.webp",
+  "/telas/pergunta-de-volta.webp": "telas/pergunta-de-volta.webp", "/telas/recusa.webp": "telas/recusa.webp" };
 const limiteDeEntrada = criarLimiteDeEntrada();
 
 function json(res, status, corpo, cabecalhos = {}) {
