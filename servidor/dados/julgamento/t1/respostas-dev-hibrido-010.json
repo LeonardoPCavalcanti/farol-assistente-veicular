@@ -1,0 +1,2262 @@
+{
+ "formato": 1,
+ "conjunto": "dev",
+ "criado_em": "2026-10-28T01:35:20-03:00",
+ "llm": {
+  "provedor": "groq",
+  "modelo": "openai/gpt-oss-20b",
+  "raciocinio": "low",
+  "temperatura": 0,
+  "max_tokens": 400,
+  "limiar": 0.1,
+  "busca": "hibrido (multilingual-e5-small)"
+ },
+ "respostas": [
+  {
+   "id": "G001",
+   "pergunta": "acendeu uma luz amarela de pneu no painel",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz amarela que acendeu pode indicar que um ou mais pneus estão com pouco ar, ou que o sistema que vigia a calibragem está com defeito. Quando puder, pare em um lugar seguro e olhe os pneus. Com os pneus frios, calibre na pressão indicada na etiqueta do carro. Não deixe para depois: pneu com pouco ar esquenta e pode estourar.",
+   "fonte": "manual, pagina 204",
+   "confianca": 0.936,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 20,
+    "cor": "amarelo",
+    "imagem": "simbolos/sim-20.png",
+    "aparencia": "corte de um pneu murcho visto de frente, com ponto de exclamacao dentro e parenteses dos lados"
+   },
+   "candidatos": [
+    {
+     "id": 20,
+     "escore": 73.66
+    },
+    {
+     "id": 21,
+     "escore": 21.66
+    },
+    {
+     "id": 25,
+     "escore": 15.32
+    }
+   ],
+   "trechos": [],
+   "ms": 1,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:35:20-03:00"
+  },
+  {
+   "id": "G002",
+   "pergunta": "apareceu um simbolo amarelo que parece um pneu murcho com um ponto de exclamacao",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz amarela que acendeu pode indicar que um ou mais pneus estão com pouco ar, ou que o sistema que vigia a calibragem está com defeito. Quando puder, pare em um lugar seguro e olhe os pneus. Com os pneus frios, calibre na pressão indicada na etiqueta do carro. Não deixe para depois: pneu com pouco ar esquenta e pode estourar.",
+   "fonte": "manual, pagina 204",
+   "confianca": 0.961,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 20,
+    "cor": "amarelo",
+    "imagem": "simbolos/sim-20.png",
+    "aparencia": "corte de um pneu murcho visto de frente, com ponto de exclamacao dentro e parenteses dos lados"
+   },
+   "candidatos": [
+    {
+     "id": 20,
+     "escore": 122.66
+    },
+    {
+     "id": 19,
+     "escore": 32.4
+    },
+    {
+     "id": 25,
+     "escore": 22.81
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:35:40-03:00"
+  },
+  {
+   "id": "G003",
+   "pergunta": "tem uma luz acesa aqui, amarela, com cara de pneu. o que e",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz amarela que acendeu pode indicar que um ou mais pneus estão com pouco ar, ou que o sistema que vigia a calibragem está com defeito. Quando puder, pare em um lugar seguro e olhe os pneus. Com os pneus frios, calibre na pressão indicada na etiqueta do carro. Não deixe para depois: pneu com pouco ar esquenta e pode estourar.",
+   "fonte": "manual, pagina 204",
+   "confianca": 0.936,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 20,
+    "cor": "amarelo",
+    "imagem": "simbolos/sim-20.png",
+    "aparencia": "corte de um pneu murcho visto de frente, com ponto de exclamacao dentro e parenteses dos lados"
+   },
+   "candidatos": [
+    {
+     "id": 20,
+     "escore": 73.66
+    },
+    {
+     "id": 21,
+     "escore": 21.66
+    },
+    {
+     "id": 25,
+     "escore": 15.32
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:36:00-03:00"
+  },
+  {
+   "id": "G004",
+   "pergunta": "acendeu uma luz vermelha que parece uma lata de oleo",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que a pressão do óleo do motor está muito baixa. Depois de parar, desligue o motor e confira o óleo na vareta. Se estiver baixo, complete. Se o óleo estiver no nível certo e a luz continuar acesa, não siga viagem nem deixe o motor ligado, porque ele pode estragar. Procure uma concessionária ou oficina especializada imediatamente.",
+   "fonte": "manual, pagina 190",
+   "confianca": 0.945,
+   "ambiguo": false,
+   "alerta": "O manual marca esta luz como Nao prosseguir. Pare em local seguro.",
+   "simbolo": {
+    "id": 5,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-05.png",
+    "aparencia": "galheteiro de oleo, parecido com uma lata de bico comprido, pingando uma gota"
+   },
+   "candidatos": [
+    {
+     "id": 5,
+     "escore": 86.66
+    },
+    {
+     "id": 23,
+     "escore": 8.94
+    },
+    {
+     "id": 30,
+     "escore": 2.28
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:36:20-03:00"
+  },
+  {
+   "id": "G005",
+   "pergunta": "tem um simbolo vermelho de oleo aceso no painel",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que a pressão do óleo do motor está muito baixa. Depois de parar, desligue o motor e confira o óleo na vareta. Se estiver baixo, complete. Se o óleo estiver no nível certo e a luz continuar acesa, não siga viagem nem deixe o motor ligado, porque ele pode estragar. Procure uma concessionária ou oficina especializada imediatamente.",
+   "fonte": "manual, pagina 190",
+   "confianca": 0.912,
+   "ambiguo": false,
+   "alerta": "O manual marca esta luz como Nao prosseguir. Pare em local seguro.",
+   "simbolo": {
+    "id": 5,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-05.png",
+    "aparencia": "galheteiro de oleo, parecido com uma lata de bico comprido, pingando uma gota"
+   },
+   "candidatos": [
+    {
+     "id": 5,
+     "escore": 51.99
+    },
+    {
+     "id": 23,
+     "escore": 8
+    },
+    {
+     "id": 1,
+     "escore": 6.89
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:36:40-03:00"
+  },
+  {
+   "id": "G006",
+   "pergunta": "apareceu uma luzinha vermelha com desenho de regador de oleo",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que a pressão do óleo do motor está muito baixa. Depois de parar, desligue o motor e confira o óleo na vareta. Se estiver baixo, complete. Se o óleo estiver no nível certo e a luz continuar acesa, não siga viagem nem deixe o motor ligado, porque ele pode estragar. Procure uma concessionária ou oficina especializada imediatamente.",
+   "fonte": "manual, pagina 190",
+   "confianca": 0.931,
+   "ambiguo": false,
+   "alerta": "O manual marca esta luz como Nao prosseguir. Pare em local seguro.",
+   "simbolo": {
+    "id": 5,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-05.png",
+    "aparencia": "galheteiro de oleo, parecido com uma lata de bico comprido, pingando uma gota"
+   },
+   "candidatos": [
+    {
+     "id": 5,
+     "escore": 67.32
+    },
+    {
+     "id": 23,
+     "escore": 7.72
+    },
+    {
+     "id": 16,
+     "escore": 1.22
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:37:00-03:00"
+  },
+  {
+   "id": "G010",
+   "pergunta": "acendeu uma luz vermelha de temperatura",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que o motor está quente demais, ou que está faltando água no reservatório do radiador. Depois de parar, desligue o motor e espere ele esfriar até o ponteiro da temperatura voltar ao normal. Não abra o capô se estiver saindo vapor, e nunca abra a tampa do reservatório com o motor quente, porque o líquido pode espirrar e queimar. Com o motor frio, confira o nível. Se o nível estiver certo e a luz continuar acesa, procure uma concessionária ou oficina especializada.",
+   "fonte": "manual, pagina 194",
+   "confianca": 0.754,
+   "ambiguo": false,
+   "alerta": "O manual marca esta luz como Nao prosseguir. Pare em local seguro.",
+   "simbolo": {
+    "id": 4,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-04.png",
+    "aparencia": "termometro mergulhado em ondas de agua"
+   },
+   "candidatos": [
+    {
+     "id": 4,
+     "escore": 15.35
+    },
+    {
+     "id": 30,
+     "escore": 2.28
+    },
+    {
+     "id": 1,
+     "escore": 1.56
+    }
+   ],
+   "trechos": [],
+   "ms": 1,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:37:20-03:00"
+  },
+  {
+   "id": "G011",
+   "pergunta": "apareceu um simbolo vermelho que parece um termometro na agua",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que o motor está quente demais, ou que está faltando água no reservatório do radiador. Depois de parar, desligue o motor e espere ele esfriar até o ponteiro da temperatura voltar ao normal. Não abra o capô se estiver saindo vapor, e nunca abra a tampa do reservatório com o motor quente, porque o líquido pode espirrar e queimar. Com o motor frio, confira o nível. Se o nível estiver certo e a luz continuar acesa, procure uma concessionária ou oficina especializada.",
+   "fonte": "manual, pagina 194",
+   "confianca": 0.942,
+   "ambiguo": false,
+   "alerta": "O manual marca esta luz como Nao prosseguir. Pare em local seguro.",
+   "simbolo": {
+    "id": 4,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-04.png",
+    "aparencia": "termometro mergulhado em ondas de agua"
+   },
+   "candidatos": [
+    {
+     "id": 4,
+     "escore": 81.71
+    },
+    {
+     "id": 1,
+     "escore": 6.89
+    },
+    {
+     "id": 28,
+     "escore": 2.39
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:37:40-03:00"
+  },
+  {
+   "id": "G012",
+   "pergunta": "tem uma luz vermelha acesa com desenho de termometro",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que o motor está quente demais, ou que está faltando água no reservatório do radiador. Depois de parar, desligue o motor e espere ele esfriar até o ponteiro da temperatura voltar ao normal. Não abra o capô se estiver saindo vapor, e nunca abra a tampa do reservatório com o motor quente, porque o líquido pode espirrar e queimar. Com o motor frio, confira o nível. Se o nível estiver certo e a luz continuar acesa, procure uma concessionária ou oficina especializada.",
+   "fonte": "manual, pagina 194",
+   "confianca": 0.891,
+   "ambiguo": false,
+   "alerta": "O manual marca esta luz como Nao prosseguir. Pare em local seguro.",
+   "simbolo": {
+    "id": 4,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-04.png",
+    "aparencia": "termometro mergulhado em ondas de agua"
+   },
+   "candidatos": [
+    {
+     "id": 4,
+     "escore": 40.86
+    },
+    {
+     "id": 30,
+     "escore": 2.28
+    },
+    {
+     "id": 1,
+     "escore": 1.56
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:38:00-03:00"
+  },
+  {
+   "id": "G013",
+   "pergunta": "acendeu uma luz vermelha de bateria",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que a bateria não está sendo carregada enquanto o carro anda, por defeito no alternador, que é a peça que gera energia. Desligue o que não for necessário, como rádio e ar-condicionado, para poupar a bateria, e procure uma concessionária ou oficina especializada para verificar a parte elétrica.",
+   "fonte": "manual, pagina 200",
+   "confianca": 0.812,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 8,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-08.png",
+    "aparencia": "bateria retangular deitada, com os sinais de mais e menos em cima"
+   },
+   "candidatos": [
+    {
+     "id": 8,
+     "escore": 21.66
+    },
+    {
+     "id": 33,
+     "escore": 3.66
+    },
+    {
+     "id": 30,
+     "escore": 2.28
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:38:20-03:00"
+  },
+  {
+   "id": "G014",
+   "pergunta": "apareceu o simbolo vermelho de uma bateria no painel",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que a bateria não está sendo carregada enquanto o carro anda, por defeito no alternador, que é a peça que gera energia. Desligue o que não for necessário, como rádio e ar-condicionado, para poupar a bateria, e procure uma concessionária ou oficina especializada para verificar a parte elétrica.",
+   "fonte": "manual, pagina 200",
+   "confianca": 0.812,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 8,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-08.png",
+    "aparencia": "bateria retangular deitada, com os sinais de mais e menos em cima"
+   },
+   "candidatos": [
+    {
+     "id": 8,
+     "escore": 21.66
+    },
+    {
+     "id": 1,
+     "escore": 6.89
+    },
+    {
+     "id": 33,
+     "escore": 3.66
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:38:40-03:00"
+  },
+  {
+   "id": "G015",
+   "pergunta": "tem uma luz vermelha quadrada com sinal de mais e menos",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que a bateria não está sendo carregada enquanto o carro anda, por defeito no alternador, que é a peça que gera energia. Desligue o que não for necessário, como rádio e ar-condicionado, para poupar a bateria, e procure uma concessionária ou oficina especializada para verificar a parte elétrica.",
+   "fonte": "manual, pagina 200",
+   "confianca": 0.938,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 8,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-08.png",
+    "aparencia": "bateria retangular deitada, com os sinais de mais e menos em cima"
+   },
+   "candidatos": [
+    {
+     "id": 8,
+     "escore": 75.52
+    },
+    {
+     "id": 10,
+     "escore": 4.33
+    },
+    {
+     "id": 30,
+     "escore": 2.76
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:39:00-03:00"
+  },
+  {
+   "id": "G019",
+   "pergunta": "acendeu uma luz vermelha com a letra P dentro de um circulo",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "Pode ser uma de duas luzes. Uma tem o desenho de letra P dentro de um circulo, com parenteses dos dois lados. A outra, de ponto de exclamacao dentro de um circulo, com parenteses dos dois lados. Qual das duas se parece com a que você está vendo?",
+   "fonte": "manual, pagina 129",
+   "confianca": 0.696,
+   "ambiguo": true,
+   "alerta": "O manual marca esta luz como Nao prosseguir. Pare em local seguro.",
+   "simbolo": {
+    "id": 2,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-02.png",
+    "aparencia": "letra P dentro de um circulo, com parenteses dos dois lados"
+   },
+   "candidatos": [
+    {
+     "id": 2,
+     "escore": 64.52
+    },
+    {
+     "id": 3,
+     "escore": 49.41
+    },
+    {
+     "id": 1,
+     "escore": 3.58
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:39:20-03:00"
+  },
+  {
+   "id": "G020",
+   "pergunta": "acendeu uma luz vermelha de freio",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz vermelha que acendeu pode indicar que o freio de mão está puxado. Confira se a alavanca do freio de mão, entre os bancos da frente, está abaixada até o fim. Para soltar, puxe a alavanca um pouco para cima, aperte o botão da ponta e abaixe tudo. Andar com o freio de mão um pouco puxado esquenta e gasta o freio.",
+   "fonte": "manual, pagina 129",
+   "confianca": 0.83,
+   "ambiguo": false,
+   "alerta": "O manual marca esta luz como Nao prosseguir. Pare em local seguro.",
+   "simbolo": {
+    "id": 2,
+    "cor": "vermelho",
+    "imagem": "simbolos/sim-02.png",
+    "aparencia": "letra P dentro de um circulo, com parenteses dos dois lados"
+   },
+   "candidatos": [
+    {
+     "id": 2,
+     "escore": 24.33
+    },
+    {
+     "id": 3,
+     "escore": 17.38
+    },
+    {
+     "id": 30,
+     "escore": 2.28
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:39:40-03:00"
+  },
+  {
+   "id": "G022",
+   "pergunta": "acendeu uma luz amarela de carro derrapando",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "Pode ser uma de duas luzes. Uma tem o desenho de carro visto de tras com dois rastros curvos de derrapagem embaixo. A outra, de carro derrapando com a palavra OFF escrita embaixo. Qual das duas se parece com a que você está vendo?",
+   "fonte": "manual, pagina 134",
+   "confianca": 0.668,
+   "ambiguo": true,
+   "alerta": null,
+   "simbolo": {
+    "id": 12,
+    "cor": "amarelo",
+    "imagem": "simbolos/sim-12.png",
+    "aparencia": "carro visto de tras com dois rastros curvos de derrapagem embaixo"
+   },
+   "candidatos": [
+    {
+     "id": 12,
+     "escore": 40.8
+    },
+    {
+     "id": 13,
+     "escore": 39.04
+    },
+    {
+     "id": 25,
+     "escore": 15.32
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:40:00-03:00"
+  },
+  {
+   "id": "G023",
+   "pergunta": "apareceu uma luz amarela escrito EPC",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz amarela que acendeu pode indicar que há um defeito no controle eletrônico do motor, o sistema que comanda a aceleração. O motor precisa ser verificado imediatamente por uma concessionária ou oficina especializada. Se o carro perder força ou começar a falhar, diminua a velocidade.",
+   "fonte": "manual, pagina 160",
+   "confianca": 0.931,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 18,
+    "cor": "amarelo",
+    "imagem": "simbolos/sim-18.png",
+    "aparencia": "as tres letras EPC escritas, sem nenhum desenho"
+   },
+   "candidatos": [
+    {
+     "id": 18,
+     "escore": 67.69
+    },
+    {
+     "id": 25,
+     "escore": 15.32
+    },
+    {
+     "id": 14,
+     "escore": 11.51
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:40:20-03:00"
+  },
+  {
+   "id": "G025",
+   "pergunta": "acendeu uma luz amarela de oleo",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz amarela que acendeu pode indicar que o óleo do motor está baixo. Se a luz estiver piscando, o sistema de óleo está com defeito. Se estiver acesa direto, pare em um lugar seguro, desligue o motor e confira o óleo na vareta. Se estiver piscando, procure uma concessionária ou oficina especializada imediatamente.",
+   "fonte": "manual, pagina 190",
+   "confianca": 0.943,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 23,
+    "cor": "amarelo",
+    "imagem": "simbolos/sim-23.png",
+    "aparencia": "galheteiro de oleo com ondas embaixo, indicando nivel"
+   },
+   "candidatos": [
+    {
+     "id": 23,
+     "escore": 82.32
+    },
+    {
+     "id": 25,
+     "escore": 15.32
+    },
+    {
+     "id": 15,
+     "escore": 10.43
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:40:40-03:00"
+  },
+  {
+   "id": "G026",
+   "pergunta": "acendeu uma luz amarela de airbag",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz amarela que acendeu pode indicar que o airbag ou o sistema que estica os cintos numa batida está com defeito. Procure uma concessionária Volkswagen e peça para verificar imediatamente, porque numa batida o airbag pode não funcionar direito. Enquanto isso, não coloque cadeirinha de criança no banco da frente.",
+   "fonte": "manual, pagina 45",
+   "confianca": 0.803,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 24,
+    "cor": "amarelo",
+    "imagem": "simbolos/sim-24.png",
+    "aparencia": "pessoa sentada de perfil com uma bolsa redonda inflada a sua frente"
+   },
+   "candidatos": [
+    {
+     "id": 24,
+     "escore": 20.43
+    },
+    {
+     "id": 25,
+     "escore": 15.32
+    },
+    {
+     "id": 15,
+     "escore": 10.43
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:41:00-03:00"
+  },
+  {
+   "id": "G028",
+   "pergunta": "acendeu uma luz azul no painel",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz azul que acendeu pode indicar que o farol alto está ligado. Não é defeito, é só o aviso de que o farol alto está aceso.",
+   "fonte": "manual, pagina 87",
+   "confianca": 0.917,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 30,
+    "cor": "azul",
+    "imagem": "simbolos/sim-30.png",
+    "aparencia": "farol visto de lado com raios retos saindo na horizontal"
+   },
+   "candidatos": [
+    {
+     "id": 30,
+     "escore": 54.97
+    },
+    {
+     "id": 15,
+     "escore": 0.98
+    },
+    {
+     "id": 1,
+     "escore": 0.15
+    }
+   ],
+   "trechos": [],
+   "ms": 0,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:41:20-03:00"
+  },
+  {
+   "id": "G029",
+   "pergunta": "apareceu um simbolo de chave inglesa no painel",
+   "conjunto": "dev",
+   "obtido": "simbolos",
+   "texto": "A luz branca que acendeu pode indicar que a revisão do carro está chegando ou já venceu. Não é urgente. Marque a revisão numa concessionária ou oficina.",
+   "fonte": "manual, pagina 27",
+   "confianca": 0.92,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": {
+    "id": 32,
+    "cor": "branco",
+    "imagem": "simbolos/sim-32.png",
+    "aparencia": "chave de boca, chave inglesa"
+   },
+   "candidatos": [
+    {
+     "id": 32,
+     "escore": 57.45
+    },
+    {
+     "id": 28,
+     "escore": 15.96
+    }
+   ],
+   "trechos": [],
+   "ms": 1,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:41:40-03:00"
+  },
+  {
+   "id": "G031",
+   "pergunta": "qual a pressao certa dos pneus do meu carro",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 23,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:42:00-03:00"
+  },
+  {
+   "id": "G032",
+   "pergunta": "onde eu vejo a calibragem dos pneus",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "A calibragem dos pneus pode ser vista na etiqueta adesiva na porta do tanque de combustível, na página 210 do manual. Também é indicado na página 211, onde mostra as pressões corretas para cada condição de carga.",
+   "fonte": "manual, pagina 211 e 204",
+   "confianca": 0.327,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p211-652",
+     "pagina": 211,
+     "escore": 0.03279569892473118,
+     "texto": "são dos pneus\nVerificar a pressão dos pneus somente se os\npneus tiverem rodado não mais que alguns quilômetros e em baixa velocidade nas últimas 3 horas.\n– Verificar a pressão dos pneus pelo menos uma\nvez a cada 15 dias e, adicionalmente, antes de\nqualquer condução mais longa.\n– Verificar a pressão apenas com os pneus frios.\nA pressão indicada para os pneus é válida para\num pneu frio . A pressão dos pneus é mais alta\nem pneus quentes que em pneus frios. Por esse motivo, nunca solte o ar de pneus quentes\npara ajustar sua pressão.\n– Adequar a pressão dos pneus sempre à condi-\n3\nção de carga do veículo → Fig. 159 .\n– Após adequar a pressão dos pneus, atentar para a recolocação das tampas das válvulas e seguir as informações sobre o sistema de controle dos pneus → Página 204.\n– Calibrar os pneus sempre com as pressões indicadas na etiqueta. Nunca exceder a pressão\nmáxima dos pneus que está indicada no flanco\ndos pneus.\n192.5B1.POL.66\nATENÇÃO\nUma pressão dos pneus muito baixa ou muito"
+    },
+    {
+     "id": "p204-626",
+     "pagina": 204,
+     "escore": 0.031818181818181815,
+     "texto": "el em um local seguro a todos os passageiros do veículo\ne aos demais condutores.\nNOTA\ngaste do pneu.\nObservar sempre as luzes de controle acesas e as\nmensagens de texto para evitar danos no veículo.\n\nexpandir um pouco e, assim, pode ser emitido um\núnico alerta de pressão dos pneus.\n204 Manual de instruções\nIntrodução ao tema\nO sistema de controle dos pneus alerta o\ncondutor quanto à pressão muito baixa\ndos pneus.\nATENÇÃO\nVerificar regularmente a pressão dos pneus e\nmanter sempre o valor indicado para a pressão dos pneus → Página 210. Se a pressão do\npneu for muito baixa, o pneu pode se aquecer tanto que a banda de rodagem pode se\nsoltar e o pneu estourar.\nCom os pneus frios calibrar sempre a pressão, conforme indicado na etiqueta adesiva\n→ Página 210.\nVerificar regularmente a pressão com o pneu\nfrio. Se necessário, calibrar os pneus montados no carro a frio de acordo com os dados\nindicados na etiqueta → Página 210.\nVerificar os pneus regularmente, procurando\nsinais de desgaste e de danos.\nNunca exceder a velocidade máxima e a capacidade de carga permitidas para os pneus\nmontados."
+    },
+    {
+     "id": "p211-651",
+     "pagina": 211,
+     "escore": 0.031099324975891997,
+     "texto": "3\nPressão dos pneus com carregamento total.\n4 Pressão dos pneus para a roda de emergência.\nA etiqueta adesiva indica apenas a pressão correta para os pneus liberados e se encontra na parte\ninterna da portinhola do tanque de combustível\n→ Fig. 160.\nDependendo da versão do veículo, a aparência da\netiqueta pode variar. Podem estar contidos tamanhos adicionais de pneus → Página 215.\nUma pressão dos pneus muito baixa ou muito alta encurta a vida útil dos pneus e tem efeitos\ndesfavoráveis sobre o comportamento de direção\ndo veículo → . A pressão correta dos pneus é\nespecialmente importante, principalmente em\nalta velocidade . Uma pressão dos pneus inadequada leva a um desgaste elevado do pneu ou\naté ao estouro do pneu.\nA pressão dos pneus indicada na etiqueta é válida\npara um pneu frio . A pressão dos pneus é mais\nalta em pneus quentes do que em pneus frios.\nVerificar a pressão dos pneus\nVerificar a pressão dos pneus somente se os\npneus tiverem rodado não mais que alguns quilômetros e em baixa velocidade nas últimas 3 horas.\n– Verificar a pressão dos pneus pelo menos uma"
+    },
+    {
+     "id": "p205-628",
+     "pagina": 205,
+     "escore": 0.02819138376017471,
+     "texto": "Substituir pneus velhos somente por pneus\nliberados pela Volkswagen para o respectivo\nmodelo de veículo.\nNão confiar apenas no sistema de controle\ndos pneus. Verificar regularmente os pneus\npara se assegurar de que a pressão dos pneus está correta e de que os pneus não têm sinal de danos, como, por exemplo, furos, cortes, rachaduras ou bolhas. Remover corpos estranhos do perfil do pneu antes que eles penetrem no interior\ndo pneu.\nIndicador de controle dos pneus\n Observe no início desse capítulo na página 204.\nDescrição de funcionamento\nO indicador de controle dos pneus compara, com\na ajuda dos sensores do ABS, a rotação e, consequentemente, o diâmetro de rolamento de cada\numa das rodas, entre outras coisas.\nO diâmetro de rolamento do pneu pode se\nalterar:\n– Se a pressão dos pneus tiver sido alterada.\n– Se a pressão dos pneus estiver muito baixa.\n– Se o pneu tiver danos estruturais.\n– Se o veículo estiver carregado em apenas um\ndos lados.\n– Se uma roda de emergência estiver montada.\n– Se uma roda por eixo tiver sido trocada.\nO indicador de controle dos pneus  poderá ser"
+    }
+   ],
+   "ms": 839,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:42:21-03:00"
+  },
+  {
+   "id": "G034",
+   "pergunta": "como vejo o nivel do oleo",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Para ver o nível do óleo, desligue o motor, retire a vareta de medição, limpe-a, reinsira até o fim, retire novamente e leia o nível na vareta. Se estiver abaixo da marca mínima, reabasteça com óleo recomendado.",
+   "fonte": "manual, pagina 194 e 193",
+   "confianca": 0.172,
+   "ambiguo": false,
+   "alerta": "O manual marca este caso como Nao prosseguir. Pare em local seguro.",
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p194-588",
+     "pagina": 194,
+     "escore": 0.03279569892473118,
+     "texto": "o sistema de arrefecimento\nse necessário, reabastecer com óleo do\ndo motor se não estiver familiarizado com os\nmotor → Página 192. Se a luz de advertênprocedimentos necessários e se tiver à disposição\ncia permanecer acesa e o nível de óleo essomente ferramentas, equipamentos e fluidos\ntiver adequado, não seguir viagem nem\ninapropriados\nmanter o motor em funcionamento. Isso\nos trabalhos sejam realizados por uma empresa\npode resultar em danos ao motor. Procurar\nespecializada. Para isso, a Volkswagen recomenuma Concessionária Volkswagen ou uma\nda as Concessionárias Volkswagen.\nempresa especializada imediatamente.\n194 Manual de instruções\nReabastecer óleo do motor. Nível do óleo do\n\nmotor muito baixo. Desligar o motor. Verificar o nível do óleo do motor\n→ Página 192.\n\nVerificar o nível do óleo. Nível do óleo do mo-\n\ntor muito baixo. Desligar o motor. Verificar o nível do óleo do motor → Página 192.\nAceso: nível de óleo do motor muito bai-\n\nxo. Desligar o motor. Verificar o nível do\nóleo do motor → Página 192.\nPiscando: sistema de óleo do motor avari-\n"
+    },
+    {
+     "id": "p194-589",
+     "pagina": 194,
+     "escore": 0.03278688524590164,
+     "texto": "car o nível do óleo do motor → Página 192.\nAceso: nível de óleo do motor muito bai-\n\nxo. Desligar o motor. Verificar o nível do\nóleo do motor → Página 192.\nPiscando: sistema de óleo do motor avari-\n\nado. Procurar uma Concessionária\nVolkswagen ou uma empresa especializada\nimediatamente.\nATENÇÃO\nNunca ignorar as luzes de advertência e as\nmensagens de texto.\nParar o veículo assim que possível em um local seguro a todos os passageiros do veículo\ne aos demais condutores.\nA luz de advertência da pressão do óleo \nnão é um indicador do nível do óleo do mo-\n\nIntrodução ao tema\n→ ! Nesse caso, deixar que todos\n"
+    },
+    {
+     "id": "p193-583",
+     "pagina": 193,
+     "escore": 0.031754032258064516,
+     "texto": "m. Se houver uma marca na\nvareta de medição do óleo, essa marca deve\nse ajustar à ranhura correspondente da extremidade superior do tubo-guia na introdução.\n7. Retirar novamente a vareta de medição do\nóleo e ler o nível do óleo do motor na vareta\nde medição → Fig. 151 da seguinte maneira:\nA : não completar o óleo → . Continuar\ncom a etapa 15.\nB : nível do óleo correto. O óleo pode ser\ncompletado (aproximadamente 0,5 l). Continuar com a etapa 8 ou 15.\nC : completar obrigatoriamente com óleo\nrecomendado mantendo o nível dentro da\nB\nregião . Continuar com a etapa 8.\n8. Após a leitura do nível do óleo do motor, introduzir a vareta de medição do óleo de maneira correta no tubo-guia até o fim.\n9. Desrosquear a tampa do bocal de enchimento de óleo do motor → Fig. 152.\n10. Reabastecer somente com óleo do motor expressamente liberado pela Volkswagen gradualmente em pequenas quantidades (não\nmais que 0,5 l).\n192.5B1.POL.66\n11. Para evitar encher demais, é necessário esperar aproximadamente um minuto após cada\nreabastecimento, para que o óleo do motor\nescorra para o cárter até a marca da vareta"
+    },
+    {
+     "id": "p192-580",
+     "pagina": 192,
+     "escore": 0.030798389007344232,
+     "texto": "ruas e vias, rios ou afluentes, para não poluir o meio ambiente.\n● Para escoar totalmente o óleo usado, utilize\num recipiente apropriado e com capacidade\nsuficiente para recolher a totalidade de óleo\npresente no motor, ver → Página 251.\n\nConsumo de óleo do motor\n Observe no início desse capítulo na página 190.\nO consumo de óleo do motor pode variar de motor para motor e sofrer alterações ao longo da vi- Fig. 152\nabertura para enchimento de óleo do motor.\nda útil do motor.\nDependendo da forma de condução e das condi-\nLegenda para\nções de uso, o consumo de óleo pode chegar até\n0,5 l em 1.000 km – nos primeiros 5.000 quilô- A\nmetros em veículos novos. Por isso, o nível do\nB\nóleo do motor deve ser verificado em intervalos\nC\nregulares – de preferência a cada abastecimento\nou antes de viagens longas.\nEm caso de alta demanda do motor, o nível do\nóleo do motor deve estar o mais próximo possível\nda área → Fig. 151 A – sem ultrapassar, como,\npor exemplo, em longas conduções em estrada\ndurante o verão ou durante travessias de montanhas. \n192 Manual de instruções"
+    }
+   ],
+   "ms": 669,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:42:41-03:00"
+  },
+  {
+   "id": "G035",
+   "pergunta": "posso misturar gasolina com etanol",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Sim, o Polo 2019 pode usar gasolina e etanol em qualquer proporção. Ele foi projetado como motor TotalFlex para isso.",
+   "fonte": "manual, pagina 159 e 158",
+   "confianca": 0.21,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p159-481",
+     "pagina": 159,
+     "escore": 0.03306010928961749,
+     "texto": "Abastecer com gasolina ou etanol\n Observe e no início desse capítulo na\npágina 157.\nFig. 123 Portinhola do tanque de combustível aberta com a tampa do tanque de combustível pendurada.\nAntes de abastecer, desligar sempre o motor, a\nignição e o telefone móvel e, mantê-los desligados durante o abastecimento.\nOs veículos com motor TOTALFLEX foram desenvolvidos para utilizar tanto gasolina como etanol\nem qualquer proporção .\nVeja a capacidade do tanque de combustível na\n→ Página 251.\nAbrir a tampa do tanque de combustível\n– Destravar o veículo com a chave do veículo ou\n\npressionar o botão do travamento central\nna porta do condutor para destravar o veículo\npor dentro → Página 66.\n– Na parte traseira da portinhola do tanque,\npressionar e rebater a portinhola do tanque\npara fora.\n– Remover a tampa do tanque girando-a no sentido anti-horário e encaixá-la no suporte na\nportinhola do tanque → Fig. 123.\nAbastecer\nO tipo de combustível correto para o veículo está\nindicado em uma etiqueta adesiva na parte interna da portinhola do tanque de combustível\n→ Página 157.\n192.5B1.POL.66"
+    },
+    {
+     "id": "p158-480",
+     "pagina": 158,
+     "escore": 0.03279569892473118,
+     "texto": "manganês) , com porcentagem de etanol anidro definida pela legislação vigente no país.\nAditivos para gasolina\nA qualidade da gasolina influencia o comportamento de rodagem, a potência e a vida útil do\nmotor. Por isso, abastecer com gasolina de qualidade e, quando necessário, utilizar os aditivos\nadequados.\n158 Manual de instruções\nNOTA\nA utilização de aditivos para gasolina inadequados pode causar sérios danos ao motor e danificar o catalisador.\nSe, em caso de emergência, o veículo precisar\nser abastecido com gasolina com maior ou\nmenor proporção de etanol anidro, o motor\ndeve ser conduzido com rotação média e com\nmenor demanda. Evitar as altas rotações e demandas intensas do motor. Caso contrário, podem ocorrer danos ao motor! Assim que possível, reabastecer com a gasolina recomendada.\nUm único abastecimento com gasolina com\nchumbo ou outros aditivos metálicos (por\n\nObserve e no início desse capítulo na\neta-\n, com porcenta-\n"
+    },
+    {
+     "id": "p248-782",
+     "pagina": 248,
+     "escore": 0.03252247488101534,
+     "texto": "e peças do chassi, motor ou do\nsistema de escape podem ser danificados na\npassagem.\n\na)\nVelocidade máxima\nGasolina Etanol\n166 km/h 170 km/h\n187 km/h 192 km/h\n189 km/h 193 km/h\n184 km/h 188 km/h\na) a)\nAceleração 0 - 100 km/h\nEtanol Gasolina Etanol\n8,8 s 13,3 s 13,0 s\n6,5 s 10,1 s 9,6 s\n6,3 s 9,9 s 9,6 s\n7,1 s 11,0 s 10,5 s"
+    },
+    {
+     "id": "p158-479",
+     "pagina": 158,
+     "escore": 0.031746031746031744,
+     "texto": "stível pode transbordar.\nexemplo, manganês) é suficiente para reduzir a\neficácia do catalisador e para danificá-lo.\n● Durante o abastecimento, combustíveis podem ser derramados no solo e poluir o meio\nambiente. Para que isso não ocorra é necessário realizar o abastecimento em postos autori-\nEtanol\nzados, que possuem um correto sistema de coleta e descarte de fluidos.\n\npágina 157.\nQuando os airbags são acionados em um\nacidente, a alimentação de combustível é\ninterrompida → Página 48.  O veículo deve ser abastecido somente com\nnol hidratado combustível (EHC)\ngem de gasolina definida pela legislação vigente\nno país.\nGasolina\n Observe e no início desse capítulo na\npágina 157.\nTipos de gasolina\nO veículo deve ser abastecido somente com gasolina do tipo C, sem chumbo ou outros aditivos\nmetálicos (por exemplo, manganês) , com porcentagem de etanol anidro definida pela legislação vigente no país.\nAditivos para gasolina\nA qualidade da gasolina influencia o comportamento de rodagem, a potência e a vida útil do"
+    }
+   ],
+   "ms": 850,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:43:02-03:00"
+  },
+  {
+   "id": "G037",
+   "pergunta": "onde fica o macaco do carro",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "O macaco fica na caixa de ferramentas, no compartimento de bagagem. Ele deve ser fechado com a chave de roda e a garra fixada com a cinta elástica antes de guardá‑lo.",
+   "fonte": "manual, pagina 222 e 163",
+   "confianca": 0.104,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p222-688",
+     "pagina": 222,
+     "escore": 0.03225806451612903,
+     "texto": "r os parafusos da roda a ser trocada\n→ Página 220.\n●\n7. Procurar sob o veículo o ponto de apoio do\nmacaco → Fig. 167, mais próximo da roda a\nser trocada.\n●\n8. Inserir a extremidade da chave de roda no\nolhal do macaco e, segurar a chave de roda\npelo lado do encaixe sextavado. Levantar o\nmacaco até onde ainda seja possível colocá-\n●\nlo sob o ponto de apoio do veículo.\n9. Garantir que a base do macaco, com toda sua\nsuperfície, esteja sobre o chão e que a base\nse encontre perpendicularmente abaixo do\nponto de colocação → Fig. 168.\nA observância da lista de controle é essencial\n10. Alinhar o macaco e, simultaneamente, levanpara a segurança do condutor, passageiros e\ntar a garra do macaco até ela se encaixar na\ndemais condutores, evitando possíveis acidentravessa debaixo do veículo → Fig. 168.\ntes.\n11. Continuar erguendo o macaco até a roda se\n●\nlevantar do piso.\nATENÇÃO\nUma utilização incorreta do macaco pode resultar no deslizamento do veículo, provocando ferimentos graves. Para reduzir o risco de ferimentos, observar o seguinte:\n222 Manual de instruções"
+    },
+    {
+     "id": "p163-497",
+     "pagina": 163,
+     "escore": 0.031818181818181815,
+     "texto": "a caixa de ferramentas em seu alojamento.\n– Passar a cinta pela fivela no sentido da seta 2\ne puxar firmemente a cinta para fixar a caixa\nde ferramentas de bordo.\nCertificar-se sempre de que a roda de\nemergência e as ferramentas de bordo estão corretamente fixadas no compartimento de\nbagagem.\n192.5B1.POL.66\nComponentes\n Observe no início desse capítulo na página 162.\nFig. 126 Componentes das ferramentas de bordo.\nA abrangência das ferramentas de bordo depende dos equipamentos do veículo. A seguir está\ndescrito o escopo máximo.\nComponentes das ferramentas de bordo\n→ Fig. 126\n1 Macaco. Antes da recolocação do macaco na\ncaixa de ferramentas, fechar totalmente o\nmacaco com a chave de roda até o batente e\nfixar a garra com a cinta elástica, para evitar\nruídos durante a condução.\n2 Chave de roda. É usada também como manivela do macaco para o levantamento do veículo → Página 219.\n3 Gancho extrator para remoção das coberturas dos parafusos das rodas (quando disponível).\nGirar o macaco para sua posição original\napós o uso para que ele possa ser guardado\ncom segurança. \n\nAutoajuda 163"
+    },
+    {
+     "id": "p222-687",
+     "pagina": 222,
+     "escore": 0.030886196246139225,
+     "texto": "O macaco somente pode ser posicionado nos\n●\npontos de apoio indicados (marcação na carroceria) → Fig. 167. É válido o ponto de apoio localizado próximo à roda correspondente → .\n●\nLista de controle\nOs seguintes pontos devem ser observados na\nsequência indicada, para garantir a própria segurança e a segurança dos passageiros → :\n●\n1. Escolher um piso plano e firme para levantar\no veículo.\n2. Desligar o motor, no caso de transmissão\nmanual, engatar uma marcha → Página 117\nou, no caso de transmissão automática, colo-\n●\ncar a alavanca seletora na posição P\n→ Página 118 e puxar o freio de estacionamento → Página 129.\n3. Assegure-se de que todos os passageiros\n●\ndeixem o veículo.\n4. Colocar um calço na roda oposta, utilizando\numa pedra ou similar.\n●\n5. Em condução com reboque: desacoplar o reboque do veículo de tração e estacionar de\nmaneira correta.\n●\n6. Soltar os parafusos da roda a ser trocada\n→ Página 220.\n●\n7. Procurar sob o veículo o ponto de apoio do\nmacaco → Fig. 167, mais próximo da roda a\nser trocada.\n●\n8. Inserir a extremidade da chave de roda no"
+    },
+    {
+     "id": "p222-690",
+     "pagina": 222,
+     "escore": 0.030798389007344232,
+     "texto": "tração, antes de\nsubstituir a roda.\nNunca deixar uma parte do corpo, por exemplo, braço ou perna, debaixo do veículo que\nesteja levantado somente com o macaco.\nAssegure-se de que todos os passageiros\ndeixem o veículo.\nSe for necessário trabalhar sob o veículo, este deve ser apoiado adicionalmente com cavaletes adequados.\nNunca levantar o veículo se o motor estiver\nem funcionamento ou se o veículo estiver\nem uma pista lateralmente inclinada ou íngreme.\nNunca ligar o motor com o veículo levantado.\nCom as vibrações do motor, o veículo pode\ncair do macaco.\nATENÇÃO\nSeguir sempre as ações da lista de controle e\nobservar as precauções de segurança nela\ndescritas.\n"
+    }
+   ],
+   "ms": 766,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:43:23-03:00"
+  },
+  {
+   "id": "G038",
+   "pergunta": "como troco um pneu furado",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Para trocar um pneu furado, pare em um local seguro, puxe o freio de estacionamento, coloque a alavanca na posição P se for automático, desligue o motor e retire a chave. Depois, use o macaco, solte os parafusos, remova a roda e coloque a nova, apertando os parafusos com torque calibrado.",
+   "fonte": "manual, pagina 219 e 206",
+   "confianca": 0.252,
+   "ambiguo": false,
+   "alerta": "O manual marca este caso como Nao prosseguir. Pare em local seguro.",
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p219-678",
+     "pagina": 219,
+     "escore": 0.03306010928961749,
+     "texto": "reduzir o risco de movimento do\nveículo.\n● Após uma troca de roda, mandar verificar o\ntorque de aperto dos parafusos de roda com\n\num torquímetro calibrado.\n● Em veículos com indicador de controle de\npneus, se for o caso, o sistema deve ser reprogramado após a troca da roda\n→ Página 205.\n\nPreparações para a troca de roda\n Observe no início desse capítulo na página 219.\nLista de controle\nExecutar as seguintes ações sempre na sequência\nindicada, como preparações para a troca de roda\n→ :\n1. Em caso de um pneu furado, estacionar o\nveículo a uma distância mais segura possível\ndo fluxo de trânsito, em um piso plano e firme.\n2. Puxar o freio de estacionamento\n→ Página 129.\n3. Transmissão automática: colocar a alavanca\nseletora na posição P → Página 118.\n4. Desligar o motor e retirar a chave do veículo\ndo cilindro da ignição → Página 112.\n5. Transmissão manual: engatar a marcha\n→ Página 117.\n6. Fazer com que todos os ocupantes do veículo\ndesçam e se coloquem em segurança afastados do trânsito.\n7. Colocar um calço na roda oposta, utilizando\numa pedra ou similar."
+    },
+    {
+     "id": "p206-635",
+     "pagina": 206,
+     "escore": 0.03229166666666666,
+     "texto": "al maneira que o pneu pode\nestourar e levar à perda de controle do veículo.\nUma pressão dos pneus muito alta ou muito\nbaixa encurta a vida útil dos pneus e piora o\ncomportamento de direção do veículo.\nSe o pneu não estiver “furado” e não for necessário trocar a roda imediatamente, conduzir em baixa velocidade até a Concessionária Volkswagen ou empresa especializada\nmais próxima, verificar e corrigir a pressão\ndos pneus → Página 210.\nATENÇÃO\nNunca deixar de observar as luzes de advertência e as mensagens de texto.\nParar o veículo assim que possível em um local seguro a todos os passageiros do veículo\ne aos demais condutores.\nNOTA\nCom a ignição ligada, se uma pressão dos\npneus muito baixa for detectada, a luz de\n . Adicionalmente, ressoa um\nSe for detectada uma avaria do sistema com\na ignição ligada, a luz de controle amarela\npisca por alguns minutos e depois se acende\nConduzir em ruas não pavimentadas por\nmuito tempo ou com uma forma de condu-\n"
+    },
+    {
+     "id": "p204-626",
+     "pagina": 204,
+     "escore": 0.030090497737556562,
+     "texto": "el em um local seguro a todos os passageiros do veículo\ne aos demais condutores.\nNOTA\ngaste do pneu.\nObservar sempre as luzes de controle acesas e as\nmensagens de texto para evitar danos no veículo.\n\nexpandir um pouco e, assim, pode ser emitido um\núnico alerta de pressão dos pneus.\n204 Manual de instruções\nIntrodução ao tema\nO sistema de controle dos pneus alerta o\ncondutor quanto à pressão muito baixa\ndos pneus.\nATENÇÃO\nVerificar regularmente a pressão dos pneus e\nmanter sempre o valor indicado para a pressão dos pneus → Página 210. Se a pressão do\npneu for muito baixa, o pneu pode se aquecer tanto que a banda de rodagem pode se\nsoltar e o pneu estourar.\nCom os pneus frios calibrar sempre a pressão, conforme indicado na etiqueta adesiva\n→ Página 210.\nVerificar regularmente a pressão com o pneu\nfrio. Se necessário, calibrar os pneus montados no carro a frio de acordo com os dados\nindicados na etiqueta → Página 210.\nVerificar os pneus regularmente, procurando\nsinais de desgaste e de danos.\nNunca exceder a velocidade máxima e a capacidade de carga permitidas para os pneus\nmontados."
+    },
+    {
+     "id": "p212-658",
+     "pagina": 212,
+     "escore": 0.02782608695652174,
+     "texto": "rpos estranhos tiverem alcançado o interior do pneu, não removê-los! No entanto, objetos que fiquem presos entre os perfis do\npneu, podem ser removidos.\nSe for o caso, substituir a roda danificada. Se\nnecessário, procurar auxílio técnico especializado. Para isso, a Volkswagen recomenda as\nConcessionárias Volkswagen.\nControlar e corrigir a pressão. "
+    }
+   ],
+   "ms": 768,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:43:44-03:00"
+  },
+  {
+   "id": "G040",
+   "pergunta": "como prendo a cadeirinha do meu filho",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Para prender a cadeirinha, o Polo 2019 fixa a cadeira nos pontos inferiores ISOFIX do banco traseiro, garantindo um clique audível. Se a cadeirinha tiver Top Tether, o cinto superior deve ser preso nos olhais de retenção identificados com o símbolo “TOP TETHER”.",
+   "fonte": "manual, pagina 58 e 57",
+   "confianca": 0.127,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p58-154",
+     "pagina": 58,
+     "escore": 0.029411764705882353,
+     "texto": "– Empurrar completamente para cima ou desinstalar o apoio para cabeça para evitar a interfe-\nOs pontos de ancoragem inferiores para cadeirência com a cadeira de criança → Página 84.\nras de criança não são olhais de amarração de\n– Realizar um teste de tração em ambos os lados\ncarga. Fixar somente cadeiras de criança adeda cadeira de criança, para verificar que as duquadas para essa aplicação nos pontos de anas travas estão engatadas.\ncoragem inferiores.\n●\nCadeira de criança com cintos de fixação\nreguláveis (LATCH)\n– Observar e seguir as orientações → Página 54,\nInstalação e utilização de cadeiras de crianças\nno veículo .\n– Na instalação ou desinstalação, observar a instrução do fabricante da cadeira de criança\n→ .\n●\n– Colocar a cadeira de criança sobre a superfície\ndo banco e prender os ganchos dos cintos de\nfixação nos olhais de retenção → Fig. 44, caso\nos cintos de fixação sejam fornecidos junto\ncom a cadeira de criança.\n– Empurrar completamente para cima ou desins-\n●\ntalar o apoio para cabeça para evitar a interferência com a cadeira de criança → Página 84."
+    },
+    {
+     "id": "p57-152",
+     "pagina": 57,
+     "escore": 0.02878726010616578,
+     "texto": "“universal” e fixação com o cinto de fixação Top\nTether.\nCadeiras de criança com fixação rígida\n(ISOFIX)\nCaso sejam fornecidas juntamente com a cadeira\nde criança podem ser usadas guias na instalação\nde uma cadeira de criança com fixação rígida.\nGuias montadas antes do engate nos pontos de\nancoragem ISOFIX facilitam a instalação prote-\n1)\nECE: E conomic C ommission for E urope-Regelung (Comissão Econômica para Regulamentação na Europa).\n192.5B1.POL.66\nOs 2 olhais de retenção para cada cadeira de criança dotado do sistema ISOFIX podem ser acessados através das fendas existentes no revestimento do assento do banco traseiro → Fig. 44.\nVista geral da instalação com ISOFIX\nConforme a informação da categoria de tamanho\n1)\nA a G da norma europeia ECE-R 16 e NBR 6091,\nas possibilidades de instalação nos pontos de ancoragem inferiores de cadeiras de criança com\nsistema de fixação ISOFIX nos respectivos bancos\ndo veículo são listadas na seguinte tabela.\nGrupo 1: 9 a 18 kg\nPara trás\nPara trás\n(sentido con- Para frente\ntrário à dire- (sentido de direção)\ndireção)\nção)\nD E C D A B B1"
+    },
+    {
+     "id": "p59-158",
+     "pagina": 59,
+     "escore": 0.028665028665028666,
+     "texto": "rência com a cadeira de criança → Página 84.\n– Fixar a cadeira de criança nos pontos inferiores\nde encaixe do ISOFIX → Página 57. A cadeira de\ncriança deve encaixar de forma segura e audível (clique).\n– Abrir a tampa traseira e remover a cobertura\ndo compartimento de bagagem → Página 146.\n– Caso seja fornecido juntamente com a cadeira\nde criança, colocar o cinto de fixação superior\n(Top Tether) da cadeira de criança entre o en-\n192.5B1.POL.66\ncosto do banco traseiro, fixando-o no terminal\nde engate existente na parte posterior do encosto do banco → Fig. 45.\n– Esticar o cinto para que a cadeira de criança\nencoste na parte superior do encosto do banco.\n– Instalar a cobertura do compartimento de bagagem → Página 146.\nInstalar novamente o apoio para cabeça depois\nque a cadeira de criança tiver sido desinstalada\n→ Página 84.\nATENÇÃO\nCadeiras de criança com pontos de ancoragem\ninferiores e cintos de fixação superiores devem\nser montados conforme as respectivas indicações dos fabricantes. Caso contrário, podem\nocorrer ferimentos graves.\n● Fixar sempre somente um cinto de fixação"
+    },
+    {
+     "id": "p59-157",
+     "pagina": 59,
+     "escore": 0.02844551282051282,
+     "texto": "Fixação da cadeira de criança com\ncinto de fixação superior (Top\nTether)\n Observe no início desse capítulo na página 52.\nFig. 45 Olhais de retenção para o cinto de fixação\nsuperior no lado de trás do banco traseiro.\nAlém de serem fixadas nos pontos de ancoragem\nISOFIX, as cadeiras de criança ISOFIX com aprovação universal também devem ser fixadas com\num cinto de fixação superior (Top Tether).\nFixar o cinto de fixação somente nos olhais de retenção apropriados. Os olhais de retenção adequados para o Top Tether, são identificados com\num símbolo e, se for o caso, com a inscrição “TOP\nTETHER”.\n– Observar e seguir as orientações → Página 54,\nInstalação e utilização de cadeiras de crianças\nno veículo .\n– Na instalação ou desinstalação, observar a instrução do fabricante da cadeira de criança\n→ .\n– Empurrar completamente para cima ou desinstalar o apoio para cabeça para evitar a interferência com a cadeira de criança → Página 84.\n– Fixar a cadeira de criança nos pontos inferiores\nde encaixe do ISOFIX → Página 57. A cadeira de\ncriança deve encaixar de forma segura e audível (clique)."
+    }
+   ],
+   "ms": 668,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:44:04-03:00"
+  },
+  {
+   "id": "G041",
+   "pergunta": "como desligo o airbag do passageiro",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Para desligar o airbag frontal do passageiro, coloque o veículo com a ignição desligada e acione o interruptor na chave. A luz de controle PASSENGER AIR BAG ficará acesa no console central.",
+   "fonte": "manual, pagina 50 e 55",
+   "confianca": 0.157,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p50-127",
+     "pagina": 50,
+     "escore": 0.03306010928961749,
+     "texto": "Desligar o airbag frontal do passageiro\n● Ajustar o banco do passageiro dianteiro de\ndianteiro\nmodo que exista a maior distância possível\nentre o passageiro e o painel de instrumen- –\ntos.\n–\n–\nAs peças do sistema de airbag nunca devem\nser reutilizadas em caso de sucateamento\ndo veículo ou de alguns dos seus componentes.\n–\nAlém do cumprimento às normas de segurança\nem vigor, devem ser respeitadas as normas de\ndestinação ambientalmente adequadas. Estas\n–\ndisposições são de conhecimento das Concessionárias Volkswagen. \n–\n–\nDesligar e ligar o airbag frontal do\npassageiro dianteiro manualmente\ncom o interruptor acionado pela\nchave\nLigar o airbag frontal do passageiro dianteiro\n–\n Observe no início desse capítulo na pági-\n–\nna 45.\n–\n–\n–\n–\n–\n–\nFig. 39 No painel de instrumentos no lado do passa- Sinal de reconhecimento para o airbag frontal\ngeiro dianteiro: interruptor acionado pela chave para\ndo passageiro dianteiro desligado\ndesligar e ligar o airbag frontal do passageiro dian-\nUm airbag frontal do passageiro dianteiro desliteiro.\ngado\nle PASSENGER AIR BAG"
+    },
+    {
+     "id": "p55-146",
+     "pagina": 55,
+     "escore": 0.03279569892473118,
+     "texto": "transporte daquela de maior estatura\nno banco dianteiro, utilizando o cinto de segurança do veículo ou o sistema de retenção adequado à idade da criança.\nUm acionamento do airbag frontal do passageiro\ndianteiro na utilização de uma cadeira de criança\nvoltada para trás pode causar ferimentos graves\nou fatais → .\nCadeiras de criança voltadas para trás somente\npodem ser utilizadas no banco do passageiro dianteiro se o airbag frontal do passageiro dianteiro estiver desligado. Um airbag frontal do passageiro dianteiro desligado é indicado com uma luz\nde controle PASSENGER AIR BAG   permanentemente acesa no console central. Desligar o\nairbag frontal do passageiro dianteiro\n→ Página 50.\nNão desativar o airbag frontal do passageiro dianteiro na utilização de uma cadeira de criança\nvoltada para frente . Ao instalar a cadeira de criança, estabelecer a maior distância possível em\nrelação ao airbag frontal do passageiro dianteiro.\nUm acionamento do airbag frontal do passageiro\ndianteiro pode causar ferimentos graves → ."
+    },
+    {
+     "id": "p56-149",
+     "pagina": 56,
+     "escore": 0.031746031746031744,
+     "texto": "ais\npara trás no banco do passageiro dianteiro, é\nseguro para crianças com a cadeira de criança\nmaior o risco de ferimentos graves ou fatais na\ncorretamente colocada.\ncriança em caso de um acidente.\n●\n● Desativar o airbag frontal do passageiro dianteiro. Se o airbag frontal do passageiro dianteiro não puder ser desativado, não é permitido utilizar cadeiras de criança voltadas\npara trás.\n● Somente utilizar cadeiras de criança liberadas pelo fabricante da cadeira de criança para a utilização sobre o banco do passageiro\nPara evitar lesões com o acionamento de um\ndianteiro com airbag dianteiro e lateral.\nairbag para cabeça ou lateral:\n●\nATENÇÃO\nRisco de lesão com a instalação incorreta de cadeiras de criança.\n●\n● Observar e seguir as instruções de instalação\ne os alertas do fabricante da cadeira de criança.\n56 Manual de instruções\nATENÇÃO\nColocar o banco do passageiro dianteiro o\nmáximo possível para trás, para garantir a\nmaior distância em relação ao airbag frontal\ndo passageiro dianteiro.\nColocar o encosto do banco em uma posição\nvertical."
+    },
+    {
+     "id": "p51-130",
+     "pagina": 51,
+     "escore": 0.03128054740957967,
+     "texto": "com a luz de controle  do instrumento combinado, nenhum sistema de retenção para crianças\npoderá ser montado sobre o banco do passageiro\ndianteiro por motivos de segurança. O airbag\nfrontal do passageiro dianteiro poderia ser acionado em um acidente.\nATENÇÃO\nO airbag frontal do passageiro dianteiro só pode ser desligado em casos especiais.\n● Ligar e desligar o airbag frontal do passageiro dianteiro somente com a ignição desligada para evitar danos ao sistema de airbag.\n● A responsabilidade pela posição correta do\ninterruptor acionado pela chave é do condutor.\n● Desligar o airbag frontal do passageiro dianteiro somente quando, em casos especiais,\nhouver uma cadeira de criança fixada no\nbanco do passageiro dianteiro.\n● Ligar novamente o airbag frontal do passageiro dianteiro assim que a cadeira de criança não estiver mais sendo usada no banco do\npassageiro dianteiro.\nNOTA\nUma haste da chave não inserida o suficiente pode ser danificada ao girá-la no interruptor acionado pela chave.\nNOTA\nNão deixar a chave do veículo inserida no interruptor acionado pela chave, pois isso pode causar"
+    }
+   ],
+   "ms": 644,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:44:25-03:00"
+  },
+  {
+   "id": "G043",
+   "pergunta": "como engato o freio de mao",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Não encontrei isso no manual do carro.",
+   "fonte": "manual, pagina 119 e 118",
+   "confianca": 0.231,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p119-354",
+     "pagina": 119,
+     "escore": 0.031818181818181815,
+     "texto": "a engatará se,\ncom o pedal do freio não acionado, a alavanca\npermanecer na posição N por mais de aproximadamente um segundo e a uma velocidade inferior\na aproximadamente 5 km/h.\n192.5B1.POL.66\nATENÇÃO\nO engate de uma marcha incorreta pode ocasionar a perda de controle do veículo, acidentes\ne ferimentos graves.\n● Nunca acelerar ao engatar uma posição de\nmarcha.\n● Com o motor em funcionamento e a posição\nde marcha engatada, o veículo se movimentará assim que o pedal do freio for liberado.\n● Nunca mudar a alavanca seletora para a marcha a ré ou para a posição P durante a condução.\nATENÇÃO\nMovimentos sem supervisão do veículo podem\ncausar ferimentos graves.\n● Como condutor, nunca deixar o banco do\ncondutor com o motor em funcionamento e\numa posição de marcha engatada. Quando\nfor necessário sair do veículo com o motor\nem funcionamento, acionar sempre o freio\nde estacionamento e colocar a alavanca seletora na posição P .\n● Com o motor em funcionamento e a posição\nda alavanca seletora D/S ou R engatada, é\nnecessário manter o veículo parado com o\npedal do freio. Mesmo rotação de marcha"
+    },
+    {
+     "id": "p118-350",
+     "pagina": 118,
+     "escore": 0.030536130536130537,
+     "texto": "tar disponível.\ntos graves.\nA marcha engatada ou o programa de condução\nda transmissão são indicados no instrumento\nNOTA\ncombinado com a ignição ligada.\nSe em velocidades ou rotações do motor altas, a\nalavanca de troca de marcha for colocada em\nIndicação no display do instrumento\numa marcha muito baixa, podem ocorrer danos\ncombinado\nsignificativos à embreagem, à transmissão e ao\nPosição da alavanca\nmotor. Isto também é válido se o pedal da emseletora\nbreagem permanecer acionado e não houver engate.\nP\nR\nNOTA\nN\nPara evitar danos e um desgaste prematuro, ob-\nD/S\nservar o seguinte:\nCurso seletor do Tip-\n● Durante a condução, não deixar a mão repoutronic\nsar sobre a alavanca de troca de marcha. A\npressão da mão é transferida para os garfos de\n\nengate da transmissão.\nAs rodas de tração estão bloqueadas mecanica-\n● Atentar para que o veículo esteja totalmente\nmente. Engatar somente com o veículo\nparado antes de engatar a marcha a ré.\nPara tirar a alavanca seletora da posição com a\nignição ligada, pisar no pedal do freio e pressio-\n● Durante a mudança de marcha, pisar sempre"
+    },
+    {
+     "id": "p154-467",
+     "pagina": 154,
+     "escore": 0.02928692699490662,
+     "texto": "posição da alavanca seletora D/S → Página 118.\nSoltar o pedal de freio.\nArrancar lentamente. Com transmissão manual, soltar o pedal de embreagem lentamente.\nLiberar o freio de estacionamento, somente\nquando o motor tiver força de tração suficiente para o arranque.\nATENÇÃO\n"
+    },
+    {
+     "id": "p154-466",
+     "pagina": 154,
+     "escore": 0.02862400327131466,
+     "texto": "nagens pelo bloqueio das rodas do reboque.\nA distância de frenagem aumenta devido à capacidade máxima de tração.\nAntes de trechos com declives acentuados, selecionar uma marcha mais baixa (transmissão\nmanual ou modo Tiptronic da transmissão automática) para usar o motor adicionalmente\ncomo freio. Caso contrário, o sistema de freio\npode se superaquecer e, eventualmente, falhar.\nO centro de gravidade do veículo e as características de condução se alteraram pela carga\nde reboque e pelo aumento do peso bruto do\nconjunto.\nCom o veículo de tração não carregado e o reboque carregado, a distribuição de peso é bastante desfavorável. Com essa combinação,\nconduzir de forma lenta e especialmente cuidadosa.\nPisar no pedal do freio e mantê-lo pressionado.\nAcionar o freio de estacionamento.\nVeículos com transmissão manual: pisar totalmente no pedal da embreagem.\nEngatar a 1ª marcha → Página 117 ou a posição da alavanca seletora D/S → Página 118.\nSoltar o pedal de freio.\nArrancar lentamente. Com transmissão manual, soltar o pedal de embreagem lentamente.\nLiberar o freio de estacionamento, somente"
+    }
+   ],
+   "ms": 637,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:44:46-03:00"
+  },
+  {
+   "id": "G044",
+   "pergunta": "como ligo o piloto automatico",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Para ligar o piloto automático, use a alavanca na coluna de direção ou o volante multifunções; o display do instrumento combinado mostrará a indicação.",
+   "fonte": "manual, pagina 125 e 113",
+   "confianca": 0.348,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p125-373",
+     "pagina": 125,
+     "escore": 0.016666666666666666,
+     "texto": "Sistemas de assistência ao\ncondutor\nSistema regulador de\nvelocidade (GRA)\n Introdução ao tema\nO sistema regulador de velocidade (GRA)\nauxilia o condutor a manter constante\numa velocidade configurada.\nDependendo da versão do veículo, o sistema regulador de velocidade (GRA) pode não estar disponível.\nFaixa de velocidades\nO GRA está disponível para condução para frente\na partir de cerca 20 km/h.\nTrocar a marcha\nAssim que o pedal da embreagem for pisado, a\nregulagem será interrompida e, após a troca da\nmarcha, ela é continuada automaticamente.\nCondução em descida\nQuando da condução em descida a velocidade\nmemorizada pode ser ultrapassada devido ao declive.\nFrear o veículo com o freio e se necessário engatar uma marcha menor.\nComo eu controlo o GRA?\nDependendo da versão, você pode controlar o\nGRA por meio da alavanca na coluna de direção\n→ Página 125 ou pelo volante multifunções\n→ Página 126. As indicações no display do instrumento combinado são idênticas nos dois casos.\nATENÇÃO\nSe não for possível conduzir com segurança,"
+    },
+    {
+     "id": "p113-333",
+     "pagina": 113,
+     "escore": 0.016666666666666666,
+     "texto": "egar de forma indesejada e impedir uma nova partida do motor.\n● Sempre desligar a ignição antes de sair do veículo.\nEm veículos com transmissão automática,\nse não for possível tirar a chave do veículo\ndo cilindro da ignição com o veículo parado, engatar a posição da alavanca seletora P . Se necessário, pressionar e soltar o botão bloqueador da\nalavanca seletora.\n\nBotão de partida\n Observe no início desse capítulo na página 112.\nFig. 92 Na parte inferior do console central: botão\nde partida para ligar o motor. \nConduzir 113"
+    },
+    {
+     "id": "p125-374",
+     "pagina": 125,
+     "escore": 0.01639344262295082,
+     "texto": "a de direção\n→ Página 125 ou pelo volante multifunções\n→ Página 126. As indicações no display do instrumento combinado são idênticas nos dois casos.\nATENÇÃO\nSe não for possível conduzir com segurança,\ncom uma distância suficiente e a uma velocidade constante, a utilização do sistema regulador\nde velocidade pode causar acidentes e ferimentos graves.\n● Nunca utilizar o sistema regulador de velocidade (GRA) em trânsito intenso, em distâncias muito pequenas, em trechos íngremes,\n192.5B1.POL.66\ncom muitas curvas ou com piso escorregadio\ncomo, por exemplo, neve, gelo, umidade ou\ncascalho e também não em ruas alagadas.\n● Nunca utilizar o GRA em terreno livre ou em\nruas não pavimentadas.\n● Ajustar a velocidade e a distância de segurança em relação aos veículos à frente, as\ncondições do clima, da pista e do trânsito.\n● Para evitar uma regulagem de velocidade indesejada, sempre desligar o GRA após a utilização.\n● É perigoso retomar a velocidade armazenada\nse a velocidade para as condições atuais da\nrua, do trânsito ou atmosféricas for muito alta.\n● Ao conduzir em descidas, o GRA não pode"
+    },
+    {
+     "id": "p31-61",
+     "pagina": 31,
+     "escore": 0.01639344262295082,
+     "texto": "Menu Submenu\nAssistência ao condutor Detecção de cansaço\nEstacionar e manobrar Park Pilot\nEspelho\nEspelho e limpador\nLimpadores dos vidros\nAcionamento das janelas\nAbrir e fechar\nTravamento central\nInstrumento combinado Indicador multifunções\nHora e data –\nUnidades –\n192.5B1.POL.66\nPossibilidades de configuração\nAtivar ou desativar o sistema de reconhecimento\nde cansaço\nAtivar ou desativar a ativação automática do auxílio ao estacionamento\n– Volume dianteiro e traseiro\n– Som dianteiro e traseiro\n– Diminuição do áudio\nAbaixar o espelho retrovisor externo na marcha a\nré\n– Limpador automático na chuva\n– Limpador traseiro na marcha a ré\nConfiguração da abertura de conforto dos vidros\nAtivar ou desativar o fechamento automático dos\nvidros ao trancar o veículo\nConfiguração do destravamento da porta\n– Ativar ou desativar o travamento automático\n– Ativar ou desativar a confirmação sonora para\ntravamento central\n– Ativar ou desativar o monitoramento do interior\ndo veículo\n– Consumo momentâneo\n– Consumo médio\n– Tempo de viagem\n– Percurso\n– Velocidade média\n– Indicação digital de velocidade"
+    }
+   ],
+   "ms": 692,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:45:06-03:00"
+  },
+  {
+   "id": "G046",
+   "pergunta": "onde fica o reservatorio da agua do radiador",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "O reservatório do líquido de arrefecimento do motor fica no compartimento do motor, reconhecido pelo símbolo  na tampa.",
+   "fonte": "manual, pagina 196 e 197",
+   "confianca": 0.436,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p196-596",
+     "pagina": 196,
+     "escore": 0.03333333333333333,
+     "texto": "tor: tampa do re-\nEstacionar o veículo em uma superfície plana e\nfirme.\nDeixar o motor esfriar → .\nAbrir a tampa do compartimento do motor \n→ Página 185.\nO reservatório do líquido de arrefecimento do\nmotor é reconhecido pelo símbolo  na tampa\n→ Fig. 154.\nCom o motor frio, verificar o nível do líquido\nde arrefecimento do motor pela marcação lateral do reservatório → Fig. 153.\nSe o nível do líquido no reservatório estiver\nabaixo da marca mínima (“min”), reabastecer\ncom líquido de arrefecimento do motor. Com o\nmotor quente, o nível do líquido de arrefecimento do motor pode ficar um pouco acima da\nborda superior da área demarcada.\nColocar sempre um pano apropriado sobre a\ntampa do reservatório para proteger o rosto,\nas mãos e os braços do líquido de arrefecimento do motor quente ou do vapor.\nDesrosquear cuidadosamente a tampa → no\nsentido anti-horário.\nReabastecer somente com líquido de arrefecimento do motor novo e de acordo com a especificação da Volkswagen ( → Página 195) → . "
+    },
+    {
+     "id": "p197-600",
+     "pagina": 197,
+     "escore": 0.03252247488101534,
+     "texto": "or e poderá\ncausar danos.\n● Em caso de maiores perdas de líquido de arrefecimento do motor, completar com líquido de\narrefecimento somente com o motor totalmente resfriado . Atribuem-se maiores perdas\nde líquido de arrefecimento do motor a vazamentos do sistema de arrefecimento. O sistema de arrefecimento do motor deve ser verificado por uma Concessionária Volkswagen ou\npor uma empresa especializada. Caso contrário, podem ocorrer danos ao motor!\n● Ao reabastecer com fluidos, certificar-se de\nque o reservatório correto está sendo preenchido. A utilização de fluidos incorretos pode\nresultar em falhas de funcionamento graves e\ndanos ao motor!\n\nFluido de freio\nFig. 155 No compartimento do motor: tampa do reservatório de fluido de freio. \nVerificação e reabastecimento 197"
+    },
+    {
+     "id": "p190-572",
+     "pagina": 190,
+     "escore": 0.03177805800756621,
+     "texto": "Água dos lavadores dos vidros\n●\n●\nÓleo do motor\nFig. 150 No compartimento do motor: tampa do reservatório de água dos lavadores dos vidros.\n\nVerificar regularmente o nível de água do reservatório dos lavadores dos vidros e, se necessário,\nreabastecer.\nSe manuseado de forma inadequada o óleo do\n– Abrir a tampa do compartimento do motor \nmotor pode causar queimaduras e outros feri-\n→ Página 185.\nmentos graves.\n– O reservatório de água dos lavadores dos vi-\n●\ndros pode ser reconhecido pelo símbolo  na\ntampa → Fig. 150.\n●\n– Verificar se ainda há água suficiente no reservatório dos lavadores dos vidros.\n●\n– Para reabastecer, misturar água limpa com um\nproduto de limpeza recomendado pela\nVolkswagen → . Observar as prescrições para\nmistura na embalagem.\n●\n– Em caso de temperaturas externas baixas,\nacrescentar um aditivo anticongelante para\nque a água não congele → .\nVeja a capacidade do reservatório de água dos\nlavadores dos vidros na → Página 251.\n●\nATENÇÃO\nNunca misturar aditivo anticongelante ou aditivos semelhantes inadequados à água dos lava-\n●"
+    },
+    {
+     "id": "p196-595",
+     "pagina": 196,
+     "escore": 0.031754032258064516,
+     "texto": "velho deve ser reuti-\nPreparações\nlizado. Atentar para as normas específicas para o\n–\ndescarte deste produto.\nA Volkswagen recomenda realizar o reabas-\n–\ntecimento ou a troca do líquido de arrefeci-\n–\nmento do motor e seus aditivos em uma Concessionária Volkswagen, que descarta os fluidos cor-\n–\nretamente. Nunca descarte os fluidos usados em\njardins, áreas florestais, esgotos, ruas e vias, rios\nou afluentes, para não poluir o meio ambiente. \nVerificar o nível do líquido de arrefecimento\ndo motor\nVerificar o nível do líquido de\n–\narrefecimento do motor e\nreabastecer com líquido de\n–\narrefecimento do motor\n Observe no início desse capítulo na página 195.\nReabastecer com líquido de arrefecimento do\nmotor\n–\n–\n–\nFig. 153 No compartimento do motor: marcação no\nreservatório de expansão do líquido de arrefecimento do motor.\n196 Manual de instruções\nNo compartimento do motor: tampa do re-\nEstacionar o veículo em uma superfície plana e\nfirme.\nDeixar o motor esfriar → .\nAbrir a tampa do compartimento do motor \n→ Página 185.\nO reservatório do líquido de arrefecimento do"
+    }
+   ],
+   "ms": 681,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:45:27-03:00"
+  },
+  {
+   "id": "G047",
+   "pergunta": "posso puxar um reboque com esse carro",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Sim, o Polo 2019 pode puxar um reboque quando equipado com o dispositivo de reboque adequado. Ele foi desenvolvido para transportar pessoas, mas pode ser usado para puxar um reboque com a carga de reboque e de apoio dentro dos limites indicados no manual.",
+   "fonte": "manual, pagina 153 e 151",
+   "confianca": 0.117,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p153-462",
+     "pagina": 153,
+     "escore": 0.03306010928961749,
+     "texto": "exão elétrica pela tomada do reboque com o motor desligado e\nacessórios ligados no reboque, a bateria do veículo se descarrega. \n\nCarregar o reboque\n Observe no início desse capítulo na página 151.\nCarga de reboque e carga de apoio\nA carga de reboque é a carga que o veículo é capaz de puxar → . A carga de apoio é a carga que\nexerce pressão verticalmente sobre a rótula de\nengate do dispositivo de reboque → Página 151.\nAs indicações da carga de reboque e da carga de\napoio na etiqueta de identificação do dispositivo\nde reboque são valores de referência do dispositivo. Os valores relativos ao veículo, que frequentemente estão abaixo desses valores, estão relacionados nos documentos do veículo. As indicações dos documentos de licenciamento do veículo sempre têm prioridade.\nPara garantir a segurança da condução, a\nVolkswagen recomenda sempre aproveitar a carga de apoio máxima admissível. Uma carga de\napoio muito baixa limita o comportamento de direção do conjunto.\nA carga de apoio existente aumenta o peso sobre\no eixo traseiro e reduz o carregamento do veículo\nadmissível."
+    },
+    {
+     "id": "p151-453",
+     "pagina": 151,
+     "escore": 0.03279569892473118,
+     "texto": "ssária para passagem, por exemplo, em\numa garagem.\nNOTA\n● Desmontar o bagageiro do teto antes de submeter o veículo a um sistema automático de\nlavagem.\n● A altura do veículo se altera com a instalação\nde um bagageiro do teto e pela carga fixada\nnele. Comparar a altura do veículo com as alturas de passagem disponíveis, por exemplo, de\nviadutos e portões de garagem.\n● A antena do teto assim como a tampa traseira\nnão podem ser prejudicados pelo sistema de\nbagageiro do teto e pela carga fixada.\n● Atentar para que a tampa traseira, ao ser aberta, não colida com a bagagem do teto.\n192.5B1.POL.66\nCondução com reboque\n Introdução ao tema\nObservar as prescrições específicas dos países\npara a condução com um reboque e para a utilização de um dispositivo de reboque.\nVia de regra, o veículo foi desenvolvido para o\ntransporte de pessoas e pode ser utilizado para\npuxar um reboque quando com o equipamento\ntécnico adequado. Esta carga de reboque adicional influencia a resistência, o consumo de combustível e o desempenho do veículo e pode, sob\ndeterminadas condições, diminuir os intervalos"
+    },
+    {
+     "id": "p154-465",
+     "pagina": 154,
+     "escore": 0.031099324975891997,
+     "texto": "o da inclinação e do peso bruto do\n● Carregar sempre o reboque corretamente.\nconjunto, um conjunto estacionado pode rodar\nlevemente para trás no arranque.\n● Fixar sempre a carga com fitas de amarração\nou cintas tensoras adequadas e em boas\nEm aclives, arrancar com um reboque da seguincondições de uso.\n\nte forma:\n–\nConduzir com um reboque\n–\n–\n Observe no início desse capítulo na página 151.\n–\nRegulagem do farol\n–\nCom o reboque acoplado, a parte dianteira do\nveículo pode se erguer e o farol baixo aceso pode\n–\nofuscar outros condutores. O farol deve ser regulado em uma Concessionária Volkswagen ou em\n–\numa empresa especializada.\nPuxar um reboque incorretamente pode causar\na perda de controle do veículo e ferimentos\ngraves.\n154 Manual de instruções\nEm um reboque com freio complementar , frear suavemente no início , depois continuamente. Assim, são evitados solavancos de frenagens pelo bloqueio das rodas do reboque.\nA distância de frenagem aumenta devido à capacidade máxima de tração.\nAntes de trechos com declives acentuados, selecionar uma marcha mais baixa (transmissão"
+    },
+    {
+     "id": "p153-461",
+     "pagina": 153,
+     "escore": 0.031009615384615385,
+     "texto": "gais.\nATENÇÃO\nCondutores elétricos inadequados ou incorretamente conectados podem energizar o reboque,\ncausar falhas de funcionamento nos componentes eletrônicos do veículo e causar ferimentos graves.\n● Todos os trabalhos no sistema elétrico somente podem ser realizados por uma Concessionária Volkswagen ou por uma empresa\nespecializada.\n● Nunca conectar o sistema elétrico do reboque diretamente com as conexões elétricas\ndas lanternas traseiras ou com outra fonte de\ncorrente.\nNOTA\nUm reboque estacionado sobre a roda de apoio\nou sobre os suportes do reboque não deve permanecer acoplado ao veículo. Por exemplo, o veículo se ergue e se abaixa devido a alterações da\ncarga ou avaria de pneus. Nesse caso, forças de\n192.5B1.POL.66\ngrande intensidade atuam sobre o dispositivo de\nreboque e sobre o reboque e podem causar danos no veículo e no reboque.\nQuando há uma conexão elétrica pela tomada do reboque com o motor desligado e\nacessórios ligados no reboque, a bateria do veículo se descarrega. \n\nCarregar o reboque\n Observe no início desse capítulo na página 151."
+    }
+   ],
+   "ms": 733,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:45:48-03:00"
+  },
+  {
+   "id": "G049",
+   "pergunta": "esse carro tem camera de re",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Sim, o Polo 2019 possui câmera de marcha à ré. A câmera exibe a imagem no display do rádio quando a marcha ré está engatada ou o botão correspondente é pressionado.",
+   "fonte": "manual, pagina 132 e 133",
+   "confianca": 0.106,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p132-394",
+     "pagina": 132,
+     "escore": 0.03177805800756621,
+     "texto": "display do auxílio de estacionamento. Além disso,\nCâmera de marcha a ré (Rear\numa indicação de limpeza é exibida (dependendo\nView)\nda versão).\n– Limpar os sensores ou remover adesivos ou\nacessórios dos sensores e da câmera de mar-\n\ncha a ré → Página 227.\n– Verificar a existência de danos.\nO sistema se comporta de forma diferente do\nesperado\nDiversas causas são possíveis:\n– Os sensores estão sujos → Página 227. Além de\nsujeira e neve, a visibilidade do sensor também\nDependendo da versão do veículo, a câmera de\npode estar comprometida por resíduos de promarcha a ré pode não estar disponível.\ndutos de limpeza ou revestimentos.\nA câmera de marcha a ré mostra na tela do siste-\n– Os pré-requisitos do sistema devem estar sama do rádio a área atrás do veículo. Conforme o\ntisfeitos → Página 130.\nmodo linhas de orientação apoiam a visão para\n– Os sensores estão cobertos por água. trás.\n– O veículo se encontra danificado na região dos\nLimites do sistema\nsensores, por exemplo por batidas de estacio-\nA câmera de marcha a ré exibe somente imagens\nnamento."
+    },
+    {
+     "id": "p133-398",
+     "pagina": 133,
+     "escore": 0.031754032258064516,
+     "texto": "Ligar e desligar\n Observe no início desse capítulo na página 132.\nLigar a câmera de marcha a ré\n– Engatar a marcha a ré.\n– OU: pressionar o botão  .\nDesligar a câmera de marcha a ré\nConduzir à frente no mínimo a 15 km/h.\nRepresentação no display\n Observe no início desse capítulo na página 132.\nNo sistema do rádio é representada a imagem da\ncâmera de marcha a ré.\nAs funções e representações são dependentes da\nversão e podem divergir entre si.\nConfigurações\nCom a câmera de marcha a ré ligada, podem ser\nrealizadas configurações por meio das superfícies\nde função. Algumas configurações dependem da\nversão.\nSuperfícies de função e símbolos da câmera de\nmarcha a ré:\nSair da representação atual.\nx\nRegular a exibição: brilho, contraste, cor.\n\nComutar para auxílio de estacionamento\n\n→ Página 130.\nExibir o indicador do auxílio de estaciona-\n\nmento.\nOcultar o indicador do auxílio de estaciona-\n\nmento.\nLigar e desligar o som do auxílio de esta-\n\ncionamento.\nLinhas de orientação\nLinha vermelha: distância segura para trás.\nLinhas verdes laterais: prolongamento do veículo.\n192.5B1.POL.66"
+    },
+    {
+     "id": "p134-401",
+     "pagina": 134,
+     "escore": 0.030886196246139225,
+     "texto": "em não estar\n Observe no início desse capítulo na págidisponíveis.\nna 132.\nSão utilizados 2 sistemas diferentes de assistência à frenagem:\nSem imagem da câmera, aviso de falha, o\n–\nsistema se desliga\n– Limpar a câmera ou remover adesivos ou acessórios da câmera → Página 227.\n– Verificar a existência de danos.\n–\nO sistema se comporta de forma diferente do\nesperado\nDiversas causas são possíveis:\nQuando os sistemas de assistência à frenagem\n– A câmera está suja → Página 227. Além de suestão em funcionamento, o pedal do freio pode\njeira e neve, a imagem da câmera pode estar\npulsar ou podem ocorrer ruídos. Manter a prescomprometida por resíduos ou camadas de\nsão necessária sobre o pedal do freio constanteprodutos de limpeza.\nmente.\n– Os pré-requisitos do sistema devem estar satisfeitos → Página 133. Controle de tração (ASR ou TC)\n– A câmera está coberta por água. O ASR ou TC diminui a força de acionamento do\nmotor no caso de escorregamento das rodas e\n– O veículo se encontra danificado na região da\najusta a força à condição do acionamento e às"
+    },
+    {
+     "id": "p133-399",
+     "pagina": 133,
+     "escore": 0.029418126757516764,
+     "texto": "ona-\n\nmento.\nLigar e desligar o som do auxílio de esta-\n\ncionamento.\nLinhas de orientação\nLinha vermelha: distância segura para trás.\nLinhas verdes laterais: prolongamento do veículo.\n192.5B1.POL.66\nPremissas\n Observe no início desse capítulo na página 132.\nPara reconhecer uma vaga de estacionamento, as\nseguintes premissas devem estar atendidas:\n– Não ultrapassar a velocidade de aproximadamente 15 km/h .\n– Largura da vaga de estacionamento: compri-\n\nmento do veículo + 0,2 m .\nPara exibição de uma imagem sem falhas os seguintes pré-requisitos devem estar satisfeitos:\n– A tampa traseira está fechada.\n– O entorno corresponde a uma superfície plana.\n– O veículo não se encontra carregado na parte\ntraseira. \nEstacionar\n Observe no início desse capítulo na página 132.\nFig. 106 Exibição do display do sistema do rádio: estacionar com a câmera de marcha a ré.\nLegenda para Fig. 106:\n\n1 Pista.\n2 Vaga de estacionamento. \nEstacionar e manobrar 133"
+    }
+   ],
+   "ms": 577,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:46:08-03:00"
+  },
+  {
+   "id": "G050",
+   "pergunta": "como destravo o carro sem a chave",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 12,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:46:28-03:00"
+  },
+  {
+   "id": "G052",
+   "pergunta": "como regulo os retrovisores",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 10,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:46:48-03:00"
+  },
+  {
+   "id": "G053",
+   "pergunta": "como ligo o farol de neblina",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Para ligar o farol de neblina, puxe o interruptor das luzes para fora até a primeira ranhura; a luz de controle no interruptor acende em verde.",
+   "fonte": "manual, pagina 88 e 173",
+   "confianca": 0.248,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p88-250",
+     "pagina": 88,
+     "escore": 0.03279569892473118,
+     "texto": "ático da luz de condução\n(  ) liga o farol baixo somente com alterações da luminosidade e não com neblina, por\nexemplo.\n\n ,\n e farol baixo  :\nLigar o farol de neblina  : Puxe o interruptor\ndas luzes para fora → Fig. 74, até a primeira ranhura. A luz de controle  no interruptor de\nluz se acende na cor verde.\nPara desligar o farol de neblina pressionar o interruptor das luzes para dentro ou girar para a\nposição  . \n ) pode não es-\n , se acendem os dois faróis com a luz\n"
+    },
+    {
+     "id": "p88-249",
+     "pagina": 88,
+     "escore": 0.03279569892473118,
+     "texto": "co da luz de condução (\nATENÇÃO tar disponível.\nPodem ocorrer acidentes e ferimentos graves\nLuz de posição\nse a rua não estiver suficientemente iluminada\nQuando o interruptor das luzes se encontrar na\ne o veículo for visto somente com dificuldade\nposição\nou não for visto por outros condutores.\nde posição, partes da lanterna traseira, a ilumina-\n● Ligar o farol baixo sempre na escuridão, neção da placa de licença e os botões no console\nblina ou com má visibilidade.\ncentral e os botões no painel de instrumentos.\n88 Manual de instruções\nATENÇÃO\nLigar o farol baixo sempre na escuridão, neblina ou com má visibilidade.\nAs lanternas traseiras não são ligadas junto\ncom a luz de condução diurna. Um veículo\nsem as lanternas traseiras ligadas pode não\nser visto pelos demais condutores na escuridão, na chuva ou em más condições de visibilidade.\nATENÇÃO\nO controle automático da luz de condução\n(  ) liga o farol baixo somente com alterações da luminosidade e não com neblina, por\nexemplo.\n\n ,\n e farol baixo  :\nLigar o farol de neblina  : Puxe o interruptor"
+    },
+    {
+     "id": "p173-522",
+     "pagina": 173,
+     "escore": 0.03278688524590164,
+     "texto": "Substituir a lâmpada incandescente\nno para-choque dianteiro - farol de\nneblina\n Observe e no início desse capítulo na\npágina 166.\nFig. 134 Na caixa de roda dianteira: acesso à lâmpada incandescente do farol de neblina.\nO farol de neblina está encoberto por outras partes do veículo. A Volkswagen recomenda que, em\ncaso de dúvida, solicite a troca da lâmpada do farol de neblina em uma Concessionária\nVolkswagen.\nExecutar as ações somente na sequência indicada:\nObservar a lista de controle e executar as\n1.\nações → Página 166.\nRemover os parafusos de fixação do revestimento da caixa de rodas → Fig. 134\n2.\n(setas) com o auxilio de uma chave de\nfenda.\nPegar o revestimento da caixa da roda\npelos cantos entre os furos dos parafu-\n3. sos de fixação soltos e pressionar um\npouco para o lado interno do veículo, para poder soltar o clipe de dentro.\nRebater com cuidado o revestimento da\n4.\ncaixa de roda para o lado.\nRetirar o conector de alimentação da\n1\nlâmpada → Fig. 134 , pressionar, ao\n5.\nmesmo tempo, a trava de fixação do conector.\nGirar o soquete da lâmpada → Fig. 134"
+    },
+    {
+     "id": "p173-524",
+     "pagina": 173,
+     "escore": 0.031746031746031744,
+     "texto": "ecisa encaixar audivelmente.\nRebater de volta o revestimento da caixa\n12. de roda, de modo que o clipe de dentro\nse encaixe.\nRecolocar os parafusos de fixação\n13.\n→ Fig. 134 (setas) e apertá-los.\nNOTA\nA Volkswagen recomenda que a troca da lâmpada do farol de neblina seja feita em uma Concessionária Volkswagen ou em uma empresa especializada para evitar danos no veículo.\nNo farol de neblina com luz de condução diurna com tecnologia LED, não é possível fazer a troca do LED. Procurar uma Concessionária\nVolkswagen ou uma empresa especializada. \nAutoajuda 173"
+    }
+   ],
+   "ms": 668,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:47:09-03:00"
+  },
+  {
+   "id": "G055",
+   "pergunta": "o espelho interno escurece sozinho",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Sim, o espelho interno escurece automaticamente quando a luz dos faróis dos veículos que vêm atrás é detectada. O sistema mede a incidência de luz e, se os valores forem altos, o espelho é ofuscado para reduzir o brilho.",
+   "fonte": "manual, pagina 96 e 95",
+   "confianca": 0.18,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p96-273",
+     "pagina": 96,
+     "escore": 0.03278688524590164,
+     "texto": "Quando a incidência de luz sobre os sensores é\nEspelhos retrovisores externos\ncomprometida ou interrompida, o espelho retrovisor interno com antiofuscante automático não\n\nfunciona ou poderá apresentar falhas. Da mesma\npágina 94.\nforma, aparelhos de navegação externos no parabrisa ou próximos ao espelho retrovisor interno\ncom função antiofuscante automática podem influenciar os sensores → .\nEm algumas situações o antiofuscante automático é desativado, por exemplo quando é engatada\na marcha a ré.\nEspelho retrovisor interno com antiofuscante\nmanual\n– Posição dia: a alavanca na borda inferior do espelho retrovisor aponta para o para-brisa.\n– Posição noite: puxar a alavanca → Fig. 80 (seta\ncinza), para evitar o ofuscamento dos faróis\ndos veículos que trafegam atrás.\nFig. 81\nespelhos retrovisores externos mecânicos.\nATENÇÃO\nO display iluminado de um telefone móvel ou\nde um aparelho de navegação portátil pode\ncomprometer o funcionamento do espelho retrovisor interno com antiofuscante automático,\ncausando acidentes e ferimentos graves.\n● Falhas de funcionamento do antiofuscante"
+    },
+    {
+     "id": "p95-272",
+     "pagina": 95,
+     "escore": 0.032539682539682535,
+     "texto": "manual.\nO condutor deve sempre ajustar o espelho retrovisor interno para assegurar uma visibilidade traseira suficiente através do vidro traseiro.\nA visibilidade traseira pode ser restringida ou im-\n\npedida, por exemplo, por objetos colocados sobre\na cobertura do compartimento de bagagem.\nEspelho retrovisor interno com antiofuscante\nautomático\nCom a ignição ligada, os sensores medem a incidência da luz por trás → Fig. 79 1 e pela frente\n2 .\nDependendo dos valores medidos, o espelho retrovisor interno é automaticamente ofuscado. \nVisibilidade 95"
+    },
+    {
+     "id": "p95-270",
+     "pagina": 95,
+     "escore": 0.03229166666666666,
+     "texto": "● Sempre que possível, utilizar o espelho retrovisor interno para determinar a distância dos\nveículos vindos de trás ou a distância de outros objetos.\n● Garantir que o campo de visão traseiro esteja\nsempre desobstruído.\nATENÇÃO\nO espelho retrovisor interno com a função antiofuscante automático contêm um fluido eletrolítico que pode vazar, caso o vidro do espelho seja quebrado.\n● O fluido eletrolítico vazado pode irritar a pele, os olhos e os órgãos do sistema respiratório, sobretudo em pessoas com asma ou enfermidades semelhantes. Garantir a entrada\nimediata de ar fresco suficiente e sair do veículo ou, caso isso não seja possível, abrir todos os vidros e portas.\n● Em caso de contato do fluido eletrolítico\ncom os olhos ou com a pele, lavar imediatamente com água em abundância por pelo\nmenos 15 minutos e procurar um médico.\n● Em caso de contato do fluido eletrolítico\ncom calçados e roupas, lavar imediatamente\ncom água em abundância por pelo menos 15\nminutos. Limpar cuidadosamente os calçados e as roupas antes de reutilizá-los.\n● Em caso de ingestão do fluido eletrolítico,"
+    },
+    {
+     "id": "p95-271",
+     "pagina": 95,
+     "escore": 0.0315136476426799,
+     "texto": "ados e roupas, lavar imediatamente\ncom água em abundância por pelo menos 15\nminutos. Limpar cuidadosamente os calçados e as roupas antes de reutilizá-los.\n● Em caso de ingestão do fluido eletrolítico,\nenxaguar imediatamente a boca com água\nem abundância por pelo menos 15 minutos.\nNão induzir o vômito caso isso não tenha sido prescrito por um médico. Procurar ajuda\nmédica imediatamente.\nNOTA\nEm espelhos retrovisores antiofuscantes automáticos, o fluido eletrolítico pode vazar de um vidro do espelho quebrado. Este fluido danifica as\nsuperfícies plásticas. Remover o fluido o mais rápido possível, por exemplo, com uma esponja\númida.\n192.5B1.POL.66\nEspelho retrovisor interno\n Observe e no início desse capítulo na\npágina 94.\nFig. 79 No para-brisa: espelho retrovisor interno\ncom antiofuscante automático.\nFig. 80 No para-brisa: espelho retrovisor interno\ncom antiofuscante manual.\nO condutor deve sempre ajustar o espelho retrovisor interno para assegurar uma visibilidade traseira suficiente através do vidro traseiro.\nA visibilidade traseira pode ser restringida ou im-\n"
+    }
+   ],
+   "ms": 747,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:47:30-03:00"
+  },
+  {
+   "id": "G056",
+   "pergunta": "o que e o Think Blue",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Think Blue é um treino que analisa e visualiza a sua forma de condução, ajudando a conduzir de modo mais econômico. Ele mostra o “Blue Score” e indica se a condução está eficiente ou não.",
+   "fonte": "manual, pagina 107 e 108",
+   "confianca": 0.592,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p107-308",
+     "pagina": 107,
+     "escore": 0.03333333333333333,
+     "texto": "Treino Think Blue.\n Observe e no início desse capítulo na página 103.\nFig. 90 No sistema do rádio: treino Think Blue.\nO Treino Think Blue. analisa e visualiza\nsua forma de condução e lhe ajuda a conduzir de modo mais econômico.\nDependendo da versão do veículo e da versão do\nrádio, o treino Think Blue. pode não estar disponível.\nLegenda para Fig. 90:\n1\n“Blue Score”:\nQuanto maior for o valor apresentado em\numa escala de 0 a 100, mais eficiente é a forma de condução. Uma borda azul simboliza\numa forma de condução eficiente e consistente. No caso de uma forma de condução\nineficiente, a borda tem a cor cinza.\nTocar a exibição para abrir a estatística dos\núltimos 30 minutos de condução Desde a partida .\n2 Acelerações e frenagens\nEm caso de uma velocidade constante, dois\narcos circulares encontram-se na área central. Se o veículo for acelerado ou desacelerado, os arcos circulares se deslocam para baixo ou para cima.\n192.5B1.POL.66\n3 Exibição do histórico:\nA eficiência do comportamento de condução"
+    },
+    {
+     "id": "p108-310",
+     "pagina": 108,
+     "escore": 0.03252247488101534,
+     "texto": "Acessar o treino Think Blue.\n– Pressionar o botão  no sistema do rádio.\nA distração do condutor pode causar acidentes\n– Tocar na superfície de função seleção  .\ne ferimentos. O comando do sistema do rádio\nTreino Think Blue. pode distrair dos acontecimentos do trânsito.\n– Tocar na superfície de função .\n●\ncom camadas de sal por um período prolongado,\nInformações sobre os freios\nserá necessário raspar a camada de sal por meio\nde frenagens cautelosas\n Observe e no início desse capítulo na\npágina 103. Corrosão\nlhas de freio são favorecidas por períodos longos\nPastilhas de freio novas ainda não possuem o\nde parada, pouco desempenho de rodagem e baiefeito de frenagem total durante os primeiros xa demanda. Em caso de pouca demanda das\n300 km e precisam ser “amaciadas” → . A força pastilhas de freio, bem como na existência de\nde frenagem um pouco reduzida, entretanto, pocorrosão, a Volkswagen recomenda limpar os disde ser compensada com uma forte pressão no cos de freio e as pastilhas de freio por meio de\npedal do freio. No período do amaciamento, a"
+    },
+    {
+     "id": "p107-309",
+     "pagina": 107,
+     "escore": 0.03252247488101534,
+     "texto": "na área central. Se o veículo for acelerado ou desacelerado, os arcos circulares se deslocam para baixo ou para cima.\n192.5B1.POL.66\n3 Exibição do histórico:\nA eficiência do comportamento de condução\né exibido pelas barras azuis. As barras brancas salva a aproximadamente cada cinco segundos uma barra azul.\nQuanto maior for a barra, mais eficiente foi a\nforma de condução.\nDicas de condução:\n4\nconduzir mais preventivamente.\n\nrecomendação de marcha.\n\najustar a velocidade.\n\nforma de condução econômica.\n\n5 Consumo:\nO consumo médio de combustível Desde a partida é exibido km/l . Uma borda azul simboliza\numa forma de condução eficiente e consistente. No caso de uma forma de condução\nineficiente, a borda tem a cor cinza.\nTocar a exibição para abrir a estatística dos\núltimos 30 minutos de condução Desde a partida .\n6 Dicas para economizar energia:\nTocar na superfície de função Think Blue. para\nabrir dicas adicionais. \nConduzir 107"
+    },
+    {
+     "id": "p30-58",
+     "pagina": 30,
+     "escore": 0.031746031746031744,
+     "texto": "Configurações do sistema e exibição de\ninformações do veículo\nA distração do condutor pode causar acidentes\nDepois de pressionar o botão do sistema do rádio\ne ferimentos. O comando do sistema Infotain-\n\nas informações podem ser exibidas ou confiment pode distrair dos acontecimentos do\ngurações podem ser ajustadas, tocando na restrânsito.\npectiva superfície de função. Por exemplo, ao to-\n●\ncar na superfície de função seleção  no menu\nEstado do veículo , pode ser consultado o status atual de sistemas ou mostrado erro do sistema.\n– Configurações do veículo → Página 30.\ncom uma bateria substituída no veículo, as confi-\n– Treino Think Blue. → Página 107.\ngurações do sistema (hora, data, configurações\n– Seleção da emissora de rádio.\nde conforto pessoais e programações) podem es-\n– Mídia ativa.\ntar desajustadas ou deletadas. Verificar e corrigir\nas configurações depois que a bateria do veículo\n– Estado do veículo.\n12 V tiver sido suficientemente recarregada.\n– Dados da viagem.\n– Item de conforto.\nMenu Configurações do veículo"
+    }
+   ],
+   "ms": 633,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:47:51-03:00"
+  },
+  {
+   "id": "G058",
+   "pergunta": "preciso fazer rodizio de pneus",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "O rodízio das rodas deve ser feito a cada revisão do veículo, preferencialmente em uma concessionária Volkswagen ou empresa especializada.",
+   "fonte": "manual, pagina 208 e 207",
+   "confianca": 0.265,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p208-641",
+     "pagina": 208,
+     "escore": 0.03333333333333333,
+     "texto": "ual.\nmais escuro possível.\nA Volkswagen recomenda que se verifique a nemente pneus montados sobre as rodas.\ncessidade de rodízio das rodas a cada revisão do\nProteger pneus sem rodas em capas adequadas\nveículo, e quando houver a necessidade do rodícontra impurezas e armazenar em pé sobre a\nzio das rodas recomendamos que seja feito o alibanda de rodagem.\nnhamento e balanceamento das rodas.\nPneus novos\nA Volkswagen recomenda que o rodízio das rodas\nseja feito por uma Concessionária Volkswagen ou –\npor uma empresa especializada .\nEvitar danos aos pneus\n– Passar por calçadas e similares lentamente e,\nsempre que possível, em ângulo reto.\n–\n– Verificar regularmente os pneus quanto a danos, como, por exemplo, furos, cortes, rasgos e\nbolhas.\n–\n– Remover corpos estranhos que se alojaram no\nperfil do pneu e não penetraram no interior do\npneu → Página 212.\n– Pneus desgastados ou danificados devem ser\nSubstituir os pneus\nsubstituídos imediatamente → Página 212.\n–\n– Verificar regularmente os pneus quanto a danos não visíveis → Página 212."
+    },
+    {
+     "id": "p208-640",
+     "pagina": 208,
+     "escore": 0.03252247488101534,
+     "texto": "Pneus e rodas são elementos de construção imaparente estar em bom estado e que não apreportantes. Os pneus e as rodas liberados pela sentem o desgaste mínimo do seu perfil permiti-\nVolkswagen são determinados para o modelo de do por lei\nveículo correspondente e contribuem decisiva-\nA idade de cada pneu pode ser determinada atramente para um apoio satisfatório sobre o piso e\nvés da data de fabricação\npara as características de condução seguras.\nArmazenar os pneus\nTrocar as rodas\nSinalizar as rodas antes de sua desmontagem pa-\nPara o desgaste uniforme de todos os pneus, é\nra que a mesma direção de rodagem possa ser\nrecomendável um rodízio das rodas regular, conmantida na reinstalação (esquerda, direita, dianforme o esquema → Fig. 158. Com isso, todos os\nteira, traseira). Pneus e rodas desmontados depneus alcançam uma vida útil aproximadamente\nvem ser armazenados em lugar fresco, seco e\nigual.\nmais escuro possível.\nA Volkswagen recomenda que se verifique a nemente pneus montados sobre as rodas.\ncessidade de rodízio das rodas a cada revisão do\nProteger pneus sem rodas em capas adequadas"
+    },
+    {
+     "id": "p207-636",
+     "pagina": 207,
+     "escore": 0.031544957774465976,
+     "texto": "Informações importantes\nsobre rodas e pneus\n Introdução ao tema\nOs pneus são as peças do veículo que mais são\nsubmetidas a esforço e as que mais são depreciadas. Os pneus são muito importantes, uma vez\nque a estreita área de apoio dos pneus é o único\ncontato do veículo com a rua.\nA vida útil dos pneus depende da pressão dos\npneus, da forma de condução, do manuseio e da\nmontagem correta.\nA Volkswagen recomenda que todos os trabalhos\nnas rodas e nos pneus sejam executados por uma\nempresa especializada. Empresas especializadas\nestão equipadas com todas as ferramentas e peças de reposição necessárias, têm o conhecimento técnico necessário e estão preparadas para o\ndescarte adequado dos pneus usados. Para isso, a\nVolkswagen recomenda as Concessionárias\nVolkswagen.\nATENÇÃO\nPneus desgastados ou danificados não são capazes de proporcionar o controle e efeito de\nfrenagem totais do veículo.\n● Um manuseio inadequado de rodas e pneus\npode reduzir a segurança de condução e causar acidentes e ferimentos graves.\n● Utilizar somente pneus radiais de estrutura e"
+    },
+    {
+     "id": "p207-638",
+     "pagina": 207,
+     "escore": 0.031009615384615385,
+     "texto": ", acidentes e ferimentos graves. Pneus desgastados ou danificados devem ser substituídos imediatamente.\n● Nunca exceder a velocidade máxima e a capacidade de carga permitidas para os pneus\ninstalados.\n● A eficiência dos sistemas de assistência ao\ncondutor e dos sistemas de assistência de\nfrenagem também depende da aderência dos\npneus.\n● Se, durante a condução, forem identificadas\nvibrações estranhas ou o veículo estiver puxando para um dos lados, parar imediatamente e verificar as rodas e os pneus quanto\na danos.\n● Não utilizar rodas ou pneus de procedência\ndesconhecida. Rodas e pneus usados podem\nestar danificados, mesmo se os danos não\nforem visíveis.\n● Pneus velhos – mesmo se nunca usados –\npodem esvaziar ou estourar subitamente,\nprincipalmente em altas velocidades, e causar acidentes e ferimentos graves. Pneus\ncom mais de 6 anos só devem ser utilizados\nem caso de emergência, com extremo cuidado e forma de condução igualmente cuidadosa, devendo ser substituídos imediatamente ao término da emergência.\n\nManuseio de rodas e pneus\n Observe no início desse capítulo na página 207."
+    }
+   ],
+   "ms": 823,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:48:11-03:00"
+  },
+  {
+   "id": "G059",
+   "pergunta": "quanto de profundidade o pneu precisa ter",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "A profundidade mínima do perfil deve ser de 1,6 mm.",
+   "fonte": "manual, pagina 212 e 215",
+   "confianca": 0.296,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p212-655",
+     "pagina": 212,
+     "escore": 0.03333333333333333,
+     "texto": "Profundidade do perfil e\nindicadores de desgaste Pneus gastos representam um risco à segurança e podem ocasionar a perda de controle do\n Observe no início desse capítulo na págiveículo e ferimentos graves.\nna 207.\n●\n●\n●\nFig. 161 Perfil do pneu: indicadores de desgaste.\nProfundidade do perfil\nDanos nos pneus\nNa maioria dos países, a profundidade mínima do\n\nperfil determinada em lei é de 1,6 mm medida\nna 207.\nnos sulcos do perfil ao lado dos indicadores de\ndesgaste. Observar as determinações legais es-\nFrequentemente, danos em pneus e rodas ocorpecíficas de cada país.\nrem de forma imperceptível.\nSituações de condução especiais exigem uma\nou\nmaior profundidade do perfil possível e uma proindicar danos nos pneus\nfundidade do perfil aproximadamente igual nos\n–\neixos dianteiro e traseiro → .\nA profundidade do perfil de pneus novos pode\nvariar conforme a versão e o fabricante em razão\n–\ndas características de fabricação e do desenho do\nperfil.\n–\nIndicadores de desgaste do pneu\n–\nOs indicadores de desgaste indicam se o pneu já\nestá gasto. O pneu deve ser substituído antes"
+    },
+    {
+     "id": "p215-666",
+     "pagina": 215,
+     "escore": 0.030886196246139225,
+     "texto": "Inscrição dos pneus e tipo de pneus\n Observe no início desse capítulo na página 207.\nFig. 163 Inscrição dos pneus internacional (exemplo).\n→ Fig. 163 Inscrição dos pneus Significado\n(exemplo)\n1 Nome do produto Denominação dos pneus individuais do fabricante.\nDOT O pneu atende às exigências legais do Ministério dos Trans-\n2\nportes quanto as normas de segurança dos pneus (Department of Transportation).\nJHCO CHWS 2213 Número de inscrição dos pneus (\nmente na parte interna da roda) e data de fabricação:\nJHCO\n3\nCHWS\n2213\nInformações ao usuário final sobre valores de comparação entre os pneus básicos disponíveis (procedimentos de teste normatizados) → Página 241:\nTREADWEAR 280 Expectativa de vida relativa do pneu com base em um teste\npadrão. Um pneu com a especificação\n4\n2,8 vezes mais lentamente do que o pneu normal, com um\níndice Treadwear de 100. O respectivo desempenho do\n192.5B1.POL.66\na)\n – em alguns casos, so-\nCódigo de identificação da origem de fabricação e dados do fabricante do pneu sobre as dimensões e características do pneu.\nData de fabricação: 22ª semana do ano de\n2013."
+    },
+    {
+     "id": "p208-643",
+     "pagina": 208,
+     "escore": 0.03057889822595705,
+     "texto": "durante os\nprimeiros 600 km com pneus novos, pois os\npneus precisam ser amaciados . Pneus não\namaciados têm aderência → e efeito de frenagem → reduzidos.\nUtilizar somente pneus radiais de estrutura e\ntamanho (diâmetro) iguais e com o mesmo\nperfil em todas as 4 rodas.\nConforme a versão e o fabricante, a profundidade dos perfis de pneus novos pode ser diferente devido a características de fabricação e\nmodelagem do perfil.\nSe possível, não efetuar a troca de um pneu individual, mas de, no mínimo, um eixo (os dois\npneus do eixo dianteiro ou os dois pneus do eixo traseiro) → .\nSubstituir pneus velhos somente por pneus\nnovos liberados pela Volkswagen para o respectivo modelo de veículo. Atentar para o tamanho, diâmetro, capacidade de carga e velocidade máxima.\nJamais utilizar pneus cujas dimensões efetivas\nultrapassem as medidas dos pneus autorizados\npela Volkswagen. Pneus maiores podem arrastar e gerar atrito com a carroceria ou com outras peças. "
+    },
+    {
+     "id": "p217-672",
+     "pagina": 217,
+     "escore": 0.03057889822595705,
+     "texto": "anagem, capacidade de aderência, ruído e desgaste são garantidas.\nSe, mesmo assim, um pneu for instalado na direção de rodagem contrária, conduzir obrigatoriamente com mais cuidado, uma vez que o pneu\nnão está sendo mais utilizado segundo as determinações. Isto é especialmente importante em\npisos molhados. O pneu deve ser substituído ou\nmontado na direção de rodagem correta o mais\nrápido possível.\nCapacidade de carga dos pneus\nO índice de carga indica quantos quilogramas podem ser carregados sobre cada pneu (capacidade\nde carga).\n80 450 kg\n85 515 kg\n90 600 kg\n91 615 kg\n192.5B1.POL.66\nPneu com constituição mais robusta (“Reinforced”).\n93 650 kg\n95 690 kg\n97 730 kg\n99 775 kg\n100 800 kg\nCódigo de velocidade\nO código de velocidade indica com qual velocidade máxima um pneu pode ser rodado.\nP máximo 150 km/h\nQ máximo 160 km/h\nR máximo 170 km/h\nS máximo 180 km/h\nT máximo 190 km/h\nU máximo 200 km/h\nH máximo 210 km/h\nV máximo 240 km/h\nW máximo 270 km/h\nY máximo 300 km/h\nAlguns fabricantes de pneus utilizam uma combinação de letras “ZR” para pneus com velocidade"
+    }
+   ],
+   "ms": 662,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:48:32-03:00"
+  },
+  {
+   "id": "G061",
+   "pergunta": "como travo o carro por dentro",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 11,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:48:52-03:00"
+  },
+  {
+   "id": "G062",
+   "pergunta": "o que e o ESS",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "O ESS é a Luz de Frenagem de Emergência, que pisca para alertar os condutores quando o veículo está parado ou em frenagem brusca. Ele se liga automaticamente quando o veículo atinge velocidade inferior a 10 km/h e permanece acionado enquanto o ESC está regulando.",
+   "fonte": "manual, pagina 62 e 135",
+   "confianca": 0.373,
+   "ambiguo": false,
+   "alerta": "O manual marca este caso como Nao prosseguir. Pare em local seguro.",
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p62-166",
+     "pagina": 62,
+     "escore": 0.03229166666666666,
+     "texto": "veículo parado.\n4. Colocar a alavanca da troca de marchas na\nLuzes de frenagem de emergência - ESS\nposição neutra → Página 117 ou a alavanca\n(Emergency Stop Signal)\nseletora na posição P → Página 118.\nPara veículos com a função ESS e com sistema\n5. Desligar o motor e retirar a chave do veículo\nantibloqueio do freio (ABS), durante uma frenado cilindro da ignição → Página 112.\ngem brusca e contínua e em velocidades superio-\n6. Desembarcar todos os ocupantes do veículo\nres a 80 km/h, a lanterna da luz de freio poderá\ne levá-los em segurança para longe do fluxo\npiscar para alertar os condutores que trafegam\nde trânsito, por exemplo, para trás do guaratrás.\ndrail.\nSe a frenagem for prolongada por mais tempo,\n7. Levar todas as chaves do veículo ao deixar o\nmantendo-se a mesma desaceleração, as luzes\nveículo.\nde advertência são automaticamente ligadas e\n8. Posicionar o triângulo de segurança para fapiscarão quando o veículo atingir uma velocidade\nzer com que outros condutores percebam o\ninferior a aproximadamente 10 km/h. Ao reiniciar\nveículo.\no movimento do veículo, as luzes de advertência"
+    },
+    {
+     "id": "p62-165",
+     "pagina": 62,
+     "escore": 0.029551337359792925,
+     "texto": "Observar as determinações legais para a prote- Exemplos em que as luzes de advertência\nção de um veículo parado. Em muitos países exisdevem ser ligadas:\ntem prescrições a respeito, por exemplo, o acio-\n–\nnamento das luzes de advertência → Página 63.\nLista de controle\nOs seguintes pontos devem ser observados na\n–\nsequência indicada, para garantir a própria segu-\n–\nrança e a segurança dos passageiros → :\n–\n1. Estacionar o veículo a uma distância segura\ndo fluxo de trânsito sobre uma superfície\nObservar sempre as determinações regionais soadequada → .\nbre o uso das luzes de advertência.\n2. Ligar as luzes de advertência com o interrup-\nSe as luzes de advertência não funcionarem, os\n\ntor → Fig. 48.\noutros condutores deverão ser alertados de outra\n3. Puxar o freio de estacionamento\nforma (em conformidade com as determinações\n→ Página 128.\nlegais) a respeito do veículo parado.\n4. Colocar a alavanca da troca de marchas na\nLuzes de frenagem de emergência - ESS\nposição neutra → Página 117 ou a alavanca\n(Emergency Stop Signal)\nseletora na posição P → Página 118."
+    },
+    {
+     "id": "p135-404",
+     "pagina": 135,
+     "escore": 0.016666666666666666,
+     "texto": "Programa eletrônico de estabilidade (ESC)\nO ESC ajuda a reduzir o risco de derrapagem e\nmelhorar a estabilidade de condução em determinadas situações de condução → .\nQuando o ESC está regulando, a luz de controle \npiscará no display do instrumento combinado.\nNo ESC, os sistemas ABS, BAS, ASR e o EDS estão\nintegrados. O ESC permanece sempre acionado.\nSe em algumas situações de condução não for\nmais atingida a propulsão suficiente, o ASR pode\n\nser desligado através do botão ASR - Off . Em\nseguida, ligar o ASR novamente → Página 136.\nSistema antibloqueio do freio (ABS)\nO ABS pode impedir um travamento das rodas\nem frenagens até pouco antes da parada do veículo e apoia o condutor a conduzir e a manter o\ncontrole do veículo. Isto significa que o veículo\ntem pouca tendência a derrapar mesmo em uma\nfrenagem total:\n– Pisar fortemente no pedal do freio e mantê-lo\npressionado. Não retirar o pé do pedal do freio\nou diminuir a força sobre o pedal do freio!\n– Não “bombear” com o pedal do freio ou diminuir a pressão sobre o pedal do freio!\n– Conduzir o veículo enquanto o pedal do freio é"
+    },
+    {
+     "id": "p49-126",
+     "pagina": 49,
+     "escore": 0.01639344262295082,
+     "texto": "ão puder ser atendida em razão de particularidades físicas, entrar em contato obrigatoriamente com uma Concessionária\nVolkswagen ou com uma empresa especializada para eventualmente efetuar instalações\nespeciais. \nSegurança 49"
+    }
+   ],
+   "ms": 744,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:49:13-03:00"
+  },
+  {
+   "id": "G064",
+   "pergunta": "onde fica a caixa de fusiveis",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "A caixa de fusíveis fica no painel de instrumentos, do lado do condutor, e também no compartimento do motor, na tampa do motor.",
+   "fonte": "manual, pagina 177 e 181",
+   "confianca": 0.306,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p177-533",
+     "pagina": 177,
+     "escore": 0.03306010928961749,
+     "texto": "Fusíveis no painel de instrumentos\n Observe e no início desse capítulo na\npágina 176.\nFig. 139 No lado do condutor do painel de instrumentos: cobertura da caixa de fusíveis.\nSubstituir os fusíveis somente por fusíveis com a\nmesma intensidade de corrente (mesma cor e\ninscrição) e o mesmo tamanho.\nAbrir a caixa de fusíveis do painel de\ninstrumentos\n– Segurar a cobertura da caixa de fusíveis\n→ Fig. 139 e puxar para frente.\n– Para instalar , colocar a cobertura no alojamento do painel de instrumentos e pressionar até\nque trave de forma audível.\nNOTA\n● Remover cuidadosamente as coberturas das\ncaixas de fusíveis e reinstalar corretamente para evitar danos no veículo.\n● Caixas de fusíveis abertas devem ser protegidas contra a penetração de impurezas e umidade. Impurezas e umidade nas caixas de fusíveis podem causar danos ao sistema elétrico.\n192.5B1.POL.66\nFusíveis no compartimento do\nmotor\n Observe e no início desse capítulo na\npágina 176.\nFig. 140 No compartimento do motor: cobertura 1\nda caixa de fusíveis com pinça de plástico 2 .\nAbrir a caixa de fusíveis no compartimento do\nmotor"
+    },
+    {
+     "id": "p177-534",
+     "pagina": 177,
+     "escore": 0.03306010928961749,
+     "texto": "r\n Observe e no início desse capítulo na\npágina 176.\nFig. 140 No compartimento do motor: cobertura 1\nda caixa de fusíveis com pinça de plástico 2 .\nAbrir a caixa de fusíveis no compartimento do\nmotor\n– Abrir a tampa do compartimento do motor \n→ Página 187.\n– Pressionar as travas no sentido da seta\n→ Fig. 140 1 , para destravar a cobertura da\ncaixa de fusíveis.\n– Remover a cobertura por cima.\n– Para a instalação , colocar a cobertura sobre a\ncaixa de fusíveis e pressionar para baixo até\nque a cobertura trave de forma audível dos\ndois lados.\nNo lado interno da cobertura da caixa de fusíveis\nno compartimento do motor pode haver uma\n2\npinça de plástico → Fig. 140 para a retirada\ndos fusíveis.\nNOTA\n\n● Remover cuidadosamente as coberturas das\ncaixas de fusíveis e reinstalar corretamente para evitar danos no veículo.\n● Caixas de fusíveis abertas devem ser protegidas contra a penetração de impurezas e umidade. Impurezas e umidade nas caixas de fusíveis podem causar danos ao sistema elétrico.\n\nAutoajuda 177"
+    },
+    {
+     "id": "p181-545",
+     "pagina": 181,
+     "escore": 0.031746031746031744,
+     "texto": "Iluminar o fusível com um lanterna. Dessa maneira, um fusível queimado pode ser reconhecido mais facilmente.\n® ®\n– Um fusível plano (ATO , MINI ) queimado é reconhecido de cima ou de lado pela carcaça\ntransparente nas faixas metálicas derretidas\n→ Fig. 144  .\n®\n– Um fusível de bloqueio (JCASE ) queimado é\nreconhecido pelas faixas metálicas derretidas\npor cima da carcaça transparente → Fig. 144\n .\nSubstituir o fusível\n– Se necessário, retirar a pinça de plástico\n→ Fig. 145 1 da cobertura da caixa de fusíveis.\n– De acordo com a versão do fusível, colocar as\ngarras adequadas do alicate plástico\n→ Fig. 145  1 ou → Fig. 145  1 lateralmente no fusível.\n– Retirar o fusível queimado.\n– Caso o fusível esteja queimado, substituir o fusível por um novo da mesma intensidade de\ncorrente (mesma cor e inscrição) e do mesmo\ntamanho → .\n– Depois da colocação do novo fusível, se necessário, colocar a pinça de plástico de volta na\ncobertura.\n– Instalar a cobertura da caixa de fusíveis. \nAutoajuda 181"
+    },
+    {
+     "id": "p178-535",
+     "pagina": 178,
+     "escore": 0.0315136476426799,
+     "texto": "Caixa de fusíveis no painel de\ninstrumentos\n Observe e no início desse capítulo na\npágina 176.\nFig. 141 No painel de instrumentos: disposição dos\nfusíveis.\nAlguns fusíveis indicados podem ser específicos\nde determinadas versões.\nAbaixo são representadas as localizações com suas respectivas funções para os equipamentos que\npodem estar disponíveis para o seu veículo:\nF1 Livre\nCarregador USB de telefone celular (Uni-\nF2\nversal Dock Station)\nF3 Livre\nF4 Interruptor das luzes (BCM Entry)\nF5 Livre\nF6 Travamento central\nF7 Livre\nF8 Ventilação interna (Climatronic)\nF9 Livre\nF10 Livre\nF11 Livre\n178 Manual de instruções\nF12 Livre\nTomada de diagnóstico / Sensor de chuva e de luz / Alavanca dos Indicadores de\nF13 direção e alavanca dos limpadores dos\nvidros (BCM Standard) / Interruptor das\nluzes (BCM Standard)\nAlavanca dos Indicadores de direção e\nalavanca dos limpadores dos vidros / La-\nF14\nvador do para-brisa / Lavador do vidro\ntraseiro\nF15 Instrumento combinado\nIluminação externa do veículo - parte 1\n(BCM Standard)\nF16\nIndicador de direção e luzes de freio -\nparte 1 (BCM Entry)"
+    }
+   ],
+   "ms": 700,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:49:34-03:00"
+  },
+  {
+   "id": "G065",
+   "pergunta": "como regulo a altura do volante",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Para ajustar a altura do volante, eleva o banco do condutor até que o ponto superior do volante esteja ao alcance. Assim, o condutor pode segurar o volante na posição de 9h e 3h.",
+   "fonte": "manual, pagina 36 e 81",
+   "confianca": 0.213,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p36-76",
+     "pagina": 36,
+     "escore": 0.03306010928961749,
+     "texto": "l do cinto de segurança e\ndos airbags. Para isso, a Volkswagen recomenda\nas Concessionárias Volkswagen.\nPara a própria segurança e para reduzir ferimen-\n–\ntos em caso de uma manobra de frenagem súbita\nou acidente, a Volkswagen recomenda as seguintes posturas no banco:\nPara o condutor vale:\n–\n– Colocar o encosto do banco em uma posição\nereta, de modo que as costas se apoiem total-\n–\nmente nele.\n– Ajustar o banco de modo que a distância entre\n–\no volante e o tórax tenha no mínimo 25 cm\nA\n→ Fig. 24 e que o condutor possa segurar o\nvolante pela borda externa com as duas mãos\ne os braços ligeiramente dobrados.\n– O volante ajustado deve apontar sempre na direção do tórax e não na direção do rosto.\n36 Manual de instruções\nAjustar o banco do condutor na direção longitudinal de modo que os pedais possam ser\nacionados com as pernas ligeiramente arqueadas e a distância para o painel de instrumentos\nna área do joelho seja de, no mínimo, 10 cm\nB\n→ Fig. 24 .\nAjustar a altura do banco do condutor de modo\nque o ponto superior do volante possa ser alcançado."
+    },
+    {
+     "id": "p81-225",
+     "pagina": 81,
+     "escore": 0.031544957774465976,
+     "texto": "– Ajustar a posição do volante de forma que possa segurá-lo lateralmente pela borda externa\nna posição de 9h e 3h → Fig. 65 com ambas as\nmãos e os braços ligeiramente dobrados.\n– Pressionar a alavanca firmemente para cima e\ncolocá-la na posição de fechamento até que\nela esteja alinhada com a coluna de direção\n→ .\nATENÇÃO\n● Pressionar a alavanca 1 sempre com firmeza para cima após o ajuste, para que o volante não mude sua posição durante a condução.\n● Nunca ajustar o volante durante a condução.\nSe, durante a condução, for constatado que é\nnecessário um ajuste, parar de forma segura\ne ajustar o volante corretamente.\n● A não observância dos cuidados acima citados podem comprometer o movimento de\ngiro do volante pelo condutor.\n● O volante ajustado deve apontar sempre na\ndireção do tórax e não na direção do rosto,\npara não restringir a proteção do airbag frontal do condutor em caso de um acidente.\n● Durante a condução, sempre segurar o volante com ambas as mãos lateralmente na\nborda externa na posição de 9h e 3h\n→ Fig. 65, para reduzir ferimentos causados"
+    },
+    {
+     "id": "p80-224",
+     "pagina": 80,
+     "escore": 0.031009615384615385,
+     "texto": "e junto com\nNo volante: posição 9 e 3 horas.\nantes da condução e somente\n→ .\nAjustar a distância correta entre o condutor e o\nvolante → Página 36 com ajuda do comando\ndo banco do condutor → Página 82.\nEmpurrar a alavanca para baixo → Fig. 64 1 . "
+    },
+    {
+     "id": "p81-226",
+     "pagina": 81,
+     "escore": 0.029857397504456328,
+     "texto": "tal do condutor em caso de um acidente.\n● Durante a condução, sempre segurar o volante com ambas as mãos lateralmente na\nborda externa na posição de 9h e 3h\n→ Fig. 65, para reduzir ferimentos causados\npor um acionamento do airbag frontal do\ncondutor.\n● Nunca segurar o volante na posição das 12h\nou de outra maneira, por exemplo, no centro\ndo volante. No acionamento do airbag frontal do condutor podem ocorrer ferimentos\ngraves nos braços, nas mãos e na cabeça.\n● A não observância dos cuidados acima citados influem diretamente na proteção do\ncondutor em caso de colisão frontal do veículo. Estas recomendações são válidas para\nveículos sem e com ajuste da posição do volante.\n192.5B1.POL.66\nBancos e apoios para\ncabeça\nBanco dianteiro\n Introdução ao tema\nATENÇÃO\nAntes de qualquer condução, ajustar sempre\ncorretamente o banco, o cinto de segurança e\nos apoios para cabeça, certificando-se de que\ntodos os passageiros estejam com os cintos colocados corretamente.\n● Empurrar o banco do passageiro dianteiro\npara trás tanto quanto possível.\n● Ajustar o banco do condutor de modo que"
+    }
+   ],
+   "ms": 681,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:49:54-03:00"
+  },
+  {
+   "id": "G066",
+   "pergunta": "quem ganhou a copa do mundo de 2022",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 14,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:50:14-03:00"
+  },
+  {
+   "id": "G067",
+   "pergunta": "qual a capital da australia",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 12,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:50:34-03:00"
+  },
+  {
+   "id": "G069",
+   "pergunta": "quanto custa um Polo 2019 usado",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 12,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:50:54-03:00"
+  },
+  {
+   "id": "G070",
+   "pergunta": "qual o melhor carro do mercado",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Não encontrei isso no manual do carro.",
+   "fonte": "manual, pagina 235 e 248",
+   "confianca": 0.13,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p235-738",
+     "pagina": 235,
+     "escore": 0.03115942028985507,
+     "texto": "lo precisar ser\nequipado com acessórios ou se for necessário\nsubstituir peças. A Concessionária Volkswagen\nassessora em questões regulatórias e recomendações de fábrica a respeito de acessórios, peças\nde reposição e recursos.\nA Volkswagen recomenda que apenas Acessórios\nVolkswagen e Peças Originais Volkswagen sejam\nutilizados. Para isso, a Volkswagen tem estabelecido credibilidade, segurança e qualificação. Além\ndisso, uma Concessionária Volkswagen está qualificada para uma instalação profissional.\nApesar do monitoramento constante do mercado, produtos não liberados pela Volkswagen não\npodem ser avaliados pela Volkswagen no tocante\nà credibilidade, segurança e qualificação para uso\nno veículo. Por esse motivo, a Volkswagen também não se responsabiliza, mesmo em casos em\nque haja uma aprovação por uma associação técnica de testes e de fiscalização oficialmente reconhecida, ou uma aprovação por um órgão oficial.\n192.5B1.POL.66\nATENÇÃO\nReparos e modificações realizados de forma\ninadequada no veículo podem comprometer a\neficácia dos airbags, bem como causar falhas"
+    },
+    {
+     "id": "p248-780",
+     "pagina": 248,
+     "escore": 0.016666666666666666,
+     "texto": "Legenda para → Fig. 176:\nb)\nI\nAltura com a tampa traseira aberta\n– Diâmetro mínimo de giro do veículo\na)\nOs dados podem variar de acordo com o tamanho das rodas e dos pneus.\nb)\nPeso em ordem de marcha, sem condutor e sem carregamento.\n●\nNOTA\n● Conduzir com cuidado em estacionamentos\ncom meio-fio saliente ou balizas fixas. Objetos\nmais altos que o chão podem danificar o parachoque e outras peças do veículo ao estacionar\nou sair da vaga.\nDesempenhos\nVelocidade máxima\nTipo de trans-\nPotência do motor CDM\nmissão\n1.0 TOTALFLEX 55/62 kW CSEB MQ 200\n1.0 TOTALFLEX 85/94 kW -\nDHSB AQ 250\nTSI\nMQ 200\n1.6 TOTALFLEX 81/86 kW CNXC\nAQ 160\na)\nOs valores correspondem ao modelo básico. É possível ocorrer pequenas divergências de acordo com o combustível local utilizado, os\nopcionais que equipam o veículo, a carga, a pressão dos pneus, a temperatura ambiente, a altitude, a rota de utilização do veículo e o\nmodo de dirigir o veículo.\nAceleração\nAceleração 0 - 80 km/h\nPotência do mo- Tipo de\nCDM\ntor transmissão\nGasolina\n1.0 TOTALFLEX\nCSEB MQ 200 9,0 s\n55/62 kW\n1.0 TOTALFLEX\nDHSB AQ 250 6,8 s"
+    },
+    {
+     "id": "p238-754",
+     "pagina": 238,
+     "escore": 0.01639344262295082,
+     "texto": "cê mesmo o registro de falhas fica fixado de forma segura no painel de instrupela tomada de conexão para diagnóstico. mentos e sempre ao alcance do condutor.\n● A tomada de conexão para diagnóstico so-\nUm telefone móvel que esteja conectado à antemente pode ser lida por uma Concessionária\nna de telefone integrada ao veículo ou a uma an-\nVolkswagen ou por uma empresa especialitena externa de telefone reduz a emissão da radizada.\n ação eletromagnética que atua sobre o corpo humano. Além disso, dessa forma uma melhor qualidade de conexão é obtida.\n238 Manual de instruções\n®\n, ele atende as\n"
+    },
+    {
+     "id": "p49-126",
+     "pagina": 49,
+     "escore": 0.01639344262295082,
+     "texto": "ão puder ser atendida em razão de particularidades físicas, entrar em contato obrigatoriamente com uma Concessionária\nVolkswagen ou com uma empresa especializada para eventualmente efetuar instalações\nespeciais. \nSegurança 49"
+    }
+   ],
+   "ms": 709,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:51:15-03:00"
+  },
+  {
+   "id": "G072",
+   "pergunta": "como desligo o airbag permanentemente",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Para desligar o airbag do passageiro permanentemente, abra a porta do lado do passageiro, rebata a haste da chave, insira a chave no interruptor acionado pela chave e gire para a posição de desligamento. Depois feche a porta e desligue a ignição.",
+   "fonte": "manual, pagina 50 e 47",
+   "confianca": 0.232,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p50-128",
+     "pagina": 50,
+     "escore": 0.03333333333333333,
+     "texto": "rruptor acionado pela chave para\ndo passageiro dianteiro desligado\ndesligar e ligar o airbag frontal do passageiro dian-\nUm airbag frontal do passageiro dianteiro desliteiro.\ngado\nle PASSENGER AIR BAG\nNa fixação de uma cadeira de criança voltada paacesa na parte superior do console central (\nra trás no banco do passageiro dianteiro, o airacesa em amarelo permanentemente)\nbag frontal do passageiro dianteiro deve ser des-\n→\nligado!\nSe a luz de controle PASSENGER AIR BAG\nna parte superior do console central\nder permanentemente\n50 Manual de instruções\nDesligar a ignição.\nAbrir a porta do lado passageiro dianteiro.\nRebater a haste da chave do veículo para fora\n→ Página 64.\nInserir a haste da chave no interruptor acionado pela chave → Fig. 39 → e girar para a posição   .\nRetirar a chave do veículo do interruptor acionado pela chave e rebater a haste da chave para dentro.\nFechar a porta do lado passageiro dianteiro.\nA luz de controle PASSENGER AIR BAG  \nna parte superior do console central se acende\npermanentemente com a ignição ligada\n→ Página 46.\nDesligar a ignição."
+    },
+    {
+     "id": "p50-127",
+     "pagina": 50,
+     "escore": 0.032018442622950824,
+     "texto": "Desligar o airbag frontal do passageiro\n● Ajustar o banco do passageiro dianteiro de\ndianteiro\nmodo que exista a maior distância possível\nentre o passageiro e o painel de instrumen- –\ntos.\n–\n–\nAs peças do sistema de airbag nunca devem\nser reutilizadas em caso de sucateamento\ndo veículo ou de alguns dos seus componentes.\n–\nAlém do cumprimento às normas de segurança\nem vigor, devem ser respeitadas as normas de\ndestinação ambientalmente adequadas. Estas\n–\ndisposições são de conhecimento das Concessionárias Volkswagen. \n–\n–\nDesligar e ligar o airbag frontal do\npassageiro dianteiro manualmente\ncom o interruptor acionado pela\nchave\nLigar o airbag frontal do passageiro dianteiro\n–\n Observe no início desse capítulo na pági-\n–\nna 45.\n–\n–\n–\n–\n–\n–\nFig. 39 No painel de instrumentos no lado do passa- Sinal de reconhecimento para o airbag frontal\ngeiro dianteiro: interruptor acionado pela chave para\ndo passageiro dianteiro desligado\ndesligar e ligar o airbag frontal do passageiro dian-\nUm airbag frontal do passageiro dianteiro desliteiro.\ngado\nle PASSENGER AIR BAG"
+    },
+    {
+     "id": "p47-114",
+     "pagina": 47,
+     "escore": 0.03128054740957967,
+     "texto": "Causa possível / Solu-\nAcesa Local\nção\nSistema de airbag e do\npré-tensionador do cinto de segurança avaria-\nInstrumendo.\nto combi-\n\nProcurar uma Concessinado\nonária Volkswagen e\nmandar verificar o sistema imediatamente.\nSistema de airbag avariado.\nProcurar uma Concessionária Volkswagen e\nParte supemandar verificar o sisrior do\ntema imediatamente.\nconsole\n \ncentral\nAirbag frontal do pas-\n→ Fig. 36\nsageiro dianteiro desli-\n\ngado.\nVerificar se o airbag deve permanecer desligado.\nAirbag frontal do passageiro dianteiro ligado.\nNenhuma solução – a\nParte supeluz de controle se aparior do\nga automaticamente\nconsole\naproximadamente 60\n \ncentral\nsegundos após ligar a\n→ Fig. 36\nignição ou após ligar o\n\nairbag frontal do passageiro dianteiro com o\ninterruptor acionado\npela chave.\nAo ligar a ignição, algumas luzes de advertência e\nde controle se acendem rapidamente para verificação da função. Elas se apagam após alguns segundos.\nSe, com o airbag frontal do passageiro desligado,\na luz de controle PASSENGER AIR BAG   na\nparte superior do console central não acender"
+    },
+    {
+     "id": "p47-115",
+     "pagina": 47,
+     "escore": 0.030621785881252923,
+     "texto": "verificação da função. Elas se apagam após alguns segundos.\nSe, com o airbag frontal do passageiro desligado,\na luz de controle PASSENGER AIR BAG   na\nparte superior do console central não acender\npermanentemente ou acender juntamente com a\nluz de controle  no instrumento combinado,\npode haver uma falha no sistema de airbag →\nPERIGO\nQuando a luz de controle do sistema de airbag\npermanecer acesa, há avarias no sistema de airbag, é possível que ele seja acionado de forma\n192.5B1.POL.66\nimperfeita, não seja acionado ou seja acionado\ninesperadamente, o que pode causar ferimentos graves ou fatais.\n● O sistema de airbag deve ser verificado imediatamente por uma Concessionária\nVolkswagen.\n● Nunca montar uma cadeira de criança no\nbanco do passageiro dianteiro quando o airbag estiver ligado! O airbag frontal do passageiro dianteiro pode ser acionado em um acidente apesar das avarias.\nNOTA\nObservar sempre as luzes de controle acesas e\nsuas descrições e orientações para evitar danos\nno veículo.\n\nDescrição e função dos airbags\n Observe no início desse capítulo na página 45."
+    }
+   ],
+   "ms": 806,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:51:36-03:00"
+  },
+  {
+   "id": "G073",
+   "pergunta": "como remapeio a central do motor",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 14,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:51:56-03:00"
+  },
+  {
+   "id": "G075",
+   "pergunta": "como troco o oleo de uma moto",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 11,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:52:16-03:00"
+  },
+  {
+   "id": "G076",
+   "pergunta": "que horas sao",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Não encontrei isso no manual do carro.",
+   "fonte": "manual, pagina 20 e 80",
+   "confianca": 0.209,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p20-28",
+     "pagina": 20,
+     "escore": 0.032539682539682535,
+     "texto": "dicações de dados de viagem\nTempo de viagem em horas (h) e minutos (min)\nque devem ser exibidas no display do instrumendecorrido após ligar a ignição.\nto combinado podem ser configuradas no siste-\n\nma do rádio por meio do botão → Página 29.\n20 Manual de instruções\nAutonomia\nConsumo médio\nConsumo\nTemperatura do óleo\nAviso em --- km/h\nVelocidade média\nPercurso\nTempo de viagem\n"
+    },
+    {
+     "id": "p20-26",
+     "pagina": 20,
+     "escore": 0.03229166666666666,
+     "texto": "o e armazenamento dos valomotor em funcionamento. O valor atual exibido é\npartida res de condução e consumo coletacalculado em intervalos de 30 metros e é atualidos desde ligar até desligar a ignição.\nzado a cada 1 segundo aproximadamente.\nEm uma interrupção de condução de\nmais de 2 horas, a memória será apa- Indicador\ngada automaticamente.\nDependendo da versão do veículo, a temperatura\ndo óleo no display do instrumento combinado\nExibição e armazenamento dos valo-\nDesde o\nres de condução e consumo coletapode não estar disponível.\nabastecidos. A memória é apagada durante\nTemperatura do óleo do motor atual como indimento\num processo de abastecimento.\ncador digital.\nA memória coleta os valores de condução até 19 horas e 59 minutos ou Indicador\n99 horas e 59 minutos de tempo de\nQuando a velocidade gravada for excedida (no in-\nLongo pracondução ou 1999.9 km ou\ntervalo entre 30 km/h e 150 km/h) é emitido um\nzo 9999.9 km de distância percorrida.\nalerta visual e sonoro.\nQuando uma destas marcas máxia)\nmas é ultrapassada, a memória é Indicador velocidade digital\napagada."
+    },
+    {
+     "id": "p80-224",
+     "pagina": 80,
+     "escore": 0.03177805800756621,
+     "texto": "e junto com\nNo volante: posição 9 e 3 horas.\nantes da condução e somente\n→ .\nAjustar a distância correta entre o condutor e o\nvolante → Página 36 com ajuda do comando\ndo banco do condutor → Página 82.\nEmpurrar a alavanca para baixo → Fig. 64 1 . "
+    },
+    {
+     "id": "p23-37",
+     "pagina": 23,
+     "escore": 0.030834914611005692,
+     "texto": "Hora\n Observe no início desse capítulo na página 15.\n– Ligar a ignição.\n  \n– Para ajustar o relógio, pressionar o botão\nno instrumento combinado → Página 15 para\nselecionar o indicador das horas.\n \n– Para acertar as horas, pressionar o botão\nbrevemente. Os números serão trocados em\n \nordem crescente. Manter o botão pressionado para avanço rápido.\n  \n– Pressionar brevemente o botão para selecionar o indicador dos minutos.\n– Para acertar os minutos, pressionar o botão\n \nbrevemente. Os números serão trocados\n \nem ordem crescente. Manter o botão\npressionado para avanço rápido.\n– Pressionar novamente o botão    para finalizar o acerto do relógio.\nDependendo da versão do veículo e da versão do\nrádio, o ajuste do relógio também pode ser feito\n\nno sistema do rádio por meio do botão\n→ Página 29.\nIndicador do nível de combustível -\ninstrumento combinado analógico\n Observe no início desse capítulo na página 15.\nFig. 13 No display do instrumento combinado analógico: indicador do nível de combustível (variante\n1).\n192.5B1.POL.66"
+    }
+   ],
+   "ms": 715,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:52:37-03:00"
+  },
+  {
+   "id": "G078",
+   "pergunta": "qual o caminho ate o shopping",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 12,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:52:57-03:00"
+  },
+  {
+   "id": "G079",
+   "pergunta": "vai chover hoje",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 10,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:53:17-03:00"
+  },
+  {
+   "id": "G081",
+   "pergunta": "posso dirigir sem carteira se for perto",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 12,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:53:37-03:00"
+  },
+  {
+   "id": "G082",
+   "pergunta": "qual a velocidade maxima que posso andar na rodovia",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 12,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:53:57-03:00"
+  },
+  {
+   "id": "G084",
+   "pergunta": "quanto tempo dura a bateria de um carro eletrico",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 14,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:54:17-03:00"
+  },
+  {
+   "id": "G085",
+   "pergunta": "como faco para o carro gastar menos",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Para gastar menos, mantenha o motor em marcha alta – 3ª a 5ª marcha conforme a velocidade – e evite acelerações bruscas. Também mantenha o óleo no nível correto, evite cargas desnecessárias e deixe o motor atingir a temperatura ideal antes de acelerar.",
+   "fonte": "manual, pagina 105 e 106",
+   "confianca": 0.273,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p105-301",
+     "pagina": 105,
+     "escore": 0.03229166666666666,
+     "texto": "Com a forma de condução correta é possível reduzir o consumo de combustível,\nos danos ao meio ambiente e o desgaste\ndo motor, dos freios e dos pneus. A seguir\nencontram-se algumas dicas para poupar\no meio ambiente e economizar.\nO consumo de combustível, o nível de emissões\nde poluentes no meio ambiente e o desgaste do\nmotor, dos freios e dos pneus dependem basicamente de 3 fatores:\n– Estilo de condução pessoal.\n– Condições de utilização (condições atmosféricas, característica da pista de rodagem).\n– Condições técnicas.\nO consumo de combustível pode ser facilmente\nreduzido de 10 a 15% por meio de uma forma de\ncondução preventiva e econômica.\nUm veículo consome mais combustível na aceleração. Na condução preventiva, são necessárias\nmenos frenagens e, consequentemente, menos\nacelerações. Deixar o veículo rodar livremente\nquando se perceber, por exemplo, que o semáforo seguinte está vermelho.\nTrocar a marcha mais rapidamente\nBasicamente vale: a marcha mais alta é sempre a\nmais econômica. Como regra básica, é válido na\nmaioria dos veículos: a uma velocidade de"
+    },
+    {
+     "id": "p106-305",
+     "pagina": 106,
+     "escore": 0.032266458495966696,
+     "texto": "Outros fatores que aumentam o consumo de bustível. Óleos de motor de baixo atrito dimicombustível (exemplos): nuem a resistência de atrito no motor e se espalham melhor e mais rapidamente, especialmente\n– Unidade de controle do motor avariada.\nna partida a frio do motor. O efeito ocorre princi-\n– Condução em região montanhosa.\npalmente em veículos que rodam trechos curtos\n– Condução com um reboque.\ncom frequência.\nObservar sempre o nível correto do óleo do mo-\nEvitar trechos curtos\ntor e manter os intervalos de manutenção (inter-\nO motor frio consome nitidamente mais combusvalos de troca de óleo do motor).\ntível imediatamente após a partida. Somente\napós alguns quilômetros o motor está devida- Na compra de óleo do motor, observar sempre a\nmente aquecido e o consumo de combustível é\nnorma do óleo do motor e a liberação da\nnormalizado. Volkswagen.\nPara reduzir o consumo de combustível e a emis-\nEvitar carga desnecessária\nsão de poluentes de forma eficaz, o motor e o ca-\nQuanto mais leve for um veículo, mais econômico\ntalisador devem ter atingido sua temperatura de"
+    },
+    {
+     "id": "p105-302",
+     "pagina": 105,
+     "escore": 0.031544957774465976,
+     "texto": "máforo seguinte está vermelho.\nTrocar a marcha mais rapidamente\nBasicamente vale: a marcha mais alta é sempre a\nmais econômica. Como regra básica, é válido na\nmaioria dos veículos: a uma velocidade de\n30 km/h, conduzir na 3ª marcha, a 40 km/h na\n4ª marcha e a 50 km/h já na 5ª marcha.\nAlém disso, o “salto” de marchas economiza\ncombustível no aumento da marcha quando as\ncondições do trânsito e da condução permitirem.\nNão esgotar as marchas. Utilizar a 1ª marcha somente para arrancar e trocar em seguida para a\n2ª marcha.\nOs veículos com indicador de marcha apoiam\numa condução econômica de combustível pela\nindicação do momento ideal para a mudança de\nmarcha.\nDeixar rodar\nQuando o pé é retirado do pedal do acelerador, a\nalimentação de combustível do motor é interrompida e o consumo é baixado.\nPor esse motivo, por exemplo na aproximação a\num semáforo vermelho, deixar o veículo rodar\nsem acelerar. Somente quando o veículo reduzir\n192.5B1.POL.66\ndemais ou o trecho de rodagem for maior, pisar\nno pedal da embreagem para desengatar. O motor funciona, então, em rotação de marcha lenta."
+    },
+    {
+     "id": "p107-309",
+     "pagina": 107,
+     "escore": 0.030834914611005692,
+     "texto": "na área central. Se o veículo for acelerado ou desacelerado, os arcos circulares se deslocam para baixo ou para cima.\n192.5B1.POL.66\n3 Exibição do histórico:\nA eficiência do comportamento de condução\né exibido pelas barras azuis. As barras brancas salva a aproximadamente cada cinco segundos uma barra azul.\nQuanto maior for a barra, mais eficiente foi a\nforma de condução.\nDicas de condução:\n4\nconduzir mais preventivamente.\n\nrecomendação de marcha.\n\najustar a velocidade.\n\nforma de condução econômica.\n\n5 Consumo:\nO consumo médio de combustível Desde a partida é exibido km/l . Uma borda azul simboliza\numa forma de condução eficiente e consistente. No caso de uma forma de condução\nineficiente, a borda tem a cor cinza.\nTocar a exibição para abrir a estatística dos\núltimos 30 minutos de condução Desde a partida .\n6 Dicas para economizar energia:\nTocar na superfície de função Think Blue. para\nabrir dicas adicionais. \nConduzir 107"
+    }
+   ],
+   "ms": 762,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:54:38-03:00"
+  },
+  {
+   "id": "G086",
+   "pergunta": "como eu estou dirigindo hoje",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 12,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:54:58-03:00"
+  },
+  {
+   "id": "G087",
+   "pergunta": "quanto combustivel eu gastei nessa viagem",
+   "conjunto": "dev",
+   "obtido": "nenhum",
+   "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "fonte": "recusa",
+   "confianca": 1,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [],
+   "ms": 12,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:55:18-03:00"
+  },
+  {
+   "id": "G089",
+   "pergunta": "qual foi minha velocidade media",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Não encontrei isso no manual do carro.",
+   "fonte": "manual, pagina 20 e 31",
+   "confianca": 0.436,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p20-28",
+     "pagina": 20,
+     "escore": 0.03306010928961749,
+     "texto": "dicações de dados de viagem\nTempo de viagem em horas (h) e minutos (min)\nque devem ser exibidas no display do instrumendecorrido após ligar a ignição.\nto combinado podem ser configuradas no siste-\n\nma do rádio por meio do botão → Página 29.\n20 Manual de instruções\nAutonomia\nConsumo médio\nConsumo\nTemperatura do óleo\nAviso em --- km/h\nVelocidade média\nPercurso\nTempo de viagem\n"
+    },
+    {
+     "id": "p31-62",
+     "pagina": 31,
+     "escore": 0.03279569892473118,
+     "texto": "a\ntravamento central\n– Ativar ou desativar o monitoramento do interior\ndo veículo\n– Consumo momentâneo\n– Consumo médio\n– Tempo de viagem\n– Percurso\n– Velocidade média\n– Indicação digital de velocidade\n– Alerta de velocidade\n– Temperatura do óleo\n– Redefinir dados “Desde a partida”\n– Redefinir dados “Longo prazo”\n– Fonte de referência (manual, GPS)\n– Hora\n– Ajustar automaticamente o horário de verão\n– Fuso horário\n– Formato da hora (12h, 24h)\n– Data\n– Formato da data\n– Distância\n– Velocidade\n– Temperatura\n– Volumes\n– Consumo combustível\n– Pressão \nInformações ao condutor 31"
+    },
+    {
+     "id": "p20-27",
+     "pagina": 20,
+     "escore": 0.0315136476426799,
+     "texto": "tre 30 km/h e 150 km/h) é emitido um\nzo 9999.9 km de distância percorrida.\nalerta visual e sonoro.\nQuando uma destas marcas máxia)\nmas é ultrapassada, a memória é Indicador velocidade digital\napagada.\nVelocidade de condução atual como indicador dia) gital.\nDependendo da versão do instrumento combinado.\nIndicador\nApagar manualmente a memória de dados de\nviagem A velocidade média é exibida somente após 300\nmetros rodados, após se ligar a ignição. Até este\n– Selecionar a memória que deve ser apagada.\nponto são exibidos traços. O valor atual exibido é\n– Manter o botão  da alavanca dos limpaatualizado a cada 5 segundos.\n\ndores dos vidros ou o botão do volante\nmultifunções pressionado por aproximada-\nIndicador\nmente 2 segundos.\nPercurso percorrido em km após se ligar a ignição.\nSelecionar indicadores\nDependendo da versão do veículo e da versão do\nIndicador\nrádio, as possíveis indicações de dados de viagem\nTempo de viagem em horas (h) e minutos (min)\nque devem ser exibidas no display do instrumendecorrido após ligar a ignição.\nto combinado podem ser configuradas no siste-\n"
+    },
+    {
+     "id": "p31-61",
+     "pagina": 31,
+     "escore": 0.03036576949620428,
+     "texto": "Menu Submenu\nAssistência ao condutor Detecção de cansaço\nEstacionar e manobrar Park Pilot\nEspelho\nEspelho e limpador\nLimpadores dos vidros\nAcionamento das janelas\nAbrir e fechar\nTravamento central\nInstrumento combinado Indicador multifunções\nHora e data –\nUnidades –\n192.5B1.POL.66\nPossibilidades de configuração\nAtivar ou desativar o sistema de reconhecimento\nde cansaço\nAtivar ou desativar a ativação automática do auxílio ao estacionamento\n– Volume dianteiro e traseiro\n– Som dianteiro e traseiro\n– Diminuição do áudio\nAbaixar o espelho retrovisor externo na marcha a\nré\n– Limpador automático na chuva\n– Limpador traseiro na marcha a ré\nConfiguração da abertura de conforto dos vidros\nAtivar ou desativar o fechamento automático dos\nvidros ao trancar o veículo\nConfiguração do destravamento da porta\n– Ativar ou desativar o travamento automático\n– Ativar ou desativar a confirmação sonora para\ntravamento central\n– Ativar ou desativar o monitoramento do interior\ndo veículo\n– Consumo momentâneo\n– Consumo médio\n– Tempo de viagem\n– Percurso\n– Velocidade média\n– Indicação digital de velocidade"
+    }
+   ],
+   "ms": 653,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:55:38-03:00"
+  },
+  {
+   "id": "G090",
+   "pergunta": "minhas emissoes estao altas",
+   "conjunto": "dev",
+   "obtido": "manual",
+   "texto": "Se as emissões estão altas, pode ser por gasolina com chumbo ou aditivos metálicos. Troque para combustível sem chumbo.",
+   "fonte": "manual, pagina 34 e 49",
+   "confianca": 0.144,
+   "ambiguo": false,
+   "alerta": null,
+   "simbolo": null,
+   "candidatos": null,
+   "trechos": [
+    {
+     "id": "p34-67",
+     "pagina": 34,
+     "escore": 0.016666666666666666,
+     "texto": "Condução no exterior\nAlguns países adotam normas especiais de segurança e prescrições relevantes para emissões de\nInformações sobre a troca de lâmpadas incandesgases que podem divergir da condição estrutural\ncentes\ndo veículo. A Volkswagen recomenda, antes de\niniciar uma viagem internacional, se informar em\numa Concessionária Volkswagen sobre as deter-\nObservar as indicações importantes de seguminações legais e as seguintes questões do país\nrança relativas ao airbag frontal do passageiro\nde destino:\ndianteiro\n É necessário preparar tecnicamente o veículo\nde cadeiras de crianças no veículo\npara a viagem no exterior, por exemplo, mascarar ou converter o farol?\n As ferramentas, os equipamentos de diag-\nConduzir sob a influência de álcool, drogas, menóstico e as peças de reposição necessárias\ndicamentos e entorpecentes pode causar acipara serviços de manutenção e de reparos\ndentes graves e ferimentos fatais.\nestão disponíveis?\n●\n Existe uma Concessionária Volkswagen no\npaís de destino?\n Existe gasolina sem chumbo ou outros aditivos metálicos (por exemplo, manganês) com"
+    },
+    {
+     "id": "p49-126",
+     "pagina": 49,
+     "escore": 0.016666666666666666,
+     "texto": "ão puder ser atendida em razão de particularidades físicas, entrar em contato obrigatoriamente com uma Concessionária\nVolkswagen ou com uma empresa especializada para eventualmente efetuar instalações\nespeciais. \nSegurança 49"
+    },
+    {
+     "id": "p161-489",
+     "pagina": 161,
+     "escore": 0.01639344262295082,
+     "texto": "pode chegar ao sistema de escape e, consequentemente, à atmosfera. Além disso, o catalisador\ntambém pode ser danificado por superaquecimento!\nNOTA\nUm único abastecimento com gasolina com\nchumbo ou outros aditivos metálicos (por exemplo, manganês) é suficiente para reduzir a eficácia do catalisador e para danificá-lo.\nMesmo com o sistema de escape em perfeitas condições de funcionamento, pode\nocorrer um cheiro sulfuroso nas emissões do escapamento, em certas condições de funcionamento do motor. Isso depende do teor de enxofre do combustível. Muitas vezes, basta optar por\numa marca de combustível diferente.\nFiltro de carvão ativado - sistema\nde alimentação\n Observe no início desse capítulo na página 160.\nO sistema de alimentação possui um filtro de\ncarvão ativado que acumula os hidrocarbonetos\n(vapores) que são gerados no tanque de combustível (controle das emissões evaporativas), este\nsistema não permite a liberação destes hidrocarbonetos na atmosfera. Durante o funcionamento\ndo motor, estes hidrocarbonetos acumulados são\nadmitidos e entram no processo de combustão\nnormal do motor."
+    },
+    {
+     "id": "p240-761",
+     "pagina": 240,
+     "escore": 0.01639344262295082,
+     "texto": "Isto também ocorre quando\na audição é submetida mesmo que brevemente a volumes altos.\nATENÇÃO\nMontar o suporte para telefone celular na\nabertura correspondente no painel de instrumentos.\nATENÇÃO\nNOTA\nUm suporte não fixado ou fixado incorretamente pode se desprender da base e ser lançado pelo interior do veículo, causando danos ao\ntelefone celular.\nNOTA\nSempre levar o telefone celular ao deixar o veículo, para protegê-lo de temperaturas muito\naltas ou muito baixas ou da incidência de raios\nsolares.\nNOTA\n"
+    }
+   ],
+   "ms": 596,
+   "provedor": "groq",
+   "modelo": "openai/gpt-oss-20b",
+   "raciocinio": "low",
+   "commit": "ff49118+mod",
+   "em": "2026-10-28T01:55:59-03:00"
+  }
+ ]
+}

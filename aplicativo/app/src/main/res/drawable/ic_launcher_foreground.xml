@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icone: a luz-espia do farol baixo do painel, a lente acesa com quatro
+     fachos descendo para a pista. Mesmo desenho da marca das paginas (espaco
+     32x32), ampliado para dentro da zona segura do icone adaptativo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+  <group android:translateX="20.3" android:translateY="18.8" android:scaleX="2.2" android:scaleY="2.2">
+    <path android:fillColor="#F5C76B"
+        android:pathData="M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z" />
+    <path android:strokeColor="#FFF6DD" android:strokeWidth="1.1" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M11.2 12.1c-1.9.3-3.1 1.8-3.2 3.6" />
+    <path android:strokeColor="#F5C76B" android:strokeWidth="2.1" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M17.3 10.9 L22.2 12.6 M17.3 14.3 L25.4 17.1 M17.3 17.7 L25.4 20.5 M17.3 21.1 L22.2 22.8" />
+  </group>
+</vector>

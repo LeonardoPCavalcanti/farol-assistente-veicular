@@ -1,0 +1,31 @@
+% Figura: decisao do roteador, simplificada (estrategia por especificidade, limiar 0,275).
+\begin{tikzpicture}[node distance=6mm]
+\tikzset{
+  pergunta/.style={decisao, text width=30mm, aspect=2.1, font=\footnotesize},
+  saida/.style={certa, text width=46mm, font=\footnotesize, minimum height=9mm, anchor=west},
+}
+\node[neutra, text width=40mm] (p) {Pergunta reconhecida (texto)};
+\node[pergunta, below=6mm of p] (d1) {Luzes do painel: a pergunta descreve uma luz ou um aviso?};
+\node[etapa, text width=40mm, below=8mm of d1] (m) {Manual: quatro trechos pelo BM25\\e confiança do primeiro};
+\node[pergunta, below=6mm of m] (d2) {Confiança\\$\geq 0{,}275$?};
+\node[pergunta, below=6mm of d2] (d3) {A pergunta cita um caso de parada?};
+\node[pergunta, below=6mm of d3] (d4) {Telemetria: pergunta sobre a viagem?};
+\node[aviso, text width=40mm, below=6mm of d4] (r) {Recusa: ``Não encontrei isso\\no manual do carro''};
+% saidas a direita
+\node[saida] (o1) at ($(d1.east)+(6mm,0)$) {Identifica o símbolo pela aparência; pergunta de volta a cor ou o desenho se a descrição não basta; alerta de parada nos sete casos do manual};
+\node[saida] (o2) at ($(d2.east)+(6mm,0)$) {Resposta extrativa (sem modelo) ou gerada, sempre com a página do manual};
+\node[aviso, text width=46mm, font=\footnotesize, minimum height=9mm, anchor=west] (o3) at ($(d3.east)+(6mm,0)$) {Recusa com orientação, sem passar a pergunta a outro domínio (guarda de segurança)};
+\node[saida] (o4) at ($(d4.east)+(6mm,0)$) {Resposta com os dados da viagem};
+% setas
+\draw[fluxo] (p) -- (d1);
+\draw[fluxo] (d1) -- node[right, rotulo]{não} (m);
+\draw[fluxo] (m) -- (d2);
+\draw[fluxo] (d2) -- node[right, rotulo]{não} (d3);
+\draw[fluxo] (d3) -- node[right, rotulo]{não} (d4);
+\draw[fluxo] (d4) -- node[right, rotulo]{não} (r);
+\foreach \d/\o in {d1/o1, d2/o2, d3/o3, d4/o4} \draw[fluxo] (\d.east) -- node[above, rotulo]{sim} (\o.west);
+% ordem
+\node[rotulo, anchor=east, align=right] at ($(d1.west)+(-3mm,0)$) {1.\textordmasculine{}\\domínio};
+\node[rotulo, anchor=east, align=right] at ($(m.west)+(-3mm,0)$) {2.\textordmasculine{}\\domínio};
+\node[rotulo, anchor=east, align=right] at ($(d4.west)+(-3mm,0)$) {3.\textordmasculine{}\\domínio};
+\end{tikzpicture}

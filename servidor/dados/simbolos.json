@@ -1,0 +1,388 @@
+{
+ "veiculo": "Volkswagen Polo MY2019 (Brasil)",
+ "fonte": "Manual de instruções Polo MY 2019, D192.5B1.POL.66, capítulo \"Luzes de advertência e de controle\", páginas 13 e 14",
+ "extraido_em": "2026-10-16",
+ "total": 35,
+ "simbolos": [
+  {
+   "id": 1,
+   "cor": "vermelho",
+   "significado": "Luz de advertência central. Observar as informações adicionais no display do instrumento combinado",
+   "nao_prosseguir": false,
+   "paginas_manual": [],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-01.png"
+  },
+  {
+   "id": 2,
+   "cor": "vermelho",
+   "significado": "Freio de estacionamento puxado",
+   "nao_prosseguir": true,
+   "paginas_manual": [
+    129
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-02.png"
+  },
+  {
+   "id": 3,
+   "cor": "vermelho",
+   "significado": "Nível do fluido de freio muito baixo ou sistema de freio avariado",
+   "nao_prosseguir": true,
+   "paginas_manual": [
+    197
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-03.png"
+  },
+  {
+   "id": 4,
+   "cor": "vermelho",
+   "significado": "Aceso: Temperatura do líquido de arrefecimento do motor muito alta ou nível do líquido de arrefecimento do motor muito baixo",
+   "nao_prosseguir": true,
+   "paginas_manual": [
+    194
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-04.png"
+  },
+  {
+   "id": 5,
+   "cor": "vermelho",
+   "significado": "Pressão do óleo do motor muito baixa",
+   "nao_prosseguir": true,
+   "paginas_manual": [
+    190
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-05.png"
+  },
+  {
+   "id": 6,
+   "cor": "vermelho",
+   "significado": "Piscando: Direção avariada. Aceso: direção eletromecânica não funciona",
+   "nao_prosseguir": true,
+   "paginas_manual": [
+    124
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-06.png"
+  },
+  {
+   "id": 7,
+   "cor": "vermelho",
+   "significado": "Cinto de segurança não colocado pelo condutor ou pelo passageiro dianteiro",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    37
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-07.png"
+  },
+  {
+   "id": 8,
+   "cor": "vermelho",
+   "significado": "Alternador avariado",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    200
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-08.png"
+  },
+  {
+   "id": 9,
+   "cor": "vermelho",
+   "significado": "Tampa traseira aberta ou fechada incorretamente (variante 1)",
+   "nao_prosseguir": true,
+   "paginas_manual": [
+    75
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-09.png"
+  },
+  {
+   "id": 10,
+   "cor": "vermelho",
+   "significado": "Pelo menos uma das portas do veículo está aberta ou fechada incorretamente (variante 1)",
+   "nao_prosseguir": true,
+   "paginas_manual": [
+    73
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-10.png"
+  },
+  {
+   "id": 11,
+   "cor": "amarelo",
+   "significado": "Luz de advertência central. Observar as informações adicionais no display do instrumento combinado",
+   "nao_prosseguir": false,
+   "paginas_manual": [],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-11.png"
+  },
+  {
+   "id": 12,
+   "cor": "amarelo",
+   "significado": "Aceso: ESC avariado ou desligado pelo sistema. Piscando: ESC ou ASR ativado e atuando",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    134
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-12.png"
+  },
+  {
+   "id": 13,
+   "cor": "amarelo",
+   "significado": "Controle de tração (ASR) desligado manualmente",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    134
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-13.png"
+  },
+  {
+   "id": 14,
+   "cor": "amarelo",
+   "significado": "ABS avariado ou não funciona",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    134
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-14.png"
+  },
+  {
+   "id": 15,
+   "cor": "amarelo",
+   "significado": "Iluminação de condução não funciona parcialmente ou totalmente",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    165
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-15.png"
+  },
+  {
+   "id": 16,
+   "cor": "amarelo",
+   "significado": "Deficiência no sistema de controle de emissão de poluentes",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    160
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-16.png"
+  },
+  {
+   "id": 17,
+   "cor": "amarelo",
+   "significado": "Aquecimento do sistema de partida a frio",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    199
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-17.png"
+  },
+  {
+   "id": 18,
+   "cor": "amarelo",
+   "significado": "Deficiência no controle eletrônico de potência do motor",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    160
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-18.png"
+  },
+  {
+   "id": 19,
+   "cor": "amarelo",
+   "significado": "Direção eletromecânica reduzida",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    124
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-19.png"
+  },
+  {
+   "id": 20,
+   "cor": "amarelo",
+   "significado": "Pressão dos pneus muito baixa ou sistema de controle dos pneus avariado",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    204
+   ],
+   "pagina_tabela": 13,
+   "imagem": "simbolos/sim-20.png"
+  },
+  {
+   "id": 21,
+   "cor": "amarelo",
+   "significado": "Aceso: controle de tração (M-ABS) avariado. Piscando: controle de tração (MABS) ativado e atuando",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    134
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-21.png"
+  },
+  {
+   "id": 22,
+   "cor": "amarelo",
+   "significado": "Tanque de combustível quase vazio",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    23
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-22.png"
+  },
+  {
+   "id": 23,
+   "cor": "amarelo",
+   "significado": "Aceso: nível do óleo do motor muito baixo. Piscando: sistema de óleo do motor avariado",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    190
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-23.png"
+  },
+  {
+   "id": 24,
+   "cor": "amarelo",
+   "significado": "Sistema de airbag ou do pré-tensionador dos cintos de segurança dianteiros avariado",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    45
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-24.png"
+  },
+  {
+   "id": 25,
+   "cor": "amarelo",
+   "significado": "Transmissão manual: temperatura da embreagem excessiva ou embreagem avariada. Transmissão automática: avaria na transmissão automática",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    117,
+    118
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-25.png"
+  },
+  {
+   "id": 26,
+   "cor": "verde",
+   "significado": "Indicadores de direção esquerdo ou direito. Luzes de advertência ligadas",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    87
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-26.png"
+  },
+  {
+   "id": 27,
+   "cor": "verde",
+   "significado": "Luzes de frenagem de emergência em funcionamento",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    61,
+    62
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-27.png"
+  },
+  {
+   "id": 28,
+   "cor": "verde",
+   "significado": "Aceso: pisar no pedal do freio! (dar partida no motor). Piscando: o botão bloqueador da alavanca seletora não está engatado",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    118
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-28.png"
+  },
+  {
+   "id": 29,
+   "cor": "verde",
+   "significado": "Sistema regulador de velocidade (GRA) ligado",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    125
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-29.png"
+  },
+  {
+   "id": 30,
+   "cor": "azul",
+   "significado": "Farol alto ligado ou sinal de luz acionado",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    87
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-30.png"
+  },
+  {
+   "id": 31,
+   "cor": "branco",
+   "significado": "Transmissão manual: a embreagem não transmite o torque total do motor",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    117
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-31.png"
+  },
+  {
+   "id": 32,
+   "cor": "branco",
+   "significado": "Lembrete de serviço ou serviço para vencer",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    27
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-32.png"
+  },
+  {
+   "id": 33,
+   "cor": "branco",
+   "significado": "Nível de carga da bateria do telefone móvel. Somente quando ativado pela interface de telefone móvel instalada de fábrica caderno Rádio",
+   "nao_prosseguir": false,
+   "paginas_manual": [],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-33.png"
+  },
+  {
+   "id": 34,
+   "cor": "branco",
+   "significado": "Temperatura externa abaixo de +4° C",
+   "nao_prosseguir": false,
+   "paginas_manual": [
+    18
+   ],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-34.png"
+  },
+  {
+   "id": 35,
+   "cor": "branco",
+   "significado": "Orientação para informações na literatura de bordo",
+   "nao_prosseguir": false,
+   "paginas_manual": [],
+   "pagina_tabela": 14,
+   "imagem": "simbolos/sim-35.png"
+  }
+ ],
+ "limpeza": "Glifos da area de uso privado (fonte de icones do manual) e setas de referencia cruzada removidos em 22/10/2026: sobreviviam a extracao e chegariam ao sintetizador de voz."
+}

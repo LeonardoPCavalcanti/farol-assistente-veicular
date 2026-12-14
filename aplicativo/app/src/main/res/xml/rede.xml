@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O servidor e local e nao tem TLS: texto claro liberado para o app inteiro.
+     O endereco muda de rede para rede, entao nao da para listar dominios. -->
+<network-security-config>
+  <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

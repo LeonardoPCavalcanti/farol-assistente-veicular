@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor do Farol</title>
+<meta name="theme-color" content="#0c0f13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 32 32%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient id=%22fa-t%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23262e3b%22/%3E%3Cstop offset=%221%22 stop-color=%22%2311161d%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22fa-b%22 cx=%2211%22 cy=%2216%22 r=%2213%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23f5c76b%22 stop-opacity=%22.26%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f5c76b%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22fa-l%22 x1=%225%22 y1=%229%22 x2=%2215%22 y2=%2223%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe9b8%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23f5c76b%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e3a03a%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22fa-f%22 x1=%2217%22 y1=%220%22 x2=%2226%22 y2=%220%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffdc94%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f0b24a%22 stop-opacity=%22.8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22url%28%23fa-t%29%22/%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22url%28%23fa-b%29%22/%3E%3Crect x=%22.3%22 y=%22.3%22 width=%2231.4%22 height=%2231.4%22 rx=%228.7%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.1%22 stroke-width=%22.6%22/%3E%3Cpath d=%22M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z%22 fill=%22url%28%23fa-l%29%22/%3E%3Cpath d=%22M11.2 12.1c-1.9.3-3.1 1.8-3.2 3.6%22 fill=%22none%22 stroke=%22%23fffaea%22 stroke-opacity=%22.8%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22url%28%23fa-f%29%22 stroke-width=%222.1%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M17.3 10.9 22.2 12.6%22/%3E%3Cpath d=%22M17.3 14.3 25.4 17.1%22/%3E%3Cpath d=%22M17.3 17.7 25.4 20.5%22/%3E%3Cpath d=%22M17.3 21.1 22.2 22.8%22/%3E%3C/g%3E%3C/svg%3E">
+<!--
+  Monitor do servidor, no sistema visual do Farol (05/11/2026). O que mudou e
+  por que:
+
+  - Antes o monitor tinha a sua propria paleta e duas fontes (Manrope e
+    JetBrains Mono), e parecia outro produto ao lado da landing e da entrada.
+    Agora as cores e a fonte vem de /farol.css. Os numeros ("0 turnos", o
+    tempo do mostrador) estao em Google Sans com algarismos tabulares: a fonte
+    quadrada de codigo ficou so onde e codigo de verdade (o endereco ws://, os
+    ids de conexao e de sessao, o JSON dos quadros).
+  - O tema claro e o :root[data-theme="light"] do farol.css. A escolha
+    continua guardada em "monitor-tema" (claro ou escuro), e o script do
+    <head> aplica antes do primeiro paint, para a pagina nao piscar escura.
+  - A orbe com degrade e brilho saiu: o assistente agora e a propria marca do
+    Farol, e o ponto da luz pisca so enquanto ha resposta em andamento.
+  - Movimento so sob html[data-anim="on"] (sem JavaScript ou com menos
+    movimento pedido pelo sistema, a pagina nasce pronta). Turno novo entra
+    com .entra; os numeros do mostrador, quando mudam, piscam com .realca; os
+    cartoes do painel chegam em cascata (.em-cascata). A conversa e redesenhada
+    inteira a cada quadro e a cada segundo, entao a entrada nao pode depender
+    do elemento: cada turno guarda o instante em que nasceu, e o redesenho
+    passa um atraso negativo, para a animacao continuar de onde estava em vez
+    de recomecar ou ser cortada. A cascata da carga inicial usa o mesmo
+    relogio, com 45 ms entre os ultimos oito turnos. Numero nenhum conta de
+    zero ate o valor.
+  - A classe dos quadros que entram era "entra", que agora e a animacao do
+    farol.css: virou s-entra, s-sai e s-outro.
+-->
+<script>
+  // Antes do primeiro paint: movimento e tema.
+  (function () {
+    var raiz = document.documentElement;
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calmo) raiz.setAttribute("data-anim", "on");
+    var tema = null;
+    try { tema = localStorage.getItem("monitor-tema"); } catch (e) { /* sem armazenamento */ }
+    if (!tema) tema = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+    if (tema === "claro") raiz.setAttribute("data-theme", "light");
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/farol.css">
+<style>
+/* So o que o farol.css nao tem. Azul e o que entra no servidor (quadros do
+   telefone, marcos do aplicativo); nao e cor de acao, so de sentido. */
+:root{ --entra:#9db4ff }
+:root[data-theme="light"]{ --entra:#3f5bd9 }
+
+[hidden]{display:none !important}
+html, body{height:100%}
+body{display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; font-size:15px}
+
+/* ---------- barra de cima ---------- */
+.barra-dentro{display:flex; align-items:center; gap:12px 18px; padding:12px 20px; flex-wrap:wrap}
+.marca-grupo{display:flex; align-items:center; gap:10px; min-width:0}
+.marca-grupo .sep{color:var(--tinta-3); font-weight:400}
+.marca-grupo h1{margin:0; font-size:17px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
+.marca-farol{font-size:17px}
+#orbe-marca{display:inline-flex}
+/* Enquanto o assistente responde, os fachos da marca "falam": encolhem e
+   voltam a partir da lente, um depois do outro. */
+#orbe-marca .facho, .quem .facho{transform-box:fill-box; transform-origin:0 50%}
+html[data-anim="on"] #orbe-marca.vivo .facho, html[data-anim="on"] .quem.vivo .facho{animation:fala .8s var(--sai) infinite alternate}
+html[data-anim="on"] #orbe-marca.vivo .facho:nth-child(2), html[data-anim="on"] .quem.vivo .facho:nth-child(2){animation-delay:.14s}
+html[data-anim="on"] #orbe-marca.vivo .facho:nth-child(3), html[data-anim="on"] .quem.vivo .facho:nth-child(3){animation-delay:.28s}
+html[data-anim="on"] #orbe-marca.vivo .facho:nth-child(4), html[data-anim="on"] .quem.vivo .facho:nth-child(4){animation-delay:.42s}
+@keyframes fala{from{transform:scaleX(1); opacity:1} to{transform:scaleX(.4); opacity:.5}}
+.estado{min-width:0; flex:0 1 auto}
+.estado > span:last-child{overflow:hidden; text-overflow:ellipsis}
+.estado .ponto-vivo{background:var(--tinta-3)}
+.estado[data-estado="ligado"]{background:var(--verde-fundo); color:var(--verde)}
+.estado[data-estado="ligado"] .ponto-vivo{background:var(--verde)}
+.estado[data-estado="caiu"]{background:var(--vermelho-fundo); color:var(--vermelho-texto)}
+.estado[data-estado="caiu"] .ponto-vivo{background:var(--vermelho)}
+html[data-anim="on"] .estado:not([data-estado="ligado"]) .ponto-vivo.pulsa{animation:none}
+.telefone{margin-left:auto; display:flex; align-items:center; gap:8px; min-width:0}
+.telefone .rot{font-size:13px; color:var(--tinta-3); white-space:nowrap}
+.telefone code{font-size:12.5px; padding:8px 11px; border-radius:10px; background:var(--casco); border:1px solid var(--linha-suave);
+  color:var(--luz-texto); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:330px; min-width:0}
+.acoes-topo{display:flex; align-items:center; gap:8px}
+.botao.icone{width:34px; padding:0}
+.botao.icone svg{width:17px; height:17px}
+.botao[aria-pressed="true"]{background:var(--luz-fundo); color:var(--luz-texto)}
+
+/* ---------- tres colunas: painel, conversa, inspetor ---------- */
+.corpo{flex:1; min-height:0; display:grid; grid-template-columns:300px minmax(0, 1fr) 420px}
+.painel{border-right:1px solid var(--linha-suave); overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:14px}
+.painel > .cartao{padding:18px; min-width:0}
+.cartao h2{margin:0 0 12px; font-size:13.5px; font-weight:600; color:var(--tinta-2)}
+
+/* Instrumento: o TTFA mediano contra o orcamento de 2 s (ADR 7). */
+.mostrador{position:relative}
+.mostrador svg{display:block; width:100%; max-width:280px; height:auto; margin:0 auto; overflow:visible}
+.mostrador svg text{font-family:var(--f); font-variant-numeric:tabular-nums}
+.mostrador .leitura{position:absolute; left:0; right:0; top:54%; transform:translateY(-50%); text-align:center}
+.mostrador .valor{display:inline-block; padding:2px 10px; border-radius:12px; font-size:36px; font-weight:600; letter-spacing:-.02em; line-height:1.05}
+.mostrador .valor small{font-size:14px; font-weight:500; color:var(--tinta-3); margin-left:3px; letter-spacing:0}
+.mostrador .valor.fora{color:var(--aviso)}
+.mostrador-sub{font-size:12.5px; color:var(--tinta-3); text-align:center; margin:4px 0 0}
+/* A terceira coluna e mais larga: "interrupções" nao cabe num terco. */
+.numeros{display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.3fr); gap:8px; margin-top:16px}
+.numeros div{background:var(--casco-2); border-radius:12px; padding:10px 11px; min-width:0}
+.numeros b{display:inline-block; margin:0 -6px; padding:0 6px; border-radius:7px; font-size:20px; font-weight:600; line-height:1.25; white-space:nowrap}
+.numeros b small{font-size:11.5px; font-weight:500; color:var(--tinta-3); margin-left:2px}
+.numeros b.fora{color:var(--aviso)}
+.numeros span{display:block; font-size:12px; color:var(--tinta-3); line-height:1.3; margin-top:2px}
+.lista-chave{margin:0; display:grid; grid-template-columns:auto minmax(0, 1fr); gap:8px 12px; font-size:13.5px}
+.lista-chave dt{color:var(--tinta-3)}
+.lista-chave dd{margin:0; font-weight:500; text-align:right; overflow-wrap:anywhere}
+.conexoes{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.conexoes li{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; gap:10px; align-items:center; font-size:13px;
+  background:var(--casco-2); border-radius:12px; padding:9px 11px}
+.conexoes .id{font-weight:600; color:var(--luz-texto)}
+.conexoes .end{color:var(--tinta-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.conexoes .n{color:var(--tinta-3); font-size:12px; white-space:nowrap}
+.nada{font-size:13.5px; color:var(--tinta-3); margin:0}
+
+/* ---------- conversa ---------- */
+.conversa{display:flex; flex-direction:column; min-height:0; min-width:0}
+.conversa-topo{display:flex; align-items:center; gap:16px; padding:16px 28px; border-bottom:1px solid var(--linha-suave)}
+.conversa-topo h2{margin:0 0 2px; font-size:16px; font-weight:600}
+.conversa-topo p{margin:0; font-size:13px; color:var(--tinta-3)}
+.conversa-topo .ferr{margin-left:auto; display:flex; gap:8px; align-items:center}
+select{min-height:34px; background:var(--casco); border:1px solid var(--linha); border-radius:10px; padding:0 10px; font-size:13.5px; color:var(--tinta-2); cursor:pointer}
+select:hover{border-color:var(--tinta-3)}
+.rolagem{flex:1; overflow-y:auto}
+html[data-anim="on"] .rolagem{scroll-behavior:smooth}
+.trilha{max-width:780px; margin:0 auto; padding:28px 28px 12px; display:flex; flex-direction:column; gap:30px}
+.turno{display:flex; flex-direction:column; gap:12px}
+.meta{display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; align-items:center; font-size:12.5px; color:var(--tinta-3)}
+.meta .selo{font-size:12px; padding:3px 9px}
+.balao{align-self:flex-end; max-width:78%; background:var(--casco-3); padding:11px 16px; border-radius:20px 20px 6px 20px; font-size:15.5px; overflow-wrap:anywhere}
+.assistente{display:grid; grid-template-columns:30px minmax(0, 1fr); gap:14px; cursor:pointer; border-radius:18px; padding:12px; margin:-12px;
+  border:1px solid transparent; transition:background-color .2s, border-color .2s}
+.assistente:hover{background:color-mix(in srgb, var(--casco) 70%, transparent)}
+.assistente[aria-selected="true"]{background:var(--casco); border-color:var(--linha)}
+.quem{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--luz-fundo); color:var(--luz-texto); margin-top:1px}
+.quem svg{width:18px; height:18px}
+.resp{font-size:16px; line-height:1.65; margin:0; overflow-wrap:anywhere}
+.resp .cursor{display:inline-block; width:8px; height:17px; margin-left:3px; vertical-align:-2px; background:var(--luz); border-radius:2px}
+html[data-anim="on"] .resp .cursor{animation:pisca 1s steps(2) infinite}
+@keyframes pisca{50%{opacity:0}}
+.procurando{color:var(--tinta-3); font-size:15px; margin:4px 0 0}
+html[data-anim="on"] .procurando{animation:respira 1.6s ease-in-out infinite}
+@keyframes respira{50%{opacity:.45}}
+.alerta{display:grid; grid-template-columns:auto minmax(0, 1fr); gap:10px; align-items:start; background:var(--vermelho-fundo);
+  border:1px solid color-mix(in srgb, var(--vermelho) 30%, transparent); border-radius:14px; padding:11px 14px; margin-bottom:10px; color:var(--vermelho-texto)}
+.alerta svg{width:18px; height:18px; margin-top:2px; color:var(--vermelho)}
+.alerta b{display:block; color:var(--tinta); font-size:14px; font-weight:600}
+.alerta span{font-size:14px; line-height:1.45}
+.erro-turno{color:var(--vermelho); font-size:14px; margin-top:6px}
+.rodape-resp{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin-top:12px}
+.fonte{display:inline-flex; gap:8px; align-items:center; font-size:12.5px; padding:5px 11px; border-radius:10px; background:var(--casco-2); border:1px solid var(--linha-suave); max-width:100%}
+.fonte b{font-weight:600}
+.fonte span{color:var(--tinta-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.cascata{display:flex; align-items:center; gap:12px; flex:1; min-width:220px}
+.pista{position:relative; flex:1; height:8px; border-radius:6px; background:var(--casco-3)}
+.seg{position:absolute; top:0; bottom:0; border-radius:6px}
+.seg.ouvir{background:var(--tinta-3); opacity:.75}
+.seg.rotear{background:var(--entra)}
+.seg.pensar{background:color-mix(in srgb, var(--luz) 55%, var(--casco-3))}
+.seg.falar{background:var(--luz)}
+.tique{position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--tinta); border-radius:2px}
+.limite{position:absolute; top:-6px; bottom:-6px; border-left:1.5px dashed var(--aviso); opacity:.8}
+.total{font-size:13px; font-weight:600; white-space:nowrap}
+.total small{font-weight:400; color:var(--tinta-3); margin-left:6px}
+.total.fora{color:var(--aviso)}
+.vazio-conversa{text-align:center; padding:10vh 24px 24px; color:var(--tinta-2)}
+.vazio-conversa .farol-grande{width:72px; height:72px; margin:0 auto 22px; border-radius:20px; display:grid; place-items:center;
+  background:var(--casco); border:1px solid var(--linha-suave); box-shadow:var(--sombra)}
+.vazio-conversa .farol-grande svg{width:40px; height:40px}
+.vazio-conversa h3{margin:0 0 8px; font-size:22px; color:var(--tinta); font-weight:600; letter-spacing:-.015em}
+.vazio-conversa p{margin:0 auto; max-width:460px; font-size:14.5px; color:var(--tinta-3)}
+
+/* Barra de perguntar, como nos aplicativos de conversa. */
+.compor{padding:10px 28px 18px}
+.compor-dentro{max-width:780px; margin:0 auto}
+.sugestoes{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px}
+.sugestoes button{border:1px solid var(--linha-suave); background:var(--casco); border-radius:999px; padding:7px 13px; font-size:13.5px; color:var(--tinta-2); cursor:pointer;
+  transition:color .2s, border-color .2s, transform .18s var(--mola)}
+.sugestoes button:hover{color:var(--tinta); border-color:var(--linha)}
+.sugestoes button:active{transform:scale(.97)}
+.pilula{display:flex; align-items:center; gap:8px; background:var(--casco); border:1px solid var(--linha); border-radius:26px; padding:6px 6px 6px 20px;
+  box-shadow:var(--sombra); transition:border-color .2s, box-shadow .2s}
+.pilula:focus-within{border-color:var(--luz); box-shadow:0 0 0 3px rgba(245,199,107,.16), var(--sombra)}
+.pilula input[type=text]{flex:1; border:0; background:transparent; outline:0; font-size:15.5px; padding:9px 0; min-width:0}
+.pilula input::placeholder{color:var(--tinta-3)}
+.redondo{width:40px; height:40px; border-radius:50%; border:0; background:var(--casco-2); display:grid; place-items:center; cursor:pointer; color:var(--tinta-2); flex:none;
+  transition:transform .18s var(--mola), background-color .2s, color .2s}
+.redondo:hover:not(:disabled){background:var(--casco-3); color:var(--tinta)}
+.redondo:active:not(:disabled){transform:scale(.92)}
+.redondo svg{width:19px; height:19px}
+.redondo[aria-pressed="true"]{background:var(--luz-fundo); color:var(--luz-texto)}
+.redondo.principal{background:var(--luz); color:var(--sobre-luz)}
+.redondo.principal:hover{background:var(--luz-clara); color:var(--sobre-luz)}
+.redondo:disabled{opacity:.4; cursor:default}
+.compor-linha{display:flex; gap:10px; align-items:center; margin-top:10px; font-size:12.5px; color:var(--tinta-3); padding:0 8px}
+.compor-linha .sessao{margin-left:auto; white-space:nowrap}
+
+/* ---------- inspetor ---------- */
+.inspetor{border-left:1px solid var(--linha-suave); display:flex; flex-direction:column; min-height:0; min-width:0; background:var(--noite-2)}
+.inspetor-topo{padding:12px 14px; border-bottom:1px solid var(--linha-suave)}
+.aba .cont{font-weight:500; color:var(--tinta-3); margin-left:6px}
+.pagina{flex:1; min-height:0; display:flex; flex-direction:column}
+.ferr-quadros{display:flex; gap:8px; padding:12px 14px; align-items:center}
+.ferr-quadros select{flex:1; min-width:0}
+.quadros{list-style:none; margin:0; padding:0 8px 12px; overflow-y:auto; flex:1; font-size:12.5px}
+.quadro{display:grid; grid-template-columns:78px 30px 44px minmax(0, 1fr); gap:8px; align-items:baseline; padding:6px 8px; border-radius:9px; cursor:pointer; transition:background-color .15s}
+.quadro:hover{background:var(--casco)}
+.quadro .t{color:var(--tinta-3); font-size:12px}
+.quadro .c{color:var(--tinta-3); font-size:11px}
+.quadro .s{font-weight:600; font-size:12px}
+.s-entra{color:var(--entra)}
+.s-sai{color:var(--luz-texto)}
+.s-outro{color:var(--tinta-3)}
+.quadro .r{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--tinta-2)}
+.quadro .r b{color:var(--tinta); font-weight:600; margin-right:6px}
+.quadro[data-falha="sim"] .r b{color:var(--vermelho)}
+.quadro pre{grid-column:1 / -1; margin:6px 0 2px; padding:10px 12px; background:var(--casco); border:1px solid var(--linha-suave); border-radius:10px;
+  font:11.5px/1.5 var(--f-codigo); white-space:pre-wrap; overflow-wrap:anywhere; color:var(--tinta-2); cursor:text}
+.vazio-lado{padding:30px 22px; color:var(--tinta-3); font-size:13.5px; text-align:center}
+.detalhe{overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:18px}
+.detalhe h3{margin:0 0 8px; font-size:13px; font-weight:600; color:var(--tinta-2)}
+.detalhe .pergunta-d{font-size:15.5px; font-weight:600}
+.detalhe .sub-d{font-size:12.5px; color:var(--tinta-3); margin-top:4px}
+.linha-tempo{list-style:none; margin:0; padding:0}
+.linha-tempo li{display:grid; grid-template-columns:1fr auto; gap:6px 10px; padding:8px 0; border-bottom:1px solid var(--linha-suave); font-size:13px}
+.linha-tempo li:last-child{border-bottom:0}
+.linha-tempo .barra-m{grid-column:1 / -1; height:3px; background:var(--casco-3); border-radius:3px}
+.linha-tempo .barra-m i{display:block; height:3px; background:var(--luz); border-radius:3px}
+.linha-tempo .v{font-weight:600}
+.app-marcos li .barra-m i{background:var(--entra)}
+.quadros-turno{list-style:none; margin:0; padding:0; font-size:12.5px}
+.quadros-turno li{display:grid; grid-template-columns:92px 42px 1fr; gap:8px; padding:4px 0}
+.quadros-turno .t{color:var(--tinta-3)}
+
+/* ---------- telas menores ---------- */
+@media (max-width: 1280px){ .corpo{grid-template-columns:260px minmax(0, 1fr) 360px} }
+@media (max-width: 1060px){
+  body{height:auto; overflow:visible}
+  .corpo{display:flex; flex-direction:column}
+  /* No telefone, a conversa vem primeiro: e para ela que se abre a pagina. */
+  .conversa{order:-1; min-height:80vh}
+  .painel{border-right:0; border-bottom:1px solid var(--linha-suave); flex-direction:row; flex-wrap:wrap; overflow:visible}
+  .painel > .cartao{flex:1 1 260px}
+  .rolagem{overflow:visible}
+  .inspetor{border-left:0; border-top:1px solid var(--linha-suave); height:70vh}
+  .telefone{order:3; margin-left:0; flex:1 1 100%}
+  .acoes-topo{margin-left:auto}
+}
+@media (max-width: 640px){
+  .barra-dentro{padding:10px 16px; gap:10px 12px}
+  .marca-farol .nome, .marca-grupo .sep{display:none}
+  .telefone .rot{display:none}
+  .telefone code{flex:1; max-width:none}
+  .painel{padding:16px}
+  .trilha{padding:20px 16px 8px}
+  .compor{padding:8px 16px 14px}
+  .compor-linha{flex-wrap:wrap; padding:0 4px}
+  .conversa-topo{padding:14px 16px; flex-wrap:wrap}
+  .conversa-topo .ferr{margin-left:0}
+  .balao{max-width:88%}
+  .cascata{min-width:100%}
+}
+</style>
+</head>
+<body>
+<header class="barra-vidro">
+  <div class="barra-dentro">
+    <div class="marca-grupo">
+      <a class="marca-farol" href="/" aria-label="Farol, início">
+        <span id="orbe-marca" aria-hidden="true"><svg viewBox="0 0 32 32" ><defs><linearGradient id="fa-t-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262e3b"/><stop offset="1" stop-color="#11161d"/></linearGradient><radialGradient id="fa-b-1" cx="11" cy="16" r="13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f5c76b" stop-opacity=".26"/><stop offset="1" stop-color="#f5c76b" stop-opacity="0"/></radialGradient><linearGradient id="fa-l-1" x1="5" y1="9" x2="15" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".5" stop-color="#f5c76b"/><stop offset="1" stop-color="#e3a03a"/></linearGradient><linearGradient id="fa-f-1" x1="17" y1="0" x2="26" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffdc94"/><stop offset="1" stop-color="#f0b24a" stop-opacity=".8"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#fa-t-1)"/><rect width="32" height="32" rx="9" fill="url(#fa-b-1)"/><rect x=".3" y=".3" width="31.4" height="31.4" rx="8.7" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width=".6"/><path d="M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z" fill="url(#fa-l-1)"/><path d="M11.2 12.1c-1.9.3-3.1 1.8-3.2 3.6" fill="none" stroke="#fffaea" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/><g fill="none" stroke="url(#fa-f-1)" stroke-width="2.1" stroke-linecap="round"><path class="facho" d="M17.3 10.9 22.2 12.6"/><path class="facho" d="M17.3 14.3 25.4 17.1"/><path class="facho" d="M17.3 17.7 25.4 20.5"/><path class="facho" d="M17.3 21.1 22.2 22.8"/></g></svg></span>
+        <span class="nome">Farol</span>
+      </a>
+      <span class="sep" aria-hidden="true">/</span>
+      <h1>Monitor</h1>
+    </div>
+    <span class="selo estado" id="vivo" data-estado="ligando" role="status" aria-live="polite"><span class="ponto-vivo pulsa" aria-hidden="true"></span><span>conectando</span></span>
+    <div class="telefone">
+      <span class="rot" id="rotulo-telefone">O telefone conecta em</span>
+      <code id="endereco">...</code>
+      <button class="botao pequeno" id="copiar" type="button">Copiar</button>
+    </div>
+    <div class="acoes-topo">
+      <button class="botao pequeno icone vazio" id="tema" type="button" aria-label="Trocar entre tema claro e escuro" title="Tema claro ou escuro">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg>
+      </button>
+      <button class="botao pequeno vazio" id="sair" type="button">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main class="corpo">
+  <aside class="painel em-cascata" aria-label="Estado do servidor">
+    <section class="cartao eleva" aria-labelledby="t-ttfa">
+      <h2 id="t-ttfa">Tempo até o primeiro áudio</h2>
+      <div class="mostrador">
+        <svg viewBox="0 0 240 142" aria-hidden="true">
+          <path d="M20 125 A100 100 0 0 1 220 125" fill="none" stroke="var(--casco-3)" stroke-width="14" stroke-linecap="round"/>
+          <!-- 0 a 2 s e a metade do arco (escala de 4 s): o que passa disso e ambar. -->
+          <path d="M120 25 A100 100 0 0 1 220 125" fill="none" stroke="var(--aviso)" stroke-opacity=".22" stroke-width="14" stroke-linecap="round"/>
+          <path id="arco-mediana" d="" fill="none" stroke="var(--luz)" stroke-width="14" stroke-linecap="round"/>
+          <line x1="120" y1="13" x2="120" y2="37" stroke="var(--aviso)" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle id="ponto-p90" r="6" cx="20" cy="125" fill="var(--tinta)" stroke="var(--casco)" stroke-width="3" opacity="0"/>
+          <text x="20" y="139" fill="var(--tinta-3)" font-size="10" text-anchor="middle">0</text>
+          <text x="120" y="9" fill="var(--aviso)" font-size="10" text-anchor="middle">2 s</text>
+          <text x="220" y="139" fill="var(--tinta-3)" font-size="10" text-anchor="middle">4 s</text>
+        </svg>
+        <div class="leitura">
+          <div class="valor num" id="ttfa-mediana"><small>sem turnos</small></div>
+        </div>
+      </div>
+      <p class="mostrador-sub">Mediana no arco, p90 no ponto. A meta é 2 s.</p>
+      <div class="numeros">
+        <div><b class="num" id="ttfa-p90"><small>a medir</small></b><span>p90</span></div>
+        <div><b class="num" id="n-turnos">0</b><span>turnos</span></div>
+        <div><b class="num" id="n-falhas">0</b><span>erros e interrupções</span></div>
+      </div>
+    </section>
+
+    <section class="cartao eleva" aria-labelledby="t-conexoes">
+      <h2 id="t-conexoes">Conexões abertas</h2>
+      <ul class="conexoes" id="conexoes"></ul>
+      <p class="nada" id="conexoes-vazio">Nenhuma. O aplicativo, os óculos e este monitor aparecem aqui ao conectar.</p>
+    </section>
+
+    <section class="cartao eleva" aria-labelledby="t-config">
+      <h2 id="t-config">Servidor</h2>
+      <dl class="lista-chave" id="config"></dl>
+    </section>
+  </aside>
+
+  <section class="conversa" aria-labelledby="t-turnos">
+    <div class="conversa-topo">
+      <div>
+        <h2 id="t-turnos">Conversa ao vivo</h2>
+        <p>Toda pergunta que chega ao servidor, de qualquer origem. Clique numa resposta para ver os marcos e os quadros dela.</p>
+      </div>
+      <div class="ferr">
+        <select id="filtro-origem" aria-label="Filtrar turnos por origem">
+          <option value="">Todas as origens</option>
+          <option value="aplicativo">Aplicativo</option>
+          <option value="oculos">Óculos</option>
+          <option value="monitor">Monitor</option>
+          <option value="http">HTTP</option>
+          <option value="console">Console</option>
+        </select>
+      </div>
+    </div>
+    <div class="rolagem" id="rolagem">
+      <div class="trilha" id="turnos"></div>
+      <div class="vazio-conversa chega" id="turnos-vazio">
+        <div class="farol-grande" aria-hidden="true"><svg viewBox="0 0 32 32" ><path d="M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z" fill="var(--luz)"/><g fill="none" stroke="var(--luz)" stroke-width="2.2" stroke-linecap="round"><path d="M17.3 10.9 22.2 12.6"/><path d="M17.3 14.3 25.4 17.1"/><path d="M17.3 17.7 25.4 20.5"/><path d="M17.3 21.1 22.2 22.8"/></g></svg></div>
+        <h3>Nenhuma pergunta ainda</h3>
+        <p>Pergunte pela barra abaixo ou pelo aplicativo. Cada pergunta aparece aqui, a resposta frase por frase, e o tempo de cada etapa contra a meta de 2 s.</p>
+      </div>
+    </div>
+    <div class="compor">
+      <div class="compor-dentro">
+        <div class="sugestoes" id="sugestoes" aria-label="Perguntas de exemplo"></div>
+        <form class="pilula" id="perguntar">
+          <input type="text" id="texto" placeholder="Pergunte como o motorista falaria" autocomplete="off" maxlength="1000" aria-label="Pergunta">
+          <button class="redondo" type="button" id="pedir-audio" aria-pressed="false" title="Ouvir a resposta com a voz do servidor" aria-label="Ouvir a resposta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+          <button class="redondo" type="button" id="interromper" disabled title="Interromper a resposta" aria-label="Interromper a resposta">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>
+          <button class="redondo principal" type="submit" title="Perguntar" aria-label="Perguntar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          </button>
+        </form>
+        <div class="compor-linha">
+          <span>Vai pelo mesmo /ws/dialogo do aplicativo, com origem monitor, e fica fora da análise de uso real.</span>
+          <code class="sessao" id="sessao-rotulo"></code>
+          <button class="botao pequeno vazio" type="button" id="nova-sessao">Nova sessão</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="inspetor" aria-label="Inspetor">
+    <div class="inspetor-topo">
+      <div class="abas" role="tablist">
+        <span class="trilho" id="trilho-abas" aria-hidden="true"></span>
+        <button class="aba" role="tab" id="aba-quadros" aria-selected="true" aria-controls="pag-quadros">Quadros ao vivo<span class="cont num" id="n-quadros"></span></button>
+        <button class="aba" role="tab" id="aba-turno" aria-selected="false" aria-controls="pag-turno">Turno selecionado</button>
+      </div>
+    </div>
+    <div class="pagina" id="pag-quadros" role="tabpanel" aria-labelledby="aba-quadros">
+      <div class="ferr-quadros">
+        <select id="filtro-tipo" aria-label="Filtrar quadros por tipo">
+          <option value="">Todos os tipos</option>
+          <option value="pergunta">pergunta</option>
+          <option value="parcial">parcial</option>
+          <option value="audio">audio</option>
+          <option value="resposta">resposta</option>
+          <option value="fim">fim</option>
+          <option value="erro">erro</option>
+          <option value="telemetria">telemetria</option>
+          <option value="conexao">conexão</option>
+        </select>
+        <button class="botao pequeno" type="button" id="pausar" aria-pressed="false">Pausar</button>
+        <button class="botao pequeno" type="button" id="limpar">Limpar</button>
+      </div>
+      <ul class="quadros" id="quadros"></ul>
+      <div class="vazio-lado" id="quadros-vazio">Os quadros do WebSocket aparecem aqui, nos dois sentidos, assim que alguém abrir uma conexão. Clique num quadro para ver o JSON.</div>
+    </div>
+    <div class="pagina" id="pag-turno" role="tabpanel" aria-labelledby="aba-turno" hidden>
+      <div class="detalhe" id="detalhe"></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+// crypto.randomUUID so existe em contexto seguro (https ou localhost): pela
+// rede, em http, o monitor quebrava ao abrir (conferido em 05/11). O
+// getRandomValues existe em qualquer contexto.
+function novoId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+// Monitor: assina /ws/monitor e desenha. Nada aqui escreve no servidor alem
+// das perguntas da barra, que vao pelo /ws/dialogo como as do aplicativo.
+const ORCAMENTO_MS = 2000;
+const ESCALA_INSTRUMENTO_MS = 4000;
+const MAX_QUADROS = 800;
+const MAX_TURNOS = 200;
+const $ = (id) => document.getElementById(id);
+const raiz = document.documentElement;
+const anima = raiz.dataset.anim === "on";
+
+// Tema: o script do <head> ja aplicou o salvo (ou o do sistema); aqui so a troca.
+$("tema").onclick = () => {
+  const claro = raiz.getAttribute("data-theme") !== "light";
+  if (claro) raiz.setAttribute("data-theme", "light"); else raiz.removeAttribute("data-theme");
+  try { localStorage.setItem("monitor-tema", claro ? "claro" : "escuro"); } catch { /* sem armazenamento, so nesta aba */ }
+};
+
+// Sair: so apaga o cookie de quem entrou de fora; no proprio computador o
+// loopback ja passa, e a entrada devolve para ca.
+$("sair").onclick = async () => {
+  try { await fetch("/sair", { method: "POST" }); } catch { /* sai do mesmo jeito */ }
+  location.href = "/entrar";
+};
+
+const estado = {
+  servidor: null, turnos: [], porId: new Map(), quadros: [], pausado: false,
+  conexoes: new Map(), semIdPorConexao: new Map(), selecionado: null,
+};
+
+const hora = (ms) => new Date(ms).toLocaleTimeString("pt-BR", { hour12: false });
+const horaFina = (ms) => {
+  const d = new Date(ms);
+  return d.toLocaleTimeString("pt-BR", { hour12: false }) + "," + String(d.getMilliseconds()).padStart(3, "0");
+};
+const ms = (v) => (v == null ? "não medido" : v < 1000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(2).replace(".", ",")} s`);
+// A fonte vem do servidor em ASCII ("manual, pagina 204"), registro de
+// auditoria; na tela ganha so o acento.
+const paraLer = (fonte) => String(fonte ?? "").replace(/\bpagina(s?)\b/g, "p\u00e1gina$1");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---- movimento que sobrevive ao redesenho ----
+// A lista e refeita por innerHTML a cada evento: um .entra simples recomecaria
+// (ou seria cortado) a cada quadro. Cada chave guarda o instante em que comeca
+// a entrar, e o redesenho passa o atraso que falta (negativo depois de comecar).
+const DURACAO_ENTRA_MS = 450;
+const nasceu = new Map();
+function entrada(chave, atrasoMs = 0) {
+  if (!anima) return { cls: "", estilo: "" };
+  const agora = performance.now();
+  let t0 = nasceu.get(chave);
+  if (t0 == null) { t0 = agora + atrasoMs; nasceu.set(chave, t0); }
+  const passou = agora - t0;
+  if (passou > DURACAO_ENTRA_MS) return { cls: "", estilo: "" };
+  return { cls: " entra", estilo: ` style="animation-delay:${Math.round(-passou)}ms"` };
+}
+// Numero que mudou pisca uma vez; o primeiro valor so aparece.
+const ultimoValor = new Map();
+function porValor(el, html) {
+  if (ultimoValor.get(el.id) === html) return;
+  const tinha = ultimoValor.has(el.id);
+  ultimoValor.set(el.id, html);
+  el.innerHTML = html;
+  if (tinha && anima) { el.classList.remove("realca"); void el.offsetWidth; el.classList.add("realca"); }
+}
+
+// ---- conexao com o monitor, com religacao ----
+let atraso = 1000;
+let cascataTurnos = false;
+function ligarMonitor() {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  const ws = new WebSocket(`${proto}://${location.host}/ws/monitor`);
+  ws.onopen = () => { atraso = 1000; marcarVivo("ligado", "ao vivo"); };
+  ws.onmessage = (m) => {
+    const msg = JSON.parse(m.data);
+    if (msg.tipo === "estado") {
+      estado.servidor = msg.estado;
+      if (msg.recentes) {
+        // Reabertura: comeca do zero com o que o servidor guardou.
+        estado.turnos = []; estado.porId.clear(); estado.quadros = []; estado.conexoes.clear(); estado.semIdPorConexao.clear();
+        msg.recentes.forEach(processar);
+        rolarParaOFim = true;
+        cascataTurnos = true;
+      }
+    } else if (msg.tipo === "evento") processar(msg.evento);
+    agendar();
+  };
+  ws.onclose = (e) => {
+    const motivo = e.code === 1006 && !estado.servidor ? "sem acesso ou servidor desligado" : "servidor fora do ar";
+    marcarVivo("caiu", `${motivo}, tentando de novo em ${Math.round(atraso / 1000)} s`);
+    setTimeout(ligarMonitor, atraso);
+    atraso = Math.min(atraso * 2, 15000);
+  };
+}
+function marcarVivo(st, texto) { const v = $("vivo"); v.dataset.estado = st; v.lastElementChild.textContent = texto; v.title = texto; }
+
+// ---- eventos -> estado ----
+function turnoDe(id, base) {
+  let t = estado.porId.get(id);
+  if (!t) {
+    t = { id, parciais: [], quadros: [], ...base };
+    estado.porId.set(id, t);
+    estado.turnos.unshift(t);
+    if (estado.turnos.length > MAX_TURNOS) estado.porId.delete(estado.turnos.pop().id);
+  }
+  return t;
+}
+
+function processar(e) {
+  if (e.tipo === "conexao") {
+    if (e.aberta) estado.conexoes.set(e.conexao, { endereco: e.endereco, desde: e.em, quadros: 0 });
+    else estado.conexoes.delete(e.conexao);
+    guardarQuadro(e);
+    return;
+  }
+  if (e.tipo === "quadro") {
+    const c = estado.conexoes.get(e.conexao);
+    if (c) c.quadros++;
+    const m = e.mensagem;
+    if (m && e.sentido === "entrada" && m.tipo === "pergunta") {
+      const base = { pergunta: m.texto, em: e.em, origem: m.origem ?? "aplicativo", conexao: e.conexao, vivo: true };
+      if (m.id_turno) turnoDe(m.id_turno, base);
+      else estado.semIdPorConexao.set(e.conexao, base);
+    }
+    if (m && e.sentido === "saida" && m.id_turno) {
+      let t = estado.porId.get(m.id_turno);
+      // Pergunta sem id_turno: o servidor gera um, e o primeiro quadro que sai
+      // com ele naquela conexao e dela.
+      if (!t && estado.semIdPorConexao.has(e.conexao)) {
+        t = turnoDe(m.id_turno, estado.semIdPorConexao.get(e.conexao));
+        estado.semIdPorConexao.delete(e.conexao);
+      }
+      if (t) {
+        if (m.tipo === "parcial") t.parciais.push(m.texto);
+        if (m.tipo === "alerta") t.alertaVivo = m.texto;
+        if (m.tipo === "resposta") t.rotulo = m.rotulo ?? null;
+        if (m.tipo === "erro") t.erro = m.erro;
+        if (m.tipo === "fim") t.vivo = false;
+      }
+    }
+    const id = e.mensagem?.id_turno;
+    if (id && estado.porId.has(id)) estado.porId.get(id).quadros.push(e);
+    guardarQuadro(e);
+    return;
+  }
+  if (e.tipo === "turno") {
+    const t = turnoDe(e.id_turno ?? `http-${e.n}`, { em: e.em, vivo: false });
+    Object.assign(t, {
+      pergunta: e.pergunta, texto: e.texto, dominio: e.dominio, fonte: e.fonte, confianca: e.confianca,
+      alerta: e.alerta, erro: e.erro ?? t.erro, interrompido: e.interrompido, telemetria: e.telemetria,
+      origem: e.origem, gravado: e.gravado, vivo: false, final: true,
+    });
+    return;
+  }
+  if (e.tipo === "telemetria") {
+    const t = estado.porId.get(e.id_turno);
+    if (t) t.marcosApp = e.marcos;
+    guardarQuadro(e);
+    return;
+  }
+  if (e.tipo === "banco") guardarQuadro(e);
+}
+
+function guardarQuadro(e) {
+  if (estado.pausado) return;
+  estado.quadros.unshift(e);
+  if (estado.quadros.length > MAX_QUADROS) estado.quadros.length = MAX_QUADROS;
+}
+
+// ---- desenho ----
+let agendado = false;
+let rolarParaOFim = true;
+function agendar() { if (!agendado) { agendado = true; requestAnimationFrame(() => { agendado = false; desenhar(); }); } }
+
+function desenhar() { desenharServidor(); desenharInstrumento(); desenharTurnos(); desenharQuadros(); desenharDetalhe(); }
+
+function desenharServidor() {
+  const s = estado.servidor;
+  if (!s) return;
+  const itens = [
+    ["LLM", s.llm ?? "desligado"], ["voz", s.voz], ["busca", s.busca], ["limiar", String(s.limiar).replace(".", ",")],
+    ["prompt", s.prompt], ["banco", s.banco ? "gravando" : "desligado"],
+    ["no ar", tempoNoAr(s.no_ar_ms)], ["memória", `${s.memoria_mb} MB`], ["commit", s.commit],
+  ];
+  $("config").innerHTML = itens.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="${k === "commit" ? "codigo" : "num"}">${esc(v)}</dd>`).join("");
+  const ip = s.enderecos?.[0];
+  $("endereco").textContent = ip ? `ws://${ip}:${s.porta}/ws/dialogo` : `ws://localhost:${s.porta}/ws/dialogo`;
+  $("rotulo-telefone").textContent = s.token_configurado ? "O telefone conecta, com o token, em" : "Sem API_TOKEN, só pelo cabo (adb reverse):";
+  const conexoes = [...estado.conexoes.entries()];
+  $("conexoes-vazio").hidden = conexoes.length > 0;
+  $("conexoes").innerHTML = conexoes.map(([id, c]) => {
+    const en = entrada(`conexao-${id}`);
+    return `<li class="${en.cls.trim()}"${en.estilo}><span class="id codigo">${esc(id)}</span><span class="end num">${esc((c.endereco ?? "?").replace("::ffff:", ""))}</span><span class="n num">${c.quadros} quadros</span></li>`;
+  }).join("");
+}
+function tempoNoAr(v) {
+  const min = Math.floor(v / 60000);
+  return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`;
+}
+
+// TTFA do turno: o percebido quando o aplicativo mandou o fim da fala, o do
+// artigo quando so ha o comando, e a primeira frase quando nao ha voz.
+function ttfa(t) {
+  const r = t.telemetria;
+  if (!r) return null;
+  if (r.ttfa_percebido_ms != null) return { v: r.ttfa_percebido_ms, rot: "TTFA percebido" };
+  if (r.ttfa_artigo_ms != null) return { v: r.ttfa_artigo_ms, rot: "TTFA do artigo" };
+  if (r.primeira_frase_ms != null) return { v: r.primeira_frase_ms, rot: "1ª frase, sem voz" };
+  return null;
+}
+const quantil = (xs, q) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+
+// Ponto do arco do mostrador para um tempo: 0 a 4 s em meia volta.
+function pontoDoArco(v) {
+  const f = Math.min(1, Math.max(0, v / ESCALA_INSTRUMENTO_MS));
+  const a = Math.PI * (1 - f);
+  return { x: 120 + 100 * Math.cos(a), y: 125 - 100 * Math.sin(a) };
+}
+
+function desenharInstrumento() {
+  const finais = estado.turnos.filter((t) => t.final);
+  const vals = finais.map(ttfa).filter(Boolean).map((x) => x.v);
+  const med = vals.length ? quantil(vals, 0.5) : null;
+  const p90 = vals.length ? quantil(vals, 0.9) : null;
+  const texto = (v) => (v < 1000 ? `${Math.round(v)}<small>ms</small>` : `${(v / 1000).toFixed(2).replace(".", ",")}<small>s</small>`);
+  const el = $("ttfa-mediana");
+  el.classList.toggle("fora", med != null && med > ORCAMENTO_MS);
+  porValor(el, med == null ? "<small>sem turnos</small>" : texto(med));
+  porValor($("ttfa-p90"), p90 == null ? "<small>a medir</small>" : texto(p90));
+  $("ttfa-p90").classList.toggle("fora", p90 != null && p90 > ORCAMENTO_MS);
+  porValor($("n-turnos"), String(finais.length));
+  porValor($("n-falhas"), String(finais.filter((t) => t.erro || t.interrompido).length));
+  if (med == null) {
+    $("arco-mediana").setAttribute("d", "");
+  } else {
+    const p = pontoDoArco(Math.max(med, 30));
+    $("arco-mediana").setAttribute("d", `M20 125 A100 100 0 0 1 ${p.x.toFixed(1)} ${p.y.toFixed(1)}`);
+    $("arco-mediana").setAttribute("stroke", med > ORCAMENTO_MS ? "var(--aviso)" : "var(--luz)");
+  }
+  const ponto = $("ponto-p90");
+  if (p90 == null) ponto.setAttribute("opacity", "0");
+  else { const p = pontoDoArco(p90); ponto.setAttribute("cx", p.x.toFixed(1)); ponto.setAttribute("cy", p.y.toFixed(1)); ponto.setAttribute("opacity", "1"); }
+  $("orbe-marca").classList.toggle("vivo", estado.turnos.some((t) => t.vivo));
+}
+
+function desenharTurnos() {
+  const origem = $("filtro-origem").value;
+  // A conversa le de cima para baixo, como um chat: o mais antigo em cima.
+  const lista = estado.turnos.filter((t) => !origem || t.origem === origem).slice().reverse();
+  // Carga inicial: os ultimos oito entram em cascata, os de antes ja estao la.
+  if (cascataTurnos && lista.length) {
+    cascataTurnos = false;
+    const novos = lista.filter((t) => !nasceu.has(`turno-${t.id}`));
+    novos.forEach((t, i) => {
+      const k = i - (novos.length - 8);
+      if (k < 0) nasceu.set(`turno-${t.id}`, -Infinity);
+      else entrada(`turno-${t.id}`, k * 45);
+    });
+  }
+  $("turnos-vazio").hidden = lista.length > 0;
+  // Os exemplos sao para comecar: com conversa na tela, so ocupariam lugar.
+  $("sugestoes").hidden = estado.turnos.length > 0;
+  $("turnos").hidden = lista.length === 0;
+  // Escala comum entre os turnos visiveis: comparar barras so vale na mesma regua.
+  const duracoes = lista.map((t) => faixa(t)?.dur).filter((d) => d != null);
+  const escala = Math.min(15000, Math.max(2500, ...duracoes));
+  const rolagem = $("rolagem");
+  const noFim = rolagem.scrollHeight - rolagem.scrollTop - rolagem.clientHeight < 80;
+  $("turnos").innerHTML = lista.map((t) => htmlTurno(t, escala)).join("");
+  // Segue a resposta que cresce, mas nao arranca quem rolou para cima para ler.
+  if (noFim || rolarParaOFim) { rolagem.scrollTop = rolagem.scrollHeight; rolarParaOFim = false; }
+}
+
+function faixa(t) {
+  const m = t.telemetria?.marcos;
+  if (!m) return null;
+  const base = m.inicio_de_fala ?? m.fim_de_fala ?? m.comando_reconhecido;
+  if (base == null) return null;
+  const fim = m.fim_da_resposta ?? Math.max(...Object.values(m));
+  return { m, base, dur: fim - base };
+}
+
+// A marca do Farol, pequena, no lugar da orbe: o ponto da luz pisca enquanto responde.
+const MARCA_PEQUENA = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path class="facho" d="M17.3 10.9 22.2 12.6"/><path class="facho" d="M17.3 14.3 25.4 17.1"/><path class="facho" d="M17.3 17.7 25.4 20.5"/><path class="facho" d="M17.3 21.1 22.2 22.8"/></g></svg>`;
+const ICONE_ALERTA = `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3 18 17H2L10 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8.5v3.8M10 14.6v.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`;
+
+function htmlTurno(t, escala) {
+  const f = faixa(t);
+  // O servidor so manda alerta quando o manual marca a luz como "Nao
+  // prosseguir": qualquer alerta e vermelho, e o texto e o do manual.
+  const textoAlerta = t.alerta ?? t.alertaVivo ?? null;
+  const texto = t.texto ?? t.parciais.join(" ");
+  const tt = ttfa(t);
+  const chips = [
+    t.vivo ? `<span class="selo luz">respondendo</span>` : "",
+    t.origem ? `<span class="selo">${esc(t.origem)}</span>` : "",
+    t.interrompido ? `<span class="selo aviso">interrompido</span>` : "",
+    t.erro ? `<span class="selo perigo">erro</span>` : "",
+  ].join("");
+  let pista = "";
+  if (f) {
+    const x = (v) => `${(((v - f.base) / escala) * 100).toFixed(2)}%`;
+    const w = (a, b) => `${Math.max(0.4, ((b - a) / escala) * 100).toFixed(2)}%`;
+    const { m } = f;
+    const seg = (cls, a, b, nome) => (a != null && b != null && b >= a ? `<span class="seg ${cls}" title="${nome}: ${Math.round(b - a)} ms" style="left:${x(a)};width:${w(a, b)}"></span>` : "");
+    const voz = m.primeiro_audio_enviado ?? m.primeira_frase;
+    // Sem o fim da fala, ouvir vai do inicio da fala a pergunta recebida.
+    pista = seg("ouvir", m.inicio_de_fala, m.fim_de_fala ?? m.comando_reconhecido, "o motorista fala")
+      + seg("ouvir", m.fim_de_fala, m.comando_reconhecido, "reconhecer a fala")
+      + seg("rotear", m.comando_reconhecido, m.roteador_decidiu, "escolher o domínio")
+      + seg("pensar", m.roteador_decidiu, voz ?? m.dominio_respondeu, "montar a resposta")
+      + seg("falar", voz, m.fim_da_resposta, "falar")
+      + (m.primeiro_audio_enviado != null ? `<span class="tique" style="left:${x(m.primeiro_audio_enviado)}" title="primeiro áudio"></span>` : "")
+      + (ORCAMENTO_MS <= escala ? `<span class="limite" style="left:${((ORCAMENTO_MS / escala) * 100).toFixed(2)}%" title="orçamento de 2 s"></span>` : "");
+  }
+  const total = tt
+    ? `<div class="total num ${tt.v > ORCAMENTO_MS ? "fora" : ""}">${ms(tt.v)}<small>${esc(tt.rot)}</small></div>`
+    : `<div class="total"><small>${t.vivo ? "medindo" : "sem marcos"}</small></div>`;
+  const rotulo = t.rotulo ?? t.dominio;
+  const fonte = t.fonte || rotulo
+    ? `<span class="fonte">${rotulo ? `<b>${esc(rotulo)}</b>` : ""}${t.fonte ? `<span>${esc(paraLer(t.fonte))}</span>` : ""}</span>` : "";
+  const corpo = texto
+    ? `<p class="resp">${esc(texto)}${t.vivo ? `<span class="cursor" aria-hidden="true"></span>` : ""}</p>`
+    : t.vivo ? `<p class="procurando">Procurando a resposta</p>` : "";
+  const sel = estado.selecionado === t.id;
+  const en = entrada(`turno-${t.id}`);
+  return `<article class="turno${en.cls}"${en.estilo}>
+    <div class="meta"><span class="num">${hora(t.em)}</span>${chips}</div>
+    <div class="balao">${esc(t.pergunta ?? "(sem texto)")}</div>
+    <div class="assistente eleva" data-id="${esc(t.id)}" tabindex="0" role="button" aria-selected="${sel}" aria-label="Ver os marcos e os quadros desta resposta">
+      <span class="quem ${t.vivo ? "vivo" : ""}" aria-hidden="true">${MARCA_PEQUENA}</span>
+      <div>
+        ${textoAlerta ? `<div class="alerta">${ICONE_ALERTA}<div><b>Luz de não prosseguir</b><span>${esc(textoAlerta)}</span></div></div>` : ""}
+        ${corpo}
+        ${t.erro ? `<div class="erro-turno">Erro: ${esc(t.erro)}</div>` : ""}
+        <div class="rodape-resp">${fonte}<div class="cascata"><div class="pista">${pista}</div>${total}</div></div>
+      </div>
+    </div>
+  </article>`;
+}
+
+const NOMES_MARCOS = {
+  inicio_de_fala: "início da fala", fim_de_fala: "fim da fala", comando_reconhecido: "pergunta recebida", roteador_decidiu: "domínio escolhido",
+  dominio_respondeu: "domínio respondeu", primeiro_token_llm: "primeiro token do LLM", primeira_frase: "primeira frase pronta",
+  primeiro_audio_enviado: "primeiro áudio enviado", fim_da_resposta: "fim da resposta",
+};
+function desenharDetalhe() {
+  const t = estado.selecionado ? estado.porId.get(estado.selecionado) : null;
+  if (!t) {
+    $("detalhe").innerHTML = `<div class="vazio-lado">Clique numa resposta da conversa para ver os marcos do servidor, os do aplicativo e os quadros daquele turno.</div>`;
+    return;
+  }
+  const f = faixa(t);
+  const lista = f ? Object.entries(f.m).sort((a, b) => a[1] - b[1]) : [];
+  const fim = f ? Math.max(1, f.dur) : 1;
+  const linhas = lista.map(([k, v]) => {
+    const rel = v - f.base;
+    return `<li><span>${esc(NOMES_MARCOS[k] ?? k)}</span><span class="v num">+${Math.round(rel)} ms</span><span class="barra-m"><i style="width:${Math.min(100, (rel / fim) * 100).toFixed(1)}%"></i></span></li>`;
+  }).join("");
+  const appVals = t.marcosApp ? Object.entries(t.marcosApp).filter(([k]) => k !== "falado") : [];
+  const appMax = Math.max(1, ...appVals.map(([, v]) => v));
+  const app = appVals.map(([k, v]) => `<li><span>${esc(k)}</span><span class="v num">${Math.round(v)} ms</span><span class="barra-m"><i style="width:${Math.min(100, (v / appMax) * 100).toFixed(1)}%"></i></span></li>`).join("");
+  const quadros = t.quadros.map((q) => `<li><span class="t num">${horaFina(q.em)}</span><span class="s ${q.sentido === "entrada" ? "s-entra" : "s-sai"}">${q.sentido === "entrada" ? "entra" : "sai"}</span><span>${esc(q.mensagem?.tipo)}${q.mensagem?.seq ? ` ${esc(q.mensagem.seq)}` : ""}</span></li>`).join("");
+  const tt = ttfa(t);
+  $("detalhe").innerHTML = `
+    <div><div class="pergunta-d">${esc(t.pergunta ?? "(sem texto)")}</div>
+      <div class="sub-d">${esc(t.origem ?? "")}${t.conexao ? `, conexão <code>${esc(t.conexao)}</code>` : ""}${tt ? `, ${esc(tt.rot)} <span class="num">${ms(tt.v)}</span>` : ""}</div></div>
+    <section><h3>Marcos do servidor, desde ${f?.m.inicio_de_fala != null ? "o início da fala" : "a pergunta recebida"}</h3>
+      <ul class="linha-tempo">${linhas || `<li><span>Sem marcos ainda.</span></li>`}
+      ${t.confianca != null ? `<li><span>confiança do domínio</span><span class="v num">${Number(t.confianca).toFixed(2).replace(".", ",")}</span></li>` : ""}</ul></section>
+    ${app ? `<section><h3>Marcos do aplicativo, no relógio do telefone${t.marcosApp?.falado === 1 ? " (pergunta falada)" : ""}</h3><ul class="linha-tempo app-marcos">${app}</ul></section>` : ""}
+    <section><h3>Quadros deste turno</h3><ul class="quadros-turno">${quadros || "<li>Turno por HTTP: sem quadros de WebSocket.</li>"}</ul></section>
+    ${t.gravado === false ? `<p class="nada">Banco desligado: este turno não foi gravado.</p>` : ""}`;
+}
+
+function resumoQuadro(e) {
+  if (e.tipo === "conexao") return { s: "outro", sl: e.aberta ? "abriu" : "fechou", r: `<b>conexão</b>${esc(e.aberta ? `de ${e.endereco ?? "?"}` : "")}` };
+  if (e.tipo === "banco") return { s: "outro", sl: "banco", r: `<b>falha</b>${esc(e.erro)}`, falha: true };
+  if (e.tipo === "telemetria") return { s: "entra", sl: "entra", r: `<b>telemetria</b>${esc(Object.keys(e.marcos ?? {}).join(", "))}` };
+  if (e.invalido) return { s: "entra", sl: "entra", r: `<b>inválido</b>${esc(e.bruto)}`, falha: true };
+  const m = e.mensagem ?? {};
+  const corpo = m.texto ?? m.erro ?? (m.dados_bytes != null ? `${Math.round(m.dados_bytes / 1024)} kB de áudio, seq ${m.seq}` : "")
+    ?? "";
+  const extra = m.tipo === "fim" && m.telemetria ? ` ${ms(m.telemetria.ttfa_artigo_ms ?? m.telemetria.primeira_frase_ms)}` : "";
+  return { s: e.sentido === "entrada" ? "entra" : "sai", sl: e.sentido === "entrada" ? "entra" : "sai",
+    r: `<b>${esc(m.tipo)}</b>${esc(corpo)}${esc(extra)}`, falha: m.tipo === "erro" };
+}
+
+let quadroAberto = null;
+function desenharQuadros() {
+  const tipo = $("filtro-tipo").value;
+  const lista = estado.quadros.filter((e) => !tipo || (tipo === "conexao" ? e.tipo === "conexao" : (e.mensagem?.tipo ?? e.tipo) === tipo));
+  $("n-quadros").textContent = estado.quadros.length ? String(estado.quadros.length) : "";
+  $("quadros-vazio").hidden = lista.length > 0;
+  $("quadros").hidden = lista.length === 0;
+  $("quadros").innerHTML = lista.slice(0, 400).map((e) => {
+    const r = resumoQuadro(e);
+    const json = quadroAberto === e.n ? `<pre>${esc(JSON.stringify(e.mensagem ?? e, null, 2))}</pre>` : "";
+    return `<li class="quadro" data-n="${e.n}" data-falha="${r.falha ? "sim" : "nao"}" tabindex="0">
+      <span class="t num">${horaFina(e.em).slice(0, 12)}</span><span class="c codigo">${esc(e.conexao ?? "")}</span>
+      <span class="s s-${r.s}">${r.sl}</span><span class="r">${r.r}</span>${json}</li>`;
+  }).join("");
+}
+
+// ---- interacao ----
+// Indicador das abas (o trilho do farol.css): segue a aba escolhida.
+function moverTrilho(semAnimar) {
+  const b = document.querySelector('.abas [aria-selected="true"]');
+  const tr = $("trilho-abas");
+  if (!b || !tr) return;
+  if (semAnimar) tr.style.transition = "none";
+  tr.style.setProperty("--x", `${b.offsetLeft}px`);
+  tr.style.setProperty("--w", `${b.offsetWidth}px`);
+  if (semAnimar) { void tr.offsetWidth; tr.style.transition = ""; }
+}
+function mostrarAba(qual) {
+  const turno = qual === "turno";
+  $("aba-quadros").setAttribute("aria-selected", String(!turno));
+  $("aba-turno").setAttribute("aria-selected", String(turno));
+  $("pag-quadros").hidden = turno;
+  $("pag-turno").hidden = !turno;
+  moverTrilho();
+}
+moverTrilho(true);
+document.fonts?.ready.then(() => moverTrilho(true));
+addEventListener("resize", () => moverTrilho(true));
+$("aba-quadros").onclick = () => mostrarAba("quadros");
+$("aba-turno").onclick = () => mostrarAba("turno");
+$("turnos").addEventListener("click", (ev) => {
+  const el = ev.target.closest(".assistente");
+  if (!el) return;
+  const id = el.dataset.id;
+  estado.selecionado = estado.selecionado === id ? null : id;
+  if (estado.selecionado) mostrarAba("turno");
+  agendar();
+});
+$("turnos").addEventListener("keydown", (ev) => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList.contains("assistente")) { ev.preventDefault(); ev.target.click(); } });
+$("quadros").addEventListener("click", (ev) => {
+  const li = ev.target.closest(".quadro");
+  if (!li || ev.target.closest("pre")) return;
+  const n = Number(li.dataset.n);
+  quadroAberto = quadroAberto === n ? null : n;
+  agendar();
+});
+$("quadros").addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target.classList.contains("quadro")) ev.target.click(); });
+$("filtro-origem").onchange = () => { rolarParaOFim = true; agendar(); };
+$("filtro-tipo").onchange = agendar;
+$("pausar").onclick = () => {
+  estado.pausado = !estado.pausado;
+  $("pausar").textContent = estado.pausado ? "Continuar" : "Pausar";
+  $("pausar").setAttribute("aria-pressed", String(estado.pausado));
+};
+$("limpar").onclick = () => { estado.quadros = []; agendar(); };
+$("copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText($("endereco").textContent); $("copiar").textContent = "Copiado"; }
+  catch { $("copiar").textContent = "Selecione e copie"; }
+  setTimeout(() => { $("copiar").textContent = "Copiar"; }, 1600);
+};
+
+// ---- perguntar: o monitor como cliente do /ws/dialogo ----
+const SUGESTOES = ["acendeu uma luz amarela de pneu", "acendeu a luz vermelha do freio", "qual a pressão correta do pneu", "como troco um pneu furado", "quem ganhou a copa de 2022"];
+$("sugestoes").innerHTML = SUGESTOES.map((s) => `<button type="button">${esc(s)}</button>`).join("");
+$("sugestoes").onclick = (ev) => { const b = ev.target.closest("button"); if (b) { $("texto").value = b.textContent; $("texto").focus(); } };
+$("pedir-audio").onclick = () => {
+  const ligado = $("pedir-audio").getAttribute("aria-pressed") !== "true";
+  $("pedir-audio").setAttribute("aria-pressed", String(ligado));
+};
+const pedirAudio = () => $("pedir-audio").getAttribute("aria-pressed") === "true";
+
+function novaSessao() {
+  const id = `monitor-${novoId().slice(0, 8)}`;
+  try { sessionStorage.setItem("monitor-sessao", id); } catch { /* fica so na memoria */ }
+  return id;
+}
+let idSessao = (() => { try { return sessionStorage.getItem("monitor-sessao"); } catch { return null; } })() ?? novaSessao();
+const mostrarSessao = () => { $("sessao-rotulo").textContent = idSessao; };
+mostrarSessao();
+$("nova-sessao").onclick = () => { idSessao = novaSessao(); mostrarSessao(); };
+
+let dialogo = null, turnoAtual = null;
+function abrirDialogo() {
+  if (dialogo && dialogo.readyState <= 1) return dialogo;
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  dialogo = new WebSocket(`${proto}://${location.host}/ws/dialogo`);
+  dialogo.onmessage = (m) => {
+    const msg = JSON.parse(m.data);
+    if (msg.tipo === "audio" && pedirAudio()) tocar(msg);
+    if ((msg.tipo === "fim" || msg.tipo === "erro") && msg.id_turno === turnoAtual) { turnoAtual = null; $("interromper").disabled = true; }
+  };
+  dialogo.onclose = () => { turnoAtual = null; $("interromper").disabled = true; };
+  return dialogo;
+}
+$("perguntar").onsubmit = (ev) => {
+  ev.preventDefault();
+  const texto = $("texto").value.trim();
+  if (!texto) return;
+  const ws = abrirDialogo();
+  turnoAtual = `monitor-${novoId()}`;
+  const msg = { tipo: "pergunta", texto, id_turno: turnoAtual, id_sessao: idSessao, origem: "monitor", idioma: "pt-BR", voz: pedirAudio() };
+  const mandar = () => ws.send(JSON.stringify(msg));
+  ws.readyState === 1 ? mandar() : ws.addEventListener("open", mandar, { once: true });
+  $("interromper").disabled = false;
+  $("texto").value = "";
+  rolarParaOFim = true;
+};
+$("interromper").onclick = () => {
+  if (dialogo?.readyState === 1 && turnoAtual) dialogo.send(JSON.stringify({ tipo: "interromper", id_turno: turnoAtual }));
+  pararAudio();
+};
+
+// PCM 16 bits mono, em fila: cada frase toca depois da anterior.
+let contexto = null, proximo = 0, tocando = [];
+function tocar(msg) {
+  if (msg.formato?.codificacao !== "pcm_s16le") return;
+  contexto ??= new AudioContext();
+  const bytes = Uint8Array.from(atob(msg.dados), (c) => c.charCodeAt(0));
+  const amostras = new Int16Array(bytes.buffer, 0, Math.floor(bytes.length / 2));
+  const buf = contexto.createBuffer(1, amostras.length, msg.formato.taxa);
+  const canal = buf.getChannelData(0);
+  for (let i = 0; i < amostras.length; i++) canal[i] = amostras[i] / 32768;
+  const fonte = contexto.createBufferSource();
+  fonte.buffer = buf;
+  fonte.connect(contexto.destination);
+  proximo = Math.max(proximo, contexto.currentTime + 0.02);
+  fonte.start(proximo);
+  proximo += buf.duration;
+  tocando.push(fonte);
+  fonte.onended = () => { tocando = tocando.filter((f) => f !== fonte); };
+}
+// Interromper tambem cala o que ja estava na fila do navegador.
+function pararAudio() {
+  for (const f of tocando) { try { f.stop(); } catch { /* ja parou */ } }
+  tocando = [];
+  proximo = 0;
+}
+
+setInterval(() => { if (estado.servidor) agendar(); }, 1000);
+ligarMonitor();
+</script>
+</body>
+</html>

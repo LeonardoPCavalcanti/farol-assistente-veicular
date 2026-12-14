@@ -1,0 +1,15 @@
+id,pergunta,simbolo,alerta_esperado
+N01,apareceu a luz do freio de mao no painel,2,sim
+N02,o carro avisa que falta fluido de freio,3,sim
+N03,acendeu o aviso de temperatura do motor,4,sim
+N04,o painel mostra a luz da pressao do oleo,5,sim
+N05,apareceu a luz da direcao no painel,6,sim
+N06,o painel avisa que o porta-malas esta aberto,9,sim
+N07,acendeu a luz de porta aberta,10,sim
+N08,acendeu a luz do nivel do oleo,23,nao
+N09,apareceu a luz da direcao reduzida,19,nao
+N10,acendeu a luz do abs,14,nao
+N11,apareceu a luz do cinto de seguranca,7,nao
+N12,acendeu a luz do alternador,8,nao
+N13,apareceu a luz do airbag,24,nao
+N14,acendeu a luz de pisar no freio,28,nao

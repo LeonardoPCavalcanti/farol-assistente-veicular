@@ -1,0 +1,27 @@
+% Figura: o ciclo de cada rodada de medida e a separacao dos conjuntos de perguntas.
+\begin{tikzpicture}[node distance=3.2mm]
+\tikzset{passo/.style={etapa, text width=21mm, minimum height=19mm, font=\footnotesize}}
+% ciclo de uma rodada
+\node[passo] (a) {Plano com previsões numeradas e regra de decisão};
+\node[passo, right=of a] (b) {\textit{Commit} do plano e das perguntas novas};
+\node[passo, right=of b] (c) {\textit{Commit} do código, congelado antes da medida};
+\node[passo, right=of c] (d) {Medida: uma linha por métrica no registro};
+\node[passo, right=of d] (e) {Tabela de afirmações: número ligado à linha};
+\node[neutra, text width=21mm, minimum height=19mm, font=\footnotesize, right=of e] (f) {Texto: previsões confirmadas e refutadas};
+\foreach \u/\v in {a/b, b/c, c/d, d/e, e/f} \draw[fluxo] (\u) -- (\v);
+\node[rotulo, anchor=south west] at ($(a.north west)+(0,1mm)$) {Cada rodada de medida};
+\draw[chave, decoration={brace, amplitude=4pt, mirror}] ($(a.south west)+(0,-1mm)$) -- node[below=5pt, rotulo, text width=68mm]{a ordem das datas no histórico do repositório comprova que o plano veio antes} ($(c.south east)+(0,-1mm)$);
+% conjuntos de perguntas, em escala de quantidade
+\begin{scope}[shift={($(a.south west)+(0,-40mm)$)}, x=1.5mm]
+\node[rotulo, anchor=south west] at (0,15mm) {Conjuntos de perguntas (largura proporcional ao número de perguntas)};
+\fill[farolclaro] (0,0) rectangle (62,8mm); \draw[farol] (0,0) rectangle (62,8mm);
+\node[font=\footnotesize, align=center] at (31,4mm) {Desenvolvimento: 62\\ajuste livre};
+\fill[alertaclaro] (62,0) rectangle (90,8mm); \draw[alerta] (62,0) rectangle (90,8mm);
+\node[font=\footnotesize, align=center] at (76,4mm) {Reserva: 28\\só em marcos};
+\fill[alertaclaro] (0,-11mm) rectangle (45,-3mm); \draw[alerta] (0,-11mm) rectangle (45,-3mm);
+\node[font=\footnotesize, align=center] at (22.5,-7mm) {Reserva nova: 45\\(segundo marco)};
+\fill[cinzaclaro] (48,-11mm) rectangle (88,-3mm); \draw[cinza] (48,-11mm) rectangle (88,-3mm);
+\node[font=\footnotesize, align=center] at (68,-7mm) {Sondas genéricas: 40\\nunca usadas no ajuste};
+\draw[chave] (0,8.8mm) -- node[above=3pt, rotulo]{gabarito, 90 perguntas} (90,8.8mm);
+\end{scope}
+\end{tikzpicture}

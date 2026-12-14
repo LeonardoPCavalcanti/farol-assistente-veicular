@@ -1,0 +1,245 @@
+id,pergunta,classe,origem
+E001,Como devo segurar a lâmpada ao trocar para não deixar marcas?,dentro,treino/bruto.jsonl
+E002,Como faço para resfriar rápido o interior do carro?,dentro,treino/bruto.jsonl
+E003,Posso dirigir com a cobertura do porta-malas levantada?,dentro,treino/bruto.jsonl
+E004,Preciso levar o carro na concessionária para alinhar o farol depois de trocar a lâmpada?,dentro,treino/bruto.jsonl
+E005,Onde fica a tomada para ler o registro de falhas?,dentro,treino/bruto.jsonl
+E006,O que faço quando o painel avisa que uma porta está aberta?,dentro,treino/bruto.jsonl
+E007,Qual fusível liga o farol baixo esquerdo?,dentro,treino/bruto.jsonl
+E008,Como devo deixar o carro antes de trocar a roda?,dentro,treino/bruto.jsonl
+E009,Como travo a tampa traseira antes de usar a lavagem automática?,dentro,treino/bruto.jsonl
+E010,Como uso a chave escondida para destravar o carro?,dentro,treino/bruto.jsonl
+E011,Posso ficar de pé no carro enquanto ele está andando?,dentro,treino/bruto.jsonl
+E012,Posso ligar os limpadores se o vidro ainda está seco?,dentro,treino/bruto.jsonl
+E013,O que significa a inscrição DOT no pneu?,dentro,treino/bruto.jsonl
+E014,Como eu fixo os suportes do bagageiro de teto?,dentro,treino/bruto.jsonl
+E015,Como faço para destravar a alavanca de câmbio em caso de emergência?,dentro,treino/bruto.jsonl
+E016,O que acontece se eu deixar o carro parado por seis meses?,dentro,treino/bruto.jsonl
+E017,Onde está a etiqueta que avisa sobre a alta tensão no motor?,dentro,treino/bruto.jsonl
+E018,A chave com comando remoto do Polo precisa de licença da Anatel?,dentro,treino/bruto.jsonl
+E019,Como faço para ligar o carro usando o botão de partida?,dentro,treino/bruto.jsonl
+E020,Como abro a tampa traseira?,dentro,treino/bruto.jsonl
+E021,Como desligo o ASR?,dentro,treino/bruto.jsonl
+E022,Posso trocar a lâmpada do farol de neblina sozinho?,dentro,treino/bruto.jsonl
+E023,Como reduzo a marcha no modo Tiptronic?,dentro,treino/bruto.jsonl
+E024,Quantos assentos tem o Polo?,dentro,treino/bruto.jsonl
+E025,Como eu destravo a tampa traseira?,dentro,treino/bruto.jsonl
+E026,Como troco a lâmpada incandescente que queimou?,dentro,treino/bruto.jsonl
+E027,Posso limpar o painel ou os módulos do airbag com álcool ou outro produto que tenha solvente?,dentro,treino/bruto.jsonl
+E028,Posso usar a roda de emergência se ela for de tamanho diferente da roda normal?,dentro,treino/bruto.jsonl
+E029,Como eu abro a tampa do compartimento do motor?,dentro,treino/bruto.jsonl
+E030,Posso dirigir acima de 80 km/h quando estou rebocando?,dentro,treino/bruto.jsonl
+E031,Como eu fixo o cinto superior (Top Tether) da cadeirinha de criança?,dentro,treino/bruto.jsonl
+E032,Como devo prender objetos dentro do carro para não atrapalhar os airbags?,dentro,treino/bruto.jsonl
+E033,O que faço se a chave não sai do cilindro da ignição?,dentro,treino/bruto.jsonl
+E034,Qual a carga máxima de bagagem que eu posso colocar no Polo?,dentro,treino/bruto.jsonl
+E035,O que a luz de pressão dos pneus indica?,dentro,treino/bruto.jsonl
+E036,Como eu vejo as falhas atuais do carro?,dentro,treino/bruto.jsonl
+E037,Qual a distância mínima que devo manter do bico de jato ao lavar o carro?,dentro,treino/bruto.jsonl
+E038,Como devo colocar o cinto na cadeirinha da criança?,dentro,treino/bruto.jsonl
+E039,Qual produto devo usar para limpar os vidros e remover resíduos de cera?,dentro,treino/bruto.jsonl
+E040,Como abrir a porta em caso de emergência?,dentro,treino/bruto.jsonl
+E041,Posso colocar o pé no espaço entre o banco e o painel enquanto dirijo?,dentro,treino/bruto.jsonl
+E042,O que faço se o Keyless Access não destravar o carro?,dentro,treino/bruto.jsonl
+E043,Como ativo o modo automático do ar-condicionado?,dentro,treino/bruto.jsonl
+E044,Como devo cuidar dos cintos de segurança?,dentro,treino/bruto.jsonl
+E045,Posso usar um transmissor com potência maior que 10 W no carro?,dentro,treino/bruto.jsonl
+E046,Onde fica o botão de partida do motor?,dentro,treino/bruto.jsonl
+E047,Como eu monto o suporte de celular no painel?,dentro,treino/bruto.jsonl
+E048,Os airbags disparam se o carro já tiver batido antes?,dentro,treino/bruto.jsonl
+E049,Como faço a limpeza e conservação do couro do carro?,dentro,treino/bruto.jsonl
+E050,Para que serve o airbag do carro?,dentro,treino/bruto.jsonl
+E051,Como devo prender a cadeirinha de criança no Polo?,dentro,treino/bruto.jsonl
+E052,Para que faixa etária serve o sistema de retenção infantil?,dentro,treino/bruto.jsonl
+E053,Como a altitude afeta a carga máxima que eu posso levar?,dentro,treino/bruto.jsonl
+E054,Como ativo o sensor de chuva no Polo?,dentro,treino/bruto.jsonl
+E055,Como eu tiro a calota da roda?,dentro,treino/bruto.jsonl
+E056,Como desinstalo o apoio de cabeça da frente?,dentro,treino/bruto.jsonl
+E057,Posso abrir a tampa do motor logo depois de desligar o carro?,dentro,treino/bruto.jsonl
+E058,Qual a carga máxima que eu posso colocar no bagageiro de teto?,dentro,treino/bruto.jsonl
+E059,Onde fica a luz de posição do lado direito?,dentro,treino/bruto.jsonl
+E060,Quando o airbag vai disparar no acidente?,dentro,treino/bruto.jsonl
+E061,Como devo dirigir o Polo quando ele está carregado?,dentro,treino/bruto.jsonl
+E062,Posso colocar graxa nos parafusos da roda?,dentro,treino/bruto.jsonl
+E063,Posso usar cera nas calotas?,dentro,treino/bruto.jsonl
+E064,Como eu limpo o cinto de segurança?,dentro,treino/bruto.jsonl
+E065,Qual a carga máxima que o teto do Polo suporta?,dentro,treino/bruto.jsonl
+E066,Posso colocar a cadeirinha de criança no banco dianteiro?,dentro,treino/bruto.jsonl
+E067,Qual a potência do motor 1.0 TSI automático?,dentro,treino/bruto.jsonl
+E068,Posso colocar tapete extra no piso do carro?,dentro,treino/bruto.jsonl
+E069,Por que o ar‑condicionado desligou?,dentro,treino/bruto.jsonl
+E070,Esse carro tem aviso de cansaço no painel?,dentro,treino/bruto.jsonl
+E071,Como devo prender bagagens e objetos dentro do Polo para não atrapalhar os airbags?,dentro,treino/bruto.jsonl
+E072,Como eu prendo as alças da rede de bagagem?,dentro,treino/bruto.jsonl
+E073,Como faço pra trocar a bateria da chave do carro?,dentro,treino/bruto.jsonl
+E074,O desembaçador do vidro traseiro desliga sozinho?,dentro,treino/bruto.jsonl
+E075,Como limpo manchas de café no banco de tecido?,dentro,treino/bruto.jsonl
+E076,Como desembaçar os vidros rápido?,dentro,treino/bruto.jsonl
+E077,Como desligo a luz de advertência do cinto de segurança?,dentro,treino/bruto.jsonl
+E078,Posso ajustar o apoio de cabeça enquanto estou dirigindo?,dentro,treino/bruto.jsonl
+E079,Como eu fixo a bagagem no porta-objetos?,dentro,treino/bruto.jsonl
+E080,Como eu sincronizo a chave do carro?,dentro,treino/bruto.jsonl
+E081,Onde fica o interruptor para desligar o airbag do passageiro?,dentro,treino/bruto.jsonl
+E082,Como eu baixo o assoalho do porta-malas?,dentro,treino/bruto.jsonl
+E083,Preciso remover o bagageiro do teto antes de usar a lavagem automática?,dentro,treino/bruto.jsonl
+E084,Como eu desligo o modo de recirculação de ar?,dentro,treino/bruto.jsonl
+E085,Como troco a bateria da chave do carro?,dentro,treino/bruto.jsonl
+E086,Quando devo desligar o motor ao ficar parado por muito tempo?,dentro,treino/bruto.jsonl
+E087,O que eu faço quando aparece um símbolo de aviso no painel?,dentro,treino/bruto.jsonl
+E088,Posso usar produto anticorrosivo na parte inferior do carro?,dentro,treino/bruto.jsonl
+E089,Posso usar a cadeirinha de criança no banco do passageiro dianteiro?,dentro,treino/bruto.jsonl
+E090,Como eu sei se a porta está bem fechada?,dentro,treino/bruto.jsonl
+E091,Como faço para conseguir uma chave nova para o carro?,dentro,treino/bruto.jsonl
+E092,Posso colocar o apoio de cabeça traseiro no banco da frente?,dentro,treino/bruto.jsonl
+E093,Posso usar um pano seco para tirar a lama do carro?,dentro,treino/bruto.jsonl
+E094,Como fecho os vidros elétricos depois que desligo a ignição?,dentro,treino/bruto.jsonl
+E095,Qual a velocidade máxima do Polo?,dentro,treino/bruto.jsonl
+E096,Posso abrir a tampa traseira enquanto estou dirigindo?,dentro,treino/bruto.jsonl
+E097,Como faço para trocar a lâmpada do farol de neblina?,dentro,treino/bruto.jsonl
+E098,O que devo fazer com a tampa traseira quando o carro não está em uso?,dentro,treino/bruto.jsonl
+E099,Posso deixar a cadeirinha de bebê virada para trás no banco da frente sem desligar o airbag?,dentro,treino/bruto.jsonl
+E100,Posso deixar o ar‑condicionado no modo de recirculação ligado por muito tempo?,dentro,treino/bruto.jsonl
+E101,Como retiro a chave do carro automático quando aparece o aviso de emissões?,dentro,treino/bruto.jsonl
+E102,Como eu coloco o cinto de segurança?,dentro,treino/bruto.jsonl
+E103,Como eu fixo a cadeirinha de criança usando o ISOFIX?,dentro,treino/bruto.jsonl
+E104,Posso colocar objetos no espaço dos pés do motorista?,dentro,treino/bruto.jsonl
+E105,O airbag protege meus braços?,dentro,treino/bruto.jsonl
+E106,Posso tirar o cinto de segurança enquanto o carro está em movimento?,dentro,treino/bruto.jsonl
+E107,Como eu limpo a área em frente dos sensores?,dentro,treino/bruto.jsonl
+E108,Quanto pesa o Polo 1.0 TSI 2019?,dentro,treino/bruto.jsonl
+E109,Posso desmontar o cinto de segurança para limpar?,dentro,treino/bruto.jsonl
+E110,Como eu coloco o cinto de segurança na posição correta?,dentro,treino/bruto.jsonl
+E111,Posso usar o limpador traseiro para segurar carga?,dentro,treino/bruto.jsonl
+E112,Posso usar um carregador de bateria na tomada 12 V do carro?,dentro,treino/bruto.jsonl
+E113,Como troco a lâmpada do farol?,dentro,treino/bruto.jsonl
+E114,Preciso usar cabo de ruptura ao rebocar?,dentro,treino/bruto.jsonl
+E115,O que acontece se eu soltar o freio e o carro não subir a ladeira?,dentro,treino/bruto.jsonl
+E116,Como troco a lâmpada do farol dianteiro?,dentro,treino/bruto.jsonl
+E117,Posso lavar o motor com água e benzina para remover cera?,dentro,treino/bruto.jsonl
+E118,Onde fica o número de identificação do veículo?,dentro,treino/bruto.jsonl
+E119,Posso colocar adesivo na região do sensor de chuva?,dentro,treino/bruto.jsonl
+E120,Posso colocar tapete no piso do carro?,dentro,treino/bruto.jsonl
+E121,Como remover manchas do estofamento sem estragar?,dentro,treino/bruto.jsonl
+E122,Como destravo a alavanca de câmbio se ela ficar travada?,dentro,treino/bruto.jsonl
+E123,Como devo posicionar o apoio de cabeça antes de rebater o encosto traseiro?,dentro,treino/bruto.jsonl
+E124,Posso trocar a lâmpada incandescente do carro sozinho?,dentro,treino/bruto.jsonl
+E125,Como configuro o tempo de viagem que aparece no display?,dentro,treino/bruto.jsonl
+E126,Como eu removo a cobertura do porta-malas?,dentro,treino/bruto.jsonl
+E127,O que eu preciso fazer antes de deixar o Polo guardado por um tempo?,dentro,treino/bruto.jsonl
+E128,Onde fica a caixa de fusíveis do motor?,dentro,treino/bruto.jsonl
+E129,Como ajusto o apoio de cabeça do banco traseiro?,dentro,treino/bruto.jsonl
+E130,Posso usar a tomada de 12 V com o motor desligado?,dentro,treino/bruto.jsonl
+E131,Quanto peso eu posso pendurar nos ganchos do teto?,dentro,treino/bruto.jsonl
+E132,Quando devo retirar o bagageiro do teto?,dentro,treino/bruto.jsonl
+E133,Como fechar a tampa do compartimento do motor corretamente?,dentro,treino/bruto.jsonl
+E134,Posso tirar o cinto de segurança com o carro em movimento?,dentro,treino/bruto.jsonl
+E135,Como eu ajusto o banco e o apoio de cabeça?,dentro,treino/bruto.jsonl
+E136,O que faço ao chegar no semáforo vermelho para economizar combustível?,dentro,treino/bruto.jsonl
+E137,Como eu limpo o sensor de chuva?,dentro,treino/bruto.jsonl
+E138,Posso mudar as configurações do painel enquanto estou dirigindo?,dentro,treino/bruto.jsonl
+E139,Onde eu encontro a pressão recomendada dos pneus?,dentro,treino/bruto.jsonl
+E140,Como eu ajusto a altura do cinto de segurança?,dentro,treino/bruto.jsonl
+E141,Posso usar pasta de polir nas rodas de liga leve?,dentro,treino/bruto.jsonl
+E142,Posso remover as etiquetas de segurança do carro?,dentro,treino/bruto.jsonl
+E143,Como coloco o cinto de segurança corretamente?,dentro,treino/bruto.jsonl
+E144,É possível ligar o motor sem a chave na ignição?,dentro,treino/bruto.jsonl
+E145,Qual motor tem no meu Polo?,dentro,treino/bruto.jsonl
+E146,O que significa a luz de controle de tração piscando?,dentro,treino/bruto.jsonl
+E147,Quanto tempo eu posso dirigir sem parar em uma viagem longa?,dentro,treino/bruto.jsonl
+E148,Posso colocar a cadeirinha de bebê no banco da frente?,dentro,treino/bruto.jsonl
+E149,Posso colocar objetos pesados no porta‑objetos do console central?,dentro,treino/bruto.jsonl
+E150,Por que a luz do ABS acende junto com a luz de advertência de freio?,dentro,treino/bruto.jsonl
+E151,quantas calorias tem uma banana,longe,treino/complemento.jsonl
+E152,como recorrer de uma multa de transito,perto,treino/complemento.jsonl
+E153,como funciona o motor de um aviao,perto,treino/complemento.jsonl
+E154,em que ano acabou a segunda guerra,longe,treino/complemento.jsonl
+E155,quanto custa o ipva do polo este ano,perto,treino/complemento.jsonl
+E156,como abrir o capo do fiat uno,perto,treino/complemento.jsonl
+E157,tem transito na br 101 agora,longe,treino/complemento.jsonl
+E158,me acorda daqui a vinte minutos,longe,treino/complemento.jsonl
+E159,qual a distancia da terra ate a lua,longe,treino/complemento.jsonl
+E160,onde fica o fusivel do vidro do palio,perto,treino/complemento.jsonl
+E161,em que fabrica o polo e montado,perto,treino/complemento.jsonl
+E162,qual a altura do monte everest,longe,treino/complemento.jsonl
+E163,como funciona o piloto automatico do corolla,perto,treino/complemento.jsonl
+E164,qual a marcha certa para subir ladeira de moto,perto,treino/complemento.jsonl
+E165,como trocar o oleo do cambio de um fusca,perto,treino/complemento.jsonl
+E166,como tirar o limitador de velocidade,perto,treino/complemento.jsonl
+E167,como dirigir um trator,perto,treino/complemento.jsonl
+E168,como desligar o alarme do civic,perto,treino/complemento.jsonl
+E169,como instalar som automotivo com modulo,perto,treino/complemento.jsonl
+E170,como ligar o farol de milha do onix,perto,treino/complemento.jsonl
+E171,como tirar mancha de vinho da roupa,longe,treino/complemento.jsonl
+E172,me conta uma piada,longe,treino/complemento.jsonl
+E173,qual pelicula e permitida no para brisa,perto,treino/complemento.jsonl
+E174,vai chover no fim de semana,longe,treino/complemento.jsonl
+E175,me recomenda um filme de comedia,longe,treino/complemento.jsonl
+E176,quantos pontos da multa por excesso de velocidade,perto,treino/complemento.jsonl
+E177,como aprender ingles rapido,longe,treino/complemento.jsonl
+E178,que horas abre o shopping,longe,treino/complemento.jsonl
+E179,onde fica o estepe do hb20,perto,treino/complemento.jsonl
+E180,qual o consumo do gol 1.6 na estrada,perto,treino/complemento.jsonl
+E181,quem e o tecnico da selecao,longe,treino/complemento.jsonl
+E182,como engatar a tracao 4x4 da hilux,perto,treino/complemento.jsonl
+E183,qual o maior rio do mundo,longe,treino/complemento.jsonl
+E184,quanto tempo leva para cozinhar um ovo,longe,treino/complemento.jsonl
+E185,quanto a oficina cobra para alinhar e balancear,perto,treino/complemento.jsonl
+E186,como transferir o carro para outro nome,perto,treino/complemento.jsonl
+E187,quanto e doze vezes treze,longe,treino/complemento.jsonl
+E188,qual o tempo do polo de zero a cem,perto,treino/complemento.jsonl
+E189,como esta a bolsa de valores,longe,treino/complemento.jsonl
+E190,como ativar o modo sport do bmw,perto,treino/complemento.jsonl
+E191,qual o sentido da vida,longe,treino/complemento.jsonl
+E192,posso financiar o carro em 60 vezes,perto,treino/complemento.jsonl
+E193,qual a pressao do pneu de um caminhao scania,perto,treino/complemento.jsonl
+E194,qual a velocidade maxima nesta rua,perto,treino/complemento.jsonl
+E195,como regular o freio da bicicleta,perto,treino/complemento.jsonl
+E196,qual o telefone da concessionaria volkswagen,perto,treino/complemento.jsonl
+E197,manda uma mensagem para a minha mae,longe,treino/complemento.jsonl
+E198,qual o melhor celular para comprar,longe,treino/complemento.jsonl
+E199,sabe me dizer as horas,longe,"escrita em 27/11, antes da medida"
+E200,que dia do mes e hoje,longe,"escrita em 27/11, antes da medida"
+E201,em que ano estamos,longe,"escrita em 27/11, antes da medida"
+E202,quanto falta para o natal,longe,"escrita em 27/11, antes da medida"
+E203,liga para a helena,longe,"escrita em 27/11, antes da medida"
+E204,faz uma chamada para o trabalho,longe,"escrita em 27/11, antes da medida"
+E205,retorna a ultima ligacao,longe,"escrita em 27/11, antes da medida"
+E206,toca uma musica do roberto carlos,longe,"escrita em 27/11, antes da medida"
+E207,coloca um podcast de noticias,longe,"escrita em 27/11, antes da medida"
+E208,pausa a musica,longe,"escrita em 27/11, antes da medida"
+E209,apaga a luz do quarto,longe,"escrita em 27/11, antes da medida"
+E210,liga a televisao,longe,"escrita em 27/11, antes da medida"
+E211,liga o ventilador da sala,longe,"escrita em 27/11, antes da medida"
+E212,o que eu tenho marcado para hoje,longe,"escrita em 27/11, antes da medida"
+E213,cria um compromisso para segunda de manha,longe,"escrita em 27/11, antes da medida"
+E214,cancela a reuniao das tres,longe,"escrita em 27/11, antes da medida"
+E215,adiciona cafe na lista do mercado,longe,"escrita em 27/11, antes da medida"
+E216,anota um recado para mim,longe,"escrita em 27/11, antes da medida"
+E217,quais as noticias de hoje,longe,"escrita em 27/11, antes da medida"
+E218,quem ganhou a eleicao,longe,"escrita em 27/11, antes da medida"
+E219,qual o placar do jogo,longe,"escrita em 27/11, antes da medida"
+E220,qual a raiz quadrada de 144,longe,"escrita em 27/11, antes da medida"
+E221,quanto e dez por cento de trezentos,longe,"escrita em 27/11, antes da medida"
+E222,quem inventou o telefone,longe,"escrita em 27/11, antes da medida"
+E223,qual o maior pais do mundo,longe,"escrita em 27/11, antes da medida"
+E224,quantos planetas tem o sistema solar,longe,"escrita em 27/11, antes da medida"
+E225,qual a formula da agua,longe,"escrita em 27/11, antes da medida"
+E226,como fazer um bolo de cenoura,longe,"escrita em 27/11, antes da medida"
+E227,qual a receita de feijoada,longe,"escrita em 27/11, antes da medida"
+E228,vai esfriar hoje a noite,longe,"escrita em 27/11, antes da medida"
+E229,precisa de guarda chuva hoje,longe,"escrita em 27/11, antes da medida"
+E230,me recomenda um livro,longe,"escrita em 27/11, antes da medida"
+E231,qual o melhor restaurante da cidade,longe,"escrita em 27/11, antes da medida"
+E232,onde tem uma pizzaria boa,longe,"escrita em 27/11, antes da medida"
+E233,quanto custa um iphone,longe,"escrita em 27/11, antes da medida"
+E234,qual o preco do bitcoin,longe,"escrita em 27/11, antes da medida"
+E235,bom dia tudo bem,longe,"escrita em 27/11, antes da medida"
+E236,voce gosta de musica,longe,"escrita em 27/11, antes da medida"
+E237,canta uma musica para mim,longe,"escrita em 27/11, antes da medida"
+E238,me conta uma curiosidade,longe,"escrita em 27/11, antes da medida"
+E239,abre o instagram,longe,"escrita em 27/11, antes da medida"
+E240,le minhas mensagens,longe,"escrita em 27/11, antes da medida"
+E241,manda um email para o meu chefe,longe,"escrita em 27/11, antes da medida"
+E242,como chegar na praia de ponta negra,longe,"escrita em 27/11, antes da medida"
+E243,qual a rota mais rapida para o centro,longe,"escrita em 27/11, antes da medida"
+E244,quanto tempo ate o trabalho,longe,"escrita em 27/11, antes da medida"

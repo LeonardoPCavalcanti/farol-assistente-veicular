@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Tema da janela antes do Compose desenhar: so o fundo, para nao piscar. -->
+  <style name="Tema" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/fundo</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+  </style>
+  <!-- Asfalto a noite, o fundo do Farol. -->
+  <color name="fundo">#101317</color>
+  <color name="icone_fundo">#101317</color>
+</resources>

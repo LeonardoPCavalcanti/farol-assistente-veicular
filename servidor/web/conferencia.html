@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência das orientações · Farol</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 32 32%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient id=%22fa-t%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23262e3b%22/%3E%3Cstop offset=%221%22 stop-color=%22%2311161d%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22fa-b%22 cx=%2211%22 cy=%2216%22 r=%2213%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23f5c76b%22 stop-opacity=%22.26%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f5c76b%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22fa-l%22 x1=%225%22 y1=%229%22 x2=%2215%22 y2=%2223%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe9b8%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23f5c76b%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e3a03a%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22fa-f%22 x1=%2217%22 y1=%220%22 x2=%2226%22 y2=%220%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffdc94%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f0b24a%22 stop-opacity=%22.8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22url%28%23fa-t%29%22/%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22url%28%23fa-b%29%22/%3E%3Crect x=%22.3%22 y=%22.3%22 width=%2231.4%22 height=%2231.4%22 rx=%228.7%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.1%22 stroke-width=%22.6%22/%3E%3Cpath d=%22M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z%22 fill=%22url%28%23fa-l%29%22/%3E%3Cpath d=%22M11.2 12.1c-1.9.3-3.1 1.8-3.2 3.6%22 fill=%22none%22 stroke=%22%23fffaea%22 stroke-opacity=%22.8%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22url%28%23fa-f%29%22 stroke-width=%222.1%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M17.3 10.9 22.2 12.6%22/%3E%3Cpath d=%22M17.3 14.3 25.4 17.1%22/%3E%3Cpath d=%22M17.3 17.7 25.4 20.5%22/%3E%3Cpath d=%22M17.3 21.1 22.2 22.8%22/%3E%3C/g%3E%3C/svg%3E">
+<!--
+  Folha de conferencia dos 35 textos de orientacao (05/11/2026), agora no
+  sistema visual do Farol. Na tela: uma luz por cartao, com as paginas do
+  manual para ler ao lado. Impressa: so o que se confere no carro, com caixas
+  para marcar.
+
+  O que mudou e por que:
+  - Fonte e cor vem do /farol.css (sai Archivo, IBM Plex e a paleta azul):
+    as cinco paginas agora sao um produto so. O texto do manual deixou de ser
+    fonte de codigo, porque e texto para ler, nao codigo.
+  - O link "Console" apontava para "/", que virou a landing publica; a
+    navegacao do cabecalho leva ao /console.
+  - Tema: nasce claro, escuro so quando o sistema pede (o mesmo de antes), e a
+    escolha do botao fica guardada em farol.tema, igual no console.
+  - O estado de cada luz deixou de ser uma faixa lateral: vira a cor da borda
+    e um selo no topo do cartao.
+  - Movimento so com html[data-anim="on"]: os cartoes entram em cascata na
+    primeira carga, e o cartao (ou a contagem, se ele saiu do filtro) pisca
+    uma vez com .realca depois de gravado. A logica de gravar nao mudou.
+-->
+<script>
+  // Antes do primeiro paint: tema e permissao de movimento.
+  (function () {
+    var raiz = document.documentElement, tema = null;
+    try { tema = localStorage.getItem("farol.tema"); } catch (e) {}
+    if (tema !== "light" && tema !== "dark") {
+      tema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    raiz.setAttribute("data-theme", tema);
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calmo) raiz.setAttribute("data-anim", "on");
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/farol.css">
+<style>
+:root{ --margem-e:max(16px, env(safe-area-inset-left, 0px)); --margem-d:max(16px, env(safe-area-inset-right, 0px)); }
+body{font-size:15px}
+[hidden]{display:none !important}
+
+/* ---------- cabecalho ---------- */
+.linha-topo{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:12px var(--margem-d) 10px var(--margem-e)}
+.marca-farol{font-size:17px}
+.separa{width:1px; height:20px; background:var(--linha); flex:none}
+h1{margin:0; font-size:15px; font-weight:500; color:var(--tinta-2); white-space:nowrap}
+.navega{display:flex; gap:2px; margin-left:auto}
+.navega a{padding:7px 11px; border-radius:10px; color:var(--tinta-2); text-decoration:none; font-size:14px; font-weight:500;
+  transition:color .2s, background-color .2s}
+.navega a:hover{color:var(--tinta); background:var(--casco-2)}
+.navega a[aria-current="page"]{color:var(--tinta); background:var(--casco-2)}
+.botao.icone{width:34px; padding:0}
+.botao.icone svg{width:17px; height:17px}
+
+.linha-ferramentas{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:10px var(--margem-d) 12px var(--margem-e);
+  border-top:1px solid var(--linha-suave)}
+.espaco{flex:1 1 auto; min-width:8px}
+.contagem{display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline}
+.kpi{font-size:13.5px; color:var(--tinta-2); white-space:nowrap}
+.kpi b{font-size:18px; font-weight:600; color:var(--tinta); margin-right:5px; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.kpi.ok b{color:var(--verde)} .kpi.corr b{color:var(--vermelho)} .kpi.des b{color:var(--aviso)}
+.filtros{display:flex; gap:6px; flex-wrap:wrap}
+.fchip{border:1px solid var(--linha); background:transparent; border-radius:999px; padding:5px 11px; font-size:13px; font-weight:500;
+  color:var(--tinta-2); cursor:pointer; transition:color .2s, border-color .2s, background-color .2s, transform .18s var(--mola)}
+.fchip:hover{color:var(--tinta); border-color:var(--tinta-3)}
+.fchip:active{transform:scale(.96)}
+.fchip[aria-pressed="true"]{background:var(--luz-fundo); border-color:transparent; color:var(--luz-texto); font-weight:600}
+.rotulado{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:500; color:var(--tinta-2)}
+.rotulado .campo{width:10em; min-height:34px; padding:0 10px; font-size:14px; border-radius:10px}
+/* Vermelho so depois de tentar marcar sem nome: ao abrir a pagina o campo
+   vazio nao e um erro ainda. */
+.rotulado .campo.pede{border-color:color-mix(in srgb, var(--vermelho) 55%, var(--linha))}
+
+/* ---------- corpo ---------- */
+main{max-width:880px; margin:0 auto; padding:24px var(--margem-d) 64px var(--margem-e)}
+.guia{padding:20px 22px; margin-bottom:20px}
+.guia h2{font-size:17px; font-weight:600; letter-spacing:-.01em; margin:0 0 10px}
+.guia ol{margin:0; padding-left:20px; color:var(--tinta-2)}
+.guia li{margin:4px 0; padding-left:2px}
+.guia li::marker{color:var(--luz-texto); font-weight:600}
+.meta{font-size:14px; color:var(--tinta-2); margin:0}
+.aviso{border-radius:var(--raio-p); padding:12px 14px; margin-bottom:16px; background:var(--vermelho-fundo); color:var(--vermelho-texto); font-weight:500}
+
+#lista{display:grid; gap:16px}
+.cartao{position:relative; break-inside:avoid; overflow:hidden; transition:border-color .3s}
+/* Realce de gravado: uma camada de luz que so perde opacidade, para o fundo
+   do cartao nao piscar para transparente no fim. */
+html[data-anim="on"] .cartao.realca{animation:none}
+html[data-anim="on"] .cartao.realca::after{content:""; position:absolute; inset:0; border-radius:inherit; background:var(--luz);
+  pointer-events:none; animation:gravou 1.6s var(--sai) both}
+@keyframes gravou{from{opacity:.14} to{opacity:0}}
+.cartao.estado-ok{border-color:color-mix(in srgb, var(--verde) 50%, var(--linha-suave))}
+.cartao.estado-corrigir{border-color:color-mix(in srgb, var(--vermelho) 55%, var(--linha-suave))}
+.cartao.estado-desatualizada{border-color:color-mix(in srgb, var(--aviso) 55%, var(--linha-suave))}
+.topo{display:flex; gap:16px; align-items:flex-start; padding:18px 20px 12px}
+/* O simbolo e desenhado para o painel escuro do carro: o fundo nao muda com o tema. */
+.topo img{width:60px; height:60px; object-fit:contain; flex:none; padding:6px; background:#0a0c0f; border-radius:14px; border:1px solid rgba(255,255,255,.06)}
+.ident{min-width:0; flex:1}
+.ident .l1{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:13px; color:var(--tinta-3); font-variant-numeric:tabular-nums}
+.ident .l1 .luz-id{font-weight:600; color:var(--tinta)}
+.u-parar{background:var(--vermelho-fundo); color:var(--vermelho-texto)}
+.u-oficina{background:var(--aviso-fundo); color:var(--aviso)}
+.u-conferir{background:var(--luz-fundo); color:var(--luz-texto)}
+.u-informativa{background:var(--verde-fundo); color:var(--verde)}
+.ident .ap{font-size:14px; color:var(--tinta-2); margin-top:5px}
+.corpo{padding:0 20px 14px}
+.rotulo{font-size:13px; font-weight:500; color:var(--tinta-3); margin:14px 0 4px}
+.alerta{background:var(--vermelho-fundo); color:var(--vermelho-texto); border-radius:10px; padding:9px 12px; font-weight:600; font-size:14.5px}
+.fala{font-size:17px; line-height:1.6; margin:0; max-width:66ch}
+details{border-top:1px solid var(--linha-suave); margin-top:12px; padding-top:8px}
+summary{cursor:pointer; font-size:14px; color:var(--luz-texto); font-weight:500; width:max-content; max-width:100%}
+summary:hover{text-decoration:underline; text-underline-offset:3px}
+.trecho{white-space:pre-wrap; font-size:14px; line-height:1.6; color:var(--tinta-2); background:var(--casco-2); border-radius:10px;
+  padding:12px 14px; margin:8px 0; max-height:340px; overflow:auto; overflow-wrap:anywhere}
+.acoes{border-top:1px solid var(--linha-suave); padding:14px 20px 16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  background:color-mix(in srgb, var(--casco-2) 45%, transparent)}
+.acoes textarea{flex:1 1 100%; min-height:60px; font-size:14.5px}
+.botao.certo{background:var(--verde-fundo); color:var(--verde)}
+.botao.certo:hover{background:color-mix(in srgb, var(--verde-fundo) 70%, var(--verde))}
+.botao.perigo:hover{background:color-mix(in srgb, var(--vermelho-fundo) 75%, var(--vermelho))}
+.situacao{font-size:13.5px; color:var(--tinta-3); margin-left:4px}
+.situacao.erro{color:var(--vermelho); font-weight:600}
+.caixas{display:none}
+
+/* No celular, dentro do carro, o cabecalho fixo comia um terco da tela. */
+@media (max-width:640px){
+  .barra-vidro{position:static}
+  .separa,.marca-farol .nome{display:none}
+  #tema{margin-left:auto}
+  .navega{order:3; flex:1 1 100%; margin-left:-11px}
+  .linha-ferramentas .espaco{display:none}
+  .topo{padding:16px 16px 10px; gap:12px}
+  .topo img{width:52px; height:52px}
+  .corpo{padding:0 16px 12px}
+  .acoes{padding:12px 16px 14px}
+  .acoes .botao{flex:1 1 auto}
+  .guia{padding:18px}
+}
+
+@media print{
+  .navega, #tema, .filtros, .botao, .rotulado, .guia .so-tela, details, .acoes, .aviso{display:none !important}
+  .barra-vidro{position:static; background:none; border:0; -webkit-backdrop-filter:none; backdrop-filter:none}
+  .linha-ferramentas{border:0}
+  body, html{background:#fff; color:#000; font-size:11pt}
+  main{max-width:none; padding:0}
+  .guia,.cartao{background:#fff; box-shadow:none; border:1px solid #999; margin-bottom:8pt}
+  #lista{display:block}
+  .meta,.ident .ap,.ident .l1,.rotulo,.h1,h1{color:#333}
+  .caixas{display:block; padding:4pt 16px 10pt; font-size:10pt}
+  .caixas .linha{border-bottom:1px solid #999; height:16pt}
+}
+</style>
+</head>
+<body>
+<header class="barra-vidro">
+  <div class="linha-topo">
+    <a class="marca-farol" href="/" aria-label="Farol, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fa-t-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262e3b"/><stop offset="1" stop-color="#11161d"/></linearGradient><radialGradient id="fa-b-1" cx="11" cy="16" r="13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f5c76b" stop-opacity=".26"/><stop offset="1" stop-color="#f5c76b" stop-opacity="0"/></radialGradient><linearGradient id="fa-l-1" x1="5" y1="9" x2="15" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".5" stop-color="#f5c76b"/><stop offset="1" stop-color="#e3a03a"/></linearGradient><linearGradient id="fa-f-1" x1="17" y1="0" x2="26" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffdc94"/><stop offset="1" stop-color="#f0b24a" stop-opacity=".8"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#fa-t-1)"/><rect width="32" height="32" rx="9" fill="url(#fa-b-1)"/><rect x=".3" y=".3" width="31.4" height="31.4" rx="8.7" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width=".6"/><path d="M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z" fill="url(#fa-l-1)"/><path d="M11.2 12.1c-1.9.3-3.1 1.8-3.2 3.6" fill="none" stroke="#fffaea" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/><g fill="none" stroke="url(#fa-f-1)" stroke-width="2.1" stroke-linecap="round"><path d="M17.3 10.9 22.2 12.6"/><path d="M17.3 14.3 25.4 17.1"/><path d="M17.3 17.7 25.4 20.5"/><path d="M17.3 21.1 22.2 22.8"/></g></svg>
+      <span class="nome">Farol</span>
+    </a>
+    <span class="separa" aria-hidden="true"></span>
+    <h1>Conferência das orientações</h1>
+    <nav class="navega" aria-label="Páginas do Farol">
+      <a href="/console">Console</a>
+      <a href="/monitor">Monitor</a>
+      <a href="/conferencia" aria-current="page">Conferência</a>
+      <a href="/">Início</a>
+    </nav>
+    <button class="botao pequeno vazio icone" id="tema" aria-label="Alternar entre tema claro e escuro" title="Alternar tema">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <div class="linha-ferramentas">
+    <div id="contagem" class="contagem" aria-live="polite"></div>
+    <div class="espaco"></div>
+    <div class="filtros" role="group" aria-label="Filtro">
+      <button class="fchip" data-f="pendentes" aria-pressed="true">A conferir</button>
+      <button class="fchip" data-f="corrigir" aria-pressed="false">Para corrigir</button>
+      <button class="fchip" data-f="todas" aria-pressed="false">Todas</button>
+    </div>
+    <label class="rotulado">Avaliador
+      <input id="avaliador" class="campo" required maxlength="60" placeholder="seu nome" autocomplete="name">
+    </label>
+    <button class="botao pequeno vazio" id="imprimir">Imprimir</button>
+  </div>
+</header>
+
+<main>
+  <div id="aviso" class="aviso" role="alert" hidden></div>
+  <section class="guia cartao">
+    <h2>Como conferir cada luz</h2>
+    <ol>
+      <li>A frase diz o que a página do manual diz, sem acrescentar conselho que o manual não dá?</li>
+      <li>A urgência está certa: parar, oficina, conferir ou informativa?</li>
+      <li>Se houver alerta de "Não prosseguir", ele cabe a esta luz?</li>
+      <li>Alguém que não entende de carro entende a frase dirigindo?</li>
+    </ol>
+    <p class="meta so-tela" style="margin-top:10px">As luzes de parar vêm primeiro. Se o texto de uma luz mudar depois de marcada, a marcação perde a validade e ela volta para "a conferir".</p>
+  </section>
+  <div id="lista"></div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let itens = [];
+let filtro = "pendentes";
+
+// Preferencia de quem usa a pagina; sem armazenamento a pagina funciona igual.
+function lembrar(chave, valor) { try { localStorage.setItem(chave, valor); } catch {} }
+function lembrado(chave) { try { return localStorage.getItem(chave) ?? ""; } catch { return ""; } }
+
+function esc(t) {
+  return String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Reinicia uma animacao de classe (so tem efeito com data-anim="on").
+function animar(el, classe) {
+  if (!el) return;
+  el.classList.remove(classe);
+  void el.offsetWidth;
+  el.classList.add(classe);
+}
+
+function estadoDe(i) {
+  if (!i.conferencia) return "pendente";
+  if (!i.conferencia.valida) return "desatualizada";
+  return i.conferencia.estado;
+}
+
+function avisar(msg) {
+  const a = $("#aviso");
+  a.textContent = msg ?? "";
+  a.hidden = !msg;
+}
+
+async function carregar() {
+  try {
+    const r = await fetch("/api/conferencia");
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.erro ?? `erro ${r.status}`);
+    itens = d.itens;
+    desenharContagem(d.resumo);
+    desenhar();
+    avisar(null);
+  } catch (e) {
+    avisar(`Não foi possível carregar a folha: ${e.message}`);
+  }
+}
+
+function desenharContagem(r) {
+  $("#contagem").innerHTML = `
+    <span class="kpi ok"><b>${r.ok}</b>certas</span>
+    <span class="kpi corr"><b>${r.corrigir}</b>para corrigir</span>
+    <span class="kpi des"><b>${r.desatualizada}</b>texto mudou</span>
+    <span class="kpi"><b>${r.pendente}</b>a conferir</span>
+    <span class="kpi"><b>${r.total}</b>luzes</span>`;
+}
+
+function visivel(i) {
+  const e = estadoDe(i);
+  if (filtro === "pendentes") return e === "pendente" || e === "desatualizada";
+  if (filtro === "corrigir") return e === "corrigir";
+  return true;
+}
+
+function situacaoTexto(i) {
+  const c = i.conferencia;
+  if (!c) return "ainda não conferida";
+  const quando = new Date(c.em).toLocaleString("pt-BR");
+  if (!c.valida) return `o texto mudou depois da marcação de ${esc(c.avaliador)} em ${quando}; confira de novo`;
+  return `${c.estado === "ok" ? "certa" : "para corrigir"}, por ${esc(c.avaliador)} em ${quando}`;
+}
+
+let imprimindo = false;
+// A cascata so na primeira folha: depois de cada marcacao a lista e redesenhada,
+// e os cartoes entrando de novo tirariam o lugar de quem esta lendo.
+let listaJaEntrou = false;
+
+function desenhar() {
+  // Na impressao saem todas, para a folha do carro estar completa.
+  const lista = imprimindo ? itens : itens.filter(visivel);
+  const el = $("#lista");
+  el.classList.toggle("em-cascata", !listaJaEntrou && lista.length > 0);
+  if (lista.length) listaJaEntrou = true;
+  if (!lista.length) {
+    el.innerHTML = `<p class="meta">Nada neste filtro.</p>`;
+    return;
+  }
+  el.innerHTML = lista.map((i) => `
+    <article class="cartao estado-${estadoDe(i)}" data-id="${i.id}">
+      <div class="topo">
+        <img src="/dados/${esc(i.imagem)}" alt="Símbolo ${i.id}">
+        <div class="ident">
+          <div class="l1">
+            <span class="luz-id">luz ${i.id}</span><span>${esc(i.cor)}</span>
+            <span class="selo u-${esc(i.urgencia)}">${esc(i.urgencia ?? "sem orientação")}</span>
+            <span>páginas ${i.paginas.join(", ") || "nenhuma"}</span>
+          </div>
+          <div class="ap">Parece: ${esc(i.aparencia)}</div>
+        </div>
+      </div>
+      <div class="corpo">
+        ${i.alerta ? `<div class="rotulo">Alerta, dito antes da resposta</div><div class="alerta">${esc(i.alerta)}</div>` : ""}
+        <div class="rotulo">O que o motorista ouve</div>
+        <p class="fala">${esc(i.fala)}</p>
+        <div class="rotulo">O que o manual diz que a luz significa</div>
+        <p class="meta">${esc(i.significado)} (tabela, página ${i.pagina_tabela})</p>
+        ${i.nota_do_dado ? `<div class="rotulo">Nota de quem escreveu o texto</div><p class="meta">${esc(i.nota_do_dado)}</p>` : ""}
+        ${i.trechos.map((t) => `
+          <details><summary>Ler a página ${t.pagina} do manual</summary>
+            <div class="trecho">${esc(t.texto)}</div></details>`).join("")}
+      </div>
+      <div class="acoes">
+        <textarea class="campo" aria-label="O que precisa mudar" placeholder="Se precisa corrigir, diga o quê e por quê">${esc(i.conferencia?.valida ? i.conferencia.nota : "")}</textarea>
+        <button class="botao pequeno certo" data-estado="ok">Está certa</button>
+        <button class="botao pequeno perigo" data-estado="corrigir">Precisa corrigir</button>
+        <span class="situacao">${situacaoTexto(i)}</span>
+      </div>
+      <div class="caixas">[ ] certa &nbsp;&nbsp; [ ] corrigir: <div class="linha"></div><div class="linha"></div></div>
+    </article>`).join("");
+}
+
+$("#lista").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button[data-estado]");
+  if (!b) return;
+  const cartao = b.closest(".cartao");
+  const item = itens.find((i) => i.id === Number(cartao.dataset.id));
+  const sit = cartao.querySelector(".situacao");
+  const avaliador = $("#avaliador").value.trim();
+  if (!avaliador) {
+    sit.textContent = "escreva seu nome no campo avaliador antes de marcar";
+    sit.classList.add("erro");
+    $("#avaliador").classList.add("pede");
+    $("#avaliador").focus();
+    return;
+  }
+  const corpo = {
+    id: item.id, estado: b.dataset.estado, avaliador,
+    nota: cartao.querySelector("textarea").value, digital: item.digital,
+  };
+  cartao.querySelectorAll("button").forEach((x) => (x.disabled = true));
+  sit.classList.remove("erro");
+  sit.textContent = "gravando…";
+  try {
+    const r = await fetch("/api/conferencia", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corpo),
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.erro ?? `erro ${r.status}`);
+    // So depois de gravado: nunca mostrar como conferido o que nao chegou ao arquivo.
+    await carregar();
+    // O que gravou pisca uma vez; se saiu do filtro, pisca a contagem.
+    animar(document.querySelector(`.cartao[data-id="${item.id}"]`) ?? $("#contagem"), "realca");
+  } catch (e) {
+    sit.textContent = `não gravou: ${e.message}`;
+    sit.classList.add("erro");
+    cartao.querySelectorAll("button").forEach((x) => (x.disabled = false));
+  }
+});
+
+document.querySelectorAll(".fchip").forEach((c) => c.addEventListener("click", () => {
+  filtro = c.dataset.f;
+  document.querySelectorAll(".fchip").forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+  desenhar();
+}));
+
+$("#avaliador").value = lembrado("conferencia.avaliador");
+$("#avaliador").addEventListener("change", (e) => lembrar("conferencia.avaliador", e.target.value.trim()));
+$("#avaliador").addEventListener("input", (e) => { if (e.target.value.trim()) e.target.classList.remove("pede"); });
+
+window.addEventListener("beforeprint", () => { imprimindo = true; desenhar(); });
+window.addEventListener("afterprint", () => { imprimindo = false; desenhar(); });
+$("#imprimir").addEventListener("click", () => window.print());
+// O tema escolhido fica guardado (o mesmo do console).
+$("#tema").addEventListener("click", () => {
+  const raiz = document.documentElement;
+  const novo = raiz.getAttribute("data-theme") === "light" ? "dark" : "light";
+  raiz.setAttribute("data-theme", novo);
+  lembrar("farol.tema", novo);
+});
+
+carregar();
+</script>
+</body>
+</html>

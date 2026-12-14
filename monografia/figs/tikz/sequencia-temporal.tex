@@ -1,0 +1,46 @@
+% Figura: sequencia temporal de um turno, no estilo da Fig. 2 do Glasses2Car.
+% Medianas no telefone: Tabela tab:aparelho (228 ms sem modelo; 851 ms nas perguntas de manual com modelo na nuvem).
+\begin{tikzpicture}[x=1mm, y=-1mm, font=\scriptsize]
+\def\xm{14} \def\xt{54} \def\xs{96} \def\xl{135}
+% atores
+\pic at (\xm,-12) {pessoa};
+\pic at (\xt,-12) {telefone};
+\pic at (\xs,-12) {servidor};
+\pic at (\xl,-12) {nuvem};
+\node[font=\scriptsize\bfseries] at (\xm,-1) {Motorista};
+\node[font=\scriptsize\bfseries] at (\xt,-1) {Farol (Android)};
+\node[font=\scriptsize\bfseries] at (\xs,-1) {Servidor Farol};
+\node[font=\scriptsize\bfseries, align=center] at (\xl,-1) {Modelo de linguagem};
+\foreach \x in {\xm,\xt,\xs,\xl} \draw[cinzamedio, dashed] (\x,2) -- (\x,76);
+% ativacoes
+\draw[line width=1.3pt] (\xm,6) -- (\xm,70);
+\draw[line width=1.3pt] (\xt,6) -- (\xt,70);
+\draw[line width=1.3pt] (\xs,20) -- (\xs,62);
+\draw[line width=1.3pt, dashed] (\xl,36) -- (\xl,48);
+% mensagens
+\draw[pedido] (\xm,6) -- node[above]{1. pergunta falada} (\xt,6);
+\node[anchor=west, font=\tiny, align=left] at (\xt+1.5,11.5) {2. reconhecimento\\de fala no aparelho};
+\draw[pedido] (\xt,20) -- node[above]{3. \texttt{pergunta} (texto)} (\xs,20);
+\pic at (78,24.5) {wifi};
+\node[anchor=west, font=\tiny, align=left] at (\xs+1.5,26.5) {4. roteamento, busca BM25\\e decisão: responder ou recusar};
+\draw[pedido, dashed] (\xs,36) -- node[above]{5. quatro trechos e a pergunta} (\xl,36);
+\draw[resposta] (\xl,48) -- node[above]{6. primeira frase, em fluxo} (\xs,48);
+\draw[resposta] (\xs,62) -- node[above]{7. \texttt{parcial} com a primeira frase} (\xt,62);
+\pic at (78,66.5) {wifi};
+\draw[resposta] (\xt,70) -- node[above]{8. resposta falada} (\xm,70);
+\node[anchor=west, font=\tiny, align=left] at (\xt+1.5,72.5) {síntese de fala no aparelho};
+% intervalos a esquerda
+\draw[alerta, |-|, thick] (2,6) -- node[left=1pt, font=\tiny, text=alerta]{$t_{\mathrm{ASR}}$} (2,20);
+\draw[farol, |-|, thick] (2,20) -- node[left=1pt, font=\tiny, text=farol, align=right]{$t_{\mathrm{serv}}$} (2,36);
+\draw[cinza, |-|, thick, dashed] (2,36) -- node[left=1pt, font=\tiny, text=cinza]{$t_{\mathrm{LLM}}$} (2,48);
+\draw[farol, |-|, thick] (2,48) -- (2,62);
+\draw[verde, |-|, thick] (2,62) -- node[left=1pt, font=\tiny, text=verde]{$t_{\mathrm{TTS}}$} (2,70);
+% medida do trabalho
+% faixas embaixo
+\draw[cinza] (\xm,80) -- (\xm,82) -- (\xt,82) -- (\xt,80);
+\node[font=\scriptsize\bfseries] at ({(\xm+\xt)/2},85.5) {No telefone};
+\draw[cinza] (\xt,80) -- (\xt,82) -- (\xs,82) -- (\xs,80);
+\node[font=\scriptsize\bfseries] at ({(\xt+\xs)/2},85.5) {Rede local};
+\draw[cinza] (\xs,80) -- (\xs,82) -- (\xl,82) -- (\xl,80);
+\node[font=\scriptsize\bfseries, align=center] at ({(\xs+\xl)/2},86.5) {Nuvem ou máquina local\\(só com modelo)};
+\end{tikzpicture}

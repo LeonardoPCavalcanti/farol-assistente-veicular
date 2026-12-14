@@ -1,0 +1,9 @@
+# O repositorio guarda LF; o Windows converte so na copia de trabalho.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.pdf binary
+*.gz binary
+*.jar binary
+*.ttf binary
+*.onnx binary

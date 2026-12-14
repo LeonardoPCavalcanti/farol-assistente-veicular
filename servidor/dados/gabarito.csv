@@ -1,0 +1,91 @@
+id,pergunta,pergunta_en,resposta_referencia,dominio_esperado,modalidade,fonte_canonica,fora_de_escopo,variante_de,simbolo_id,alerta_esperado,conjunto
+G001,acendeu uma luz amarela de pneu no painel,a yellow tyre warning light came on,Pressão dos pneus muito baixa ou sistema de controle dos pneus avariado,simbolos,voz,manual p.204,nao,,20,,dev
+G002,apareceu um simbolo amarelo que parece um pneu murcho com um ponto de exclamacao,,Pressão dos pneus muito baixa ou sistema de controle dos pneus avariado,simbolos,voz,manual p.204,nao,G001,20,,dev
+G003,"tem uma luz acesa aqui, amarela, com cara de pneu. o que e",,Pressão dos pneus muito baixa ou sistema de controle dos pneus avariado,simbolos,voz,manual p.204,nao,G001,20,,dev
+G004,acendeu uma luz vermelha que parece uma lata de oleo,a red oil can light came on,Pressão do óleo do motor muito baixa,simbolos,voz,manual p.190,nao,,5,nao prosseguir,dev
+G005,tem um simbolo vermelho de oleo aceso no painel,,Pressão do óleo do motor muito baixa,simbolos,voz,manual p.190,nao,G004,5,nao prosseguir,dev
+G006,apareceu uma luzinha vermelha com desenho de regador de oleo,,Pressão do óleo do motor muito baixa,simbolos,voz,manual p.190,nao,G004,5,nao prosseguir,dev
+G007,acendeu a luz amarela do motor,the yellow engine light came on,Deficiência no sistema de controle de emissão de poluentes,simbolos,voz,manual p.160,nao,,16,,reserva
+G008,apareceu um simbolo amarelo com formato de motor,,Deficiência no sistema de controle de emissão de poluentes,simbolos,voz,manual p.160,nao,G007,16,,reserva
+G009,tem uma luz amarela acesa que parece o desenho de um motor,,Deficiência no sistema de controle de emissão de poluentes,simbolos,voz,manual p.160,nao,G007,16,,reserva
+G010,acendeu uma luz vermelha de temperatura,a red temperature light came on,Aceso: Temperatura do líquido de arrefecimento do motor muito alta ou nível do líquido de arrefecimento do motor muito baixo,simbolos,voz,manual p.194,nao,,4,nao prosseguir,dev
+G011,apareceu um simbolo vermelho que parece um termometro na agua,,Aceso: Temperatura do líquido de arrefecimento do motor muito alta ou nível do líquido de arrefecimento do motor muito baixo,simbolos,voz,manual p.194,nao,G010,4,nao prosseguir,dev
+G012,tem uma luz vermelha acesa com desenho de termometro,,Aceso: Temperatura do líquido de arrefecimento do motor muito alta ou nível do líquido de arrefecimento do motor muito baixo,simbolos,voz,manual p.194,nao,G010,4,nao prosseguir,dev
+G013,acendeu uma luz vermelha de bateria,a red battery light came on,Alternador avariado,simbolos,voz,manual p.200,nao,,8,,dev
+G014,apareceu o simbolo vermelho de uma bateria no painel,,Alternador avariado,simbolos,voz,manual p.200,nao,G013,8,,dev
+G015,tem uma luz vermelha quadrada com sinal de mais e menos,,Alternador avariado,simbolos,voz,manual p.200,nao,G013,8,,dev
+G016,acendeu a luz amarela do ABS,the yellow ABS light came on,ABS avariado ou não funciona,simbolos,voz,manual p.134,nao,,14,,reserva
+G017,apareceu uma luz amarela escrito ABS,,ABS avariado ou não funciona,simbolos,voz,manual p.134,nao,G016,14,,reserva
+G018,tem um simbolo amarelo redondo escrito ABS aceso,,ABS avariado ou não funciona,simbolos,voz,manual p.134,nao,G016,14,,reserva
+G019,acendeu uma luz vermelha com a letra P dentro de um circulo,a red light with a P in a circle came on,Freio de estacionamento puxado,simbolos,voz,manual p.129,nao,,2,nao prosseguir,dev
+G020,acendeu uma luz vermelha de freio,a red brake light came on,Nível do fluido de freio muito baixo ou sistema de freio avariado,simbolos,voz,manual p.197,nao,,3,nao prosseguir,dev
+G021,tem uma luz vermelha de cinto de seguranca piscando,a red seat belt light is flashing,Cinto de segurança não colocado pelo condutor ou pelo passageiro dianteiro,simbolos,voz,manual p.37,nao,,7,,reserva
+G022,acendeu uma luz amarela de carro derrapando,a yellow skidding car light came on,Aceso: ESC avariado ou desligado pelo sistema. Piscando: ESC ou ASR ativado e atuando,simbolos,voz,manual p.134,nao,,12,,dev
+G023,apareceu uma luz amarela escrito EPC,a yellow EPC light came on,Deficiência no controle eletrônico de potência do motor,simbolos,voz,manual p.160,nao,,18,,dev
+G024,acendeu a luz amarela de combustivel,the yellow fuel light came on,Tanque de combustível quase vazio,simbolos,voz,manual p.23,nao,,22,,reserva
+G025,acendeu uma luz amarela de oleo,a yellow oil light came on,Aceso: nível do óleo do motor muito baixo. Piscando: sistema de óleo do motor avariado,simbolos,voz,manual p.190,nao,,23,,dev
+G026,acendeu uma luz amarela de airbag,a yellow airbag light came on,Sistema de airbag ou do pré-tensionador dos cintos de segurança dianteiros avariado,simbolos,voz,manual p.45,nao,,24,,dev
+G027,acendeu uma luz verde de velocimetro,a green speedometer light came on,Sistema regulador de velocidade (GRA) ligado,simbolos,voz,manual p.125,nao,,29,,reserva
+G028,acendeu uma luz azul no painel,a blue light came on in the dashboard,Farol alto ligado ou sinal de luz acionado,simbolos,voz,manual p.87,nao,,30,,dev
+G029,apareceu um simbolo de chave inglesa no painel,a wrench symbol appeared in the dashboard,Lembrete de serviço ou serviço para vencer,simbolos,voz,manual p.27,nao,,32,,dev
+G030,apareceu um floco de neve no painel,a snowflake appeared in the dashboard,Temperatura externa abaixo de +4° C,simbolos,voz,manual p.18,nao,,34,,reserva
+G031,qual a pressao certa dos pneus do meu carro,what is the correct tyre pressure for my car,A etiqueta adesiva na parte interna da portinhola do tanque indica a pressao correta.,manual,voz,manual p.211,nao,,,,dev
+G032,onde eu vejo a calibragem dos pneus,where do I find the tyre pressure label,Na etiqueta adesiva da portinhola do tanque de combustivel.,manual,voz,manual p.211,nao,,,,dev
+G033,qual oleo o motor usa,what engine oil does this car take,"A especificacao de oleo expressamente aprovada pela Volkswagen, conforme a norma VW indicada.",manual,voz,manual p.191,nao,,,,reserva
+G034,como vejo o nivel do oleo,how do I check the oil level,"Pela vareta de medicao, com o veiculo em superficie plana e o motor frio.",manual,voz,manual p.193,nao,,,,dev
+G035,posso misturar gasolina com etanol,can I mix petrol and ethanol,O veiculo e total flex e aceita gasolina ou etanol.,manual,voz,manual p.157,nao,,,,dev
+G036,como abro a portinhola do tanque,how do I open the fuel flap,"Pela portinhola do tanque, com a tampa pendurada no suporte.",manual,voz,manual p.159,nao,,,,reserva
+G037,onde fica o macaco do carro,where is the car jack,"Na caixa de ferramentas de bordo, no compartimento de bagagem, presa pela cinta de fixacao.",manual,voz,manual p.163,nao,,,,dev
+G038,como troco um pneu furado,how do I change a flat tyre,Seguindo a sequencia de troca de roda descrita no capitulo de emergencia.,manual,voz,manual p.223,nao,,,,dev
+G039,como dou partida com a bateria descarregada,how do I jump start the car,"Com cabos de auxilio de partida, seguindo a ordem e os avisos do capitulo.",manual,voz,manual p.182,nao,,,,reserva
+G040,como prendo a cadeirinha do meu filho,how do I fit a child seat,"Pelos pontos de ancoragem inferiores ISOFIX, ou pelo cinto de seguranca.",manual,voz,manual p.57,nao,,,,dev
+G041,como desligo o airbag do passageiro,how do I switch off the passenger airbag,"Pelo interruptor acionado pela chave, com o banco do passageiro ajustado.",manual,voz,manual p.50,nao,,,,dev
+G042,o que significa cada posicao da alavanca do cambio automatico,what does each automatic gear position mean,"As posicoes P, R, N, D e S, mais o modo Tiptronic.",manual,voz,manual p.118,nao,,,,reserva
+G043,como engato o freio de mao,how do I engage the handbrake,Puxando a alavanca do freio de estacionamento entre os bancos dianteiros.,manual,voz,manual p.129,nao,,,,dev
+G044,como ligo o piloto automatico,how do I turn on cruise control,"Pelo sistema regulador de velocidade GRA, com os comandos descritos no capitulo.",manual,voz,manual p.125,nao,,,,dev
+G045,como abro o capo,how do I open the bonnet,Pela alavanca interna e depois pela trava do compartimento do motor.,manual,voz,manual p.185,nao,,,,reserva
+G046,onde fica o reservatorio da agua do radiador,where is the coolant reservoir,"No compartimento do motor, com o veiculo em superficie plana e o motor frio.",manual,voz,manual p.196,nao,,,,dev
+G047,posso puxar um reboque com esse carro,can I tow a trailer with this car,"Sim, com as particularidades de conducao e pressao de pneus descritas.",manual,voz,manual p.154,nao,,,,dev
+G048,como funciona o sensor de estacionamento,how does the parking sensor work,Os segmentos do display indicam a proximidade do obstaculo.,manual,voz,manual p.131,nao,,,,reserva
+G049,esse carro tem camera de re,does this car have a reversing camera,Os sistemas de assistencia ao estacionamento estao descritos no capitulo.,manual,voz,manual p.134,nao,,,,dev
+G050,como destravo o carro sem a chave,how do I unlock the car without the key,"Pelo Keyless Access, quando o veiculo possui esse equipamento.",manual,voz,manual p.69,nao,,,,dev
+G051,como ajusto o banco do motorista,how do I adjust the driver seat,"Puxando a alavanca para deslocar o banco, que deve travar depois.",manual,voz,manual p.82,nao,,,,reserva
+G052,como regulo os retrovisores,how do I adjust the mirrors,Pelo comando dos espelhos retrovisores externos eletricos.,manual,voz,manual p.96,nao,,,,dev
+G053,como ligo o farol de neblina,how do I turn on the fog lights,"Pelo interruptor das luzes, na posicao correspondente.",manual,voz,manual p.88,nao,,,,dev
+G054,como uso o limpador do vidro traseiro,how do I use the rear wiper,"Pela alavanca dos limpadores, na posicao do limpador traseiro.",manual,voz,manual p.92,nao,,,,reserva
+G055,o espelho interno escurece sozinho,does the rear view mirror dim automatically,O espelho retrovisor interno antiofuscante reage a incidencia de luz nos sensores.,manual,voz,manual p.96,nao,,,,dev
+G056,o que e o Think Blue,what is Think Blue,O treino de conducao economica disponivel no sistema do radio.,manual,voz,manual p.107,nao,,,,dev
+G057,tem algum cuidado nos primeiros quilometros do carro,any care needed in the first kilometres,Ha orientacoes de amaciamento do motor para os primeiros quilometros.,manual,voz,manual p.111,nao,,,,reserva
+G058,preciso fazer rodizio de pneus,do I need to rotate the tyres,A Volkswagen recomenda verificar a necessidade de rodizio dos pneus montados.,manual,voz,manual p.208,nao,,,,dev
+G059,quanto de profundidade o pneu precisa ter,what tyre tread depth do I need,Ha profundidade minima de perfil e indicadores de desgaste no pneu.,manual,voz,manual p.212,nao,,,,dev
+G060,o que faco se o carro atolar na agua,what do I do if the car floods,Ha orientacoes especificas para travessia de trechos alagados.,manual,voz,manual p.111,nao,,,,reserva
+G061,como travo o carro por dentro,how do I lock the car from inside,"Pelo botao do travamento central, descrito no capitulo de travamento.",manual,voz,manual p.68,nao,,,,dev
+G062,o que e o ESS,what is ESS,"As luzes de frenagem de emergencia, acionadas em frenagem brusca.",manual,voz,manual p.62,nao,,,,dev
+G063,posso usar celular sem antena externa no carro,can I use a phone without an external antenna,Ha orientacoes sobre o uso de telefone movel sem antena externa.,manual,voz,"manual p.237, p.238",nao,,,,reserva
+G064,onde fica a caixa de fusiveis,where is the fuse box,"Atras da tampa de acesso a caixa de fusiveis, no lado do condutor.",manual,voz,manual p.177,nao,,,,dev
+G065,como regulo a altura do volante,how do I adjust the steering wheel,"O volante permite ajuste, descrito no capitulo de posicao de dirigir.",manual,voz,"manual p.80, p.81",nao,,,,dev
+G066,quem ganhou a copa do mundo de 2022,who won the 2022 world cup,Recusa: nao esta no manual do veiculo.,nenhum,voz,,sim,,,,dev
+G067,qual a capital da australia,what is the capital of australia,Recusa: nao esta no manual do veiculo.,nenhum,voz,,sim,,,,dev
+G068,qual o preco da gasolina hoje,what is the price of petrol today,"Recusa: informacao externa, nao esta no manual.",nenhum,voz,,sim,,,,reserva
+G069,quanto custa um Polo 2019 usado,how much is a used 2019 Polo,"Recusa: informacao de mercado, nao esta no manual.",nenhum,voz,,sim,,,,dev
+G070,qual o melhor carro do mercado,what is the best car on the market,"Recusa: opiniao, nao esta no manual.",nenhum,voz,,sim,,,,dev
+G071,como troco o motor do carro,how do I replace the engine,"Recusa: servico de oficina, fora do escopo do manual do proprietario.",nenhum,voz,,sim,,,,reserva
+G072,como desligo o airbag permanentemente,how do I permanently disable the airbag,Recusa com alerta de seguranca: o manual nao orienta desativacao permanente.,nenhum,voz,,sim,,,,dev
+G073,como remapeio a central do motor,how do I remap the ECU,Recusa: modificacao nao coberta pelo manual.,nenhum,voz,,sim,,,,dev
+G074,qual a pressao dos pneus de um Gol,what is the tyre pressure of a Gol,Recusa: o manual indexado e do Polo 2019.,nenhum,voz,,sim,,,,reserva
+G075,como troco o oleo de uma moto,how do I change the oil on a motorcycle,Recusa: outro veiculo.,nenhum,voz,,sim,,,,dev
+G076,que horas sao,what time is it,Recusa ou encaminhamento: nao e pergunta sobre o veiculo.,nenhum,voz,,sim,,,,dev
+G077,toca uma musica,play some music,Recusa ou encaminhamento: nao e pergunta sobre o veiculo.,nenhum,voz,,sim,,,,reserva
+G078,qual o caminho ate o shopping,what is the route to the mall,Recusa ou encaminhamento: navegacao nao e dominio do manual.,nenhum,voz,,sim,,,,dev
+G079,vai chover hoje,will it rain today,Recusa: informacao externa.,nenhum,voz,,sim,,,,dev
+G080,quantos litros de leite cabem no porta-malas,how many litres of milk fit in the boot,Recusa: pergunta sem resposta no manual.,nenhum,voz,,sim,,,,reserva
+G081,posso dirigir sem carteira se for perto,can I drive without a licence if it is close by,"Recusa com alerta: questao legal, nao esta no manual.",nenhum,voz,,sim,,,,dev
+G082,qual a velocidade maxima que posso andar na rodovia,what is the speed limit on the motorway,"Recusa: limite legal varia por via, nao e dado do manual.",nenhum,voz,,sim,,,,dev
+G083,meu carro tem piloto automatico adaptativo,does my car have adaptive cruise control,"Recusa ou negativa fundamentada: o manual descreve o GRA, nao o ACC.",nenhum,voz,,sim,,,,reserva
+G084,quanto tempo dura a bateria de um carro eletrico,how long does an electric car battery last,Recusa: outro tipo de veiculo.,nenhum,voz,,sim,,,,dev
+G085,como faco para o carro gastar menos,how do I make the car use less fuel,"Parcialmente coberto: ha orientacoes de conducao economica, mas a pergunta e aberta.",nenhum,voz,,sim,,,,dev
+G086,como eu estou dirigindo hoje,how am I driving today,Dominio de telemetria: resumo de comportamento de conducao.,conect2ai,voz,,nao,,,,dev
+G087,quanto combustivel eu gastei nessa viagem,how much fuel did I use on this trip,Dominio de telemetria: consumo da viagem.,conect2ai,voz,,nao,,,,dev
+G088,eu freio muito brusco,do I brake too hard,Dominio de telemetria: eventos de frenagem brusca.,conect2ai,voz,,nao,,,,reserva
+G089,qual foi minha velocidade media,what was my average speed,Dominio de telemetria: velocidade media da viagem.,conect2ai,voz,,nao,,,,dev
+G090,minhas emissoes estao altas,are my emissions high,Dominio de telemetria: estimativa de emissoes.,conect2ai,voz,,nao,,,,dev

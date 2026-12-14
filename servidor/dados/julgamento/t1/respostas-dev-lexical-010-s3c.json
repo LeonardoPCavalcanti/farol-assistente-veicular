@@ -1,0 +1,170 @@
+{
+  "formato": 1,
+  "conjunto": "dev",
+  "criado_em": "2026-10-29T02:01:38-03:00",
+  "llm": {
+    "provedor": "groq",
+    "modelo": "openai/gpt-oss-20b",
+    "raciocinio": "low",
+    "limiar": 0.1,
+    "prompt": "instrucao",
+    "continuacoes": 2,
+    "commit": "1fac373+mod"
+  },
+  "respostas": [
+    {
+      "id": "G032",
+      "pergunta": "onde eu vejo a calibragem dos pneus",
+      "texto": "A etiqueta com a pressão correta fica na parte interna da portinhola do tanque de combustível. Vá até a porta do tanque, abra e procure a etiqueta adesiva.",
+      "falas": [
+        "A etiqueta com a pressão correta fica na parte interna da portinhola do tanque de combustível. Vá até a porta do tanque, abra e procure a etiqueta adesiva."
+      ],
+      "fonte": "manual, pagina 211 e 206",
+      "repetidas": []
+    },
+    {
+      "id": "G034",
+      "pergunta": "como vejo o nivel do oleo",
+      "texto": "Para ver o nível do óleo, siga:\n\nPrimeiro, desligue o motor.  \nDepois, retire a vareta de medição do óleo.  \nPor fim, leia o nível na vareta.  \n\nSe o nível estiver baixo, reabasteça com óleo recomendado.  \nQuer que eu continue? Depois de ler o nível, retire a vareta e introduza-a de volta no tubo-guia até o fim. Em seguida, desrosqueie a tampa do bocal de enchimento. Reabasteça apenas com óleo recomendado, adicionando até 0,5 l de cada vez. Espere cerca de um minuto após cada adição para que o óleo escorra para o cárter. Quando o nível estiver dentro da faixa correta, aperte a tampa. O procedimento terminou.",
+      "falas": [
+        "Para ver o nível do óleo, siga:\n\nPrimeiro, desligue o motor.  \nDepois, retire a vareta de medição do óleo.  \nPor fim, leia o nível na vareta.  \n\nSe o nível estiver baixo, reabasteça com óleo recomendado.  \nQuer que eu continue?",
+        "Depois de ler o nível, retire a vareta e introduza-a de volta no tubo-guia até o fim. Em seguida, desrosqueie a tampa do bocal de enchimento. Reabasteça apenas com óleo recomendado, adicionando até 0,5 l de cada vez. Espere cerca de um minuto após cada adição para que o óleo escorra para o cárter. Quando o nível estiver dentro da faixa correta, aperte a tampa. O procedimento terminou."
+      ],
+      "fonte": "manual, pagina 194 e 193",
+      "repetidas": []
+    },
+    {
+      "id": "G037",
+      "pergunta": "onde fica o macaco do carro",
+      "texto": "O macaco está no compartimento de bagagem, sob o revestimento do assoalho. Para chegar até ele, levante o revestimento do compartimento de bagagem e retire a roda de emergência. Depois, o macaco fica dentro da caixa de ferramentas de bordo.",
+      "falas": [
+        "O macaco está no compartimento de bagagem, sob o revestimento do assoalho. Para chegar até ele, levante o revestimento do compartimento de bagagem e retire a roda de emergência. Depois, o macaco fica dentro da caixa de ferramentas de bordo."
+      ],
+      "fonte": "manual, pagina 163 e 222",
+      "repetidas": []
+    },
+    {
+      "id": "G038",
+      "pergunta": "como troco um pneu furado",
+      "texto": "Primeiro, pare o carro em um local plano e longe do trânsito.  \nDepois, puxe o freio de estacionamento.  \nEm seguida, coloque a alavanca de câmbio na posição P.  \nPor fim, desligue o motor e retire a chave da ignição.  \n\nQuer que eu continue? 5. Engate a marcha se o carro for automático.  \n6. Faça com que todos os ocupantes saiam e se coloquem longe do trânsito.  \n7. Coloque um calço na roda oposta, usando uma pedra ou algo similar.  \n\nProcedimento concluído.",
+      "falas": [
+        "Primeiro, pare o carro em um local plano e longe do trânsito.  \nDepois, puxe o freio de estacionamento.  \nEm seguida, coloque a alavanca de câmbio na posição P.  \nPor fim, desligue o motor e retire a chave da ignição.  \n\nQuer que eu continue?",
+        "5. Engate a marcha se o carro for automático.  \n6. Faça com que todos os ocupantes saiam e se coloquem longe do trânsito.  \n7. Coloque um calço na roda oposta, usando uma pedra ou algo similar.  \n\nProcedimento concluído."
+      ],
+      "fonte": "manual, pagina 206 e 219",
+      "repetidas": []
+    },
+    {
+      "id": "G040",
+      "pergunta": "como prendo a cadeirinha do meu filho",
+      "texto": "Antes de começar, lembre‑se de usar apenas os cintos que vieram com a cadeirinha.  \nPrimeiro, coloque a cadeirinha no banco traseiro, de costas para a direção.  \nDepois, engate os pontos ISOFIX nos pontos de ancoragem inferiores do banco.  \nPor fim, aperte os cintos de fixação e faça o teste de tração em ambos os lados.  \nQuer que eu continue? Procedimento concluído.",
+      "falas": [
+        "Antes de começar, lembre‑se de usar apenas os cintos que vieram com a cadeirinha.  \nPrimeiro, coloque a cadeirinha no banco traseiro, de costas para a direção.  \nDepois, engate os pontos ISOFIX nos pontos de ancoragem inferiores do banco.  \nPor fim, aperte os cintos de fixação e faça o teste de tração em ambos os lados.  \nQuer que eu continue?",
+        "Procedimento concluído."
+      ],
+      "fonte": "manual, pagina 57 e 58",
+      "repetidas": []
+    },
+    {
+      "id": "G041",
+      "pergunta": "como desligo o airbag do passageiro",
+      "texto": "Primeiro, desligue a ignição.  \nDepois, insira a chave e gire-a para a posição de desligado.  \nEm seguida, use o interruptor no console central para desligar o airbag do passageiro dianteiro.  \nA luz de controle PASSENGER AIR BAG ficará acesa, indicando que o airbag está desligado.",
+      "falas": [
+        "Primeiro, desligue a ignição.  \nDepois, insira a chave e gire-a para a posição de desligado.  \nEm seguida, use o interruptor no console central para desligar o airbag do passageiro dianteiro.  \nA luz de controle PASSENGER AIR BAG ficará acesa, indicando que o airbag está desligado."
+      ],
+      "fonte": "manual, pagina 55 e 50",
+      "repetidas": []
+    },
+    {
+      "id": "G043",
+      "pergunta": "como engato o freio de mao",
+      "texto": "Para engatar o freio de mão, primeiro puxe a alavanca do freio de estacionamento entre os bancos dianteiros para cima, mantendo o botão bloqueador pressionado. Depois, segure a alavanca até que a luz de controle acenda no painel. Isso indica que o freio está acionado. Lembre‑se: usar o freio de mão apenas para parar o veículo, não para frear em movimento.",
+      "falas": [
+        "Para engatar o freio de mão, primeiro puxe a alavanca do freio de estacionamento entre os bancos dianteiros para cima, mantendo o botão bloqueador pressionado. Depois, segure a alavanca até que a luz de controle acenda no painel. Isso indica que o freio está acionado. Lembre‑se: usar o freio de mão apenas para parar o veículo, não para frear em movimento."
+      ],
+      "fonte": "manual, pagina 129 e 154",
+      "repetidas": []
+    },
+    {
+      "id": "G044",
+      "pergunta": "como ligo o piloto automatico",
+      "texto": "Para ligar o piloto automático, siga:\n\nPrimeiro, coloque o interruptor na posição ON ou pressione o botão de ligar.  \nDepois, durante a condução, pressione o botão de iniciar a regulagem.  \nPor fim, a velocidade atual será salva e o sistema começará a regular.",
+      "falas": [
+        "Para ligar o piloto automático, siga:\n\nPrimeiro, coloque o interruptor na posição ON ou pressione o botão de ligar.  \nDepois, durante a condução, pressione o botão de iniciar a regulagem.  \nPor fim, a velocidade atual será salva e o sistema começará a regular."
+      ],
+      "fonte": "manual, pagina 125 e 126",
+      "repetidas": []
+    },
+    {
+      "id": "G046",
+      "pergunta": "onde fica o reservatorio da agua do radiador",
+      "texto": "O reservatório do líquido de arrefecimento fica no compartimento do motor, perto do radiador. Abra a tampa do compartimento do motor e procure o símbolo de líquido de arrefecimento na tampa do reservatório.",
+      "falas": [
+        "O reservatório do líquido de arrefecimento fica no compartimento do motor, perto do radiador. Abra a tampa do compartimento do motor e procure o símbolo de líquido de arrefecimento na tampa do reservatório."
+      ],
+      "fonte": "manual, pagina 196 e 197",
+      "repetidas": []
+    },
+    {
+      "id": "G050",
+      "pergunta": "como destravo o carro sem a chave",
+      "texto": "Para destravar o Polo sem usar a chave física, siga:\n\nPrimeiro, pressione o botão de travamento central na chave do veículo.  \nDepois, o carro vai liberar e a porta vai abrir.  \nPor fim, verifique se a luz de controle na chave pisca, indicando que o sistema reconheceu o comando.  \n\nSe não funcionar, pode ser necessário usar o botão de destravamento no painel ou abrir a tampa traseira. Quer que eu continue? Depois, abra a tampa traseira do carro.  \nEm seguida, use a chave do veículo para destravar.  \nO procedimento terminou.",
+      "falas": [
+        "Para destravar o Polo sem usar a chave física, siga:\n\nPrimeiro, pressione o botão de travamento central na chave do veículo.  \nDepois, o carro vai liberar e a porta vai abrir.  \nPor fim, verifique se a luz de controle na chave pisca, indicando que o sistema reconheceu o comando.  \n\nSe não funcionar, pode ser necessário usar o botão de destravamento no painel ou abrir a tampa traseira. Quer que eu continue?",
+        "Depois, abra a tampa traseira do carro.  \nEm seguida, use a chave do veículo para destravar.  \nO procedimento terminou."
+      ],
+      "fonte": "manual, pagina 204 e 72",
+      "repetidas": []
+    },
+    {
+      "id": "G052",
+      "pergunta": "como regulo os retrovisores",
+      "texto": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+      "falas": [
+        "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+      ],
+      "fonte": "recusa",
+      "repetidas": []
+    },
+    {
+      "id": "G053",
+      "pergunta": "como ligo o farol de neblina",
+      "texto": "Para ligar o farol de neblina, puxe o interruptor das luzes para fora até a primeira ranhura. A luz de controle no interruptor acende em verde. O farol de neblina fica ligado. Se quiser desligar, empurre o interruptor para dentro ou gire para a posição de desligamento.",
+      "falas": [
+        "Para ligar o farol de neblina, puxe o interruptor das luzes para fora até a primeira ranhura. A luz de controle no interruptor acende em verde. O farol de neblina fica ligado. Se quiser desligar, empurre o interruptor para dentro ou gire para a posição de desligamento."
+      ],
+      "fonte": "manual, pagina 88 e 173",
+      "repetidas": []
+    },
+    {
+      "id": "G061",
+      "pergunta": "como travo o carro por dentro",
+      "texto": "Para travar o carro por dentro, siga:\n\nPrimeiro, pressione o botão de travamento central no painel.  \nDepois, todas as portas vão travar.  \nPor fim, verifique se o indicador de travamento está aceso.  \n\nSe precisar de mais detalhes, avise.",
+      "falas": [
+        "Para travar o carro por dentro, siga:\n\nPrimeiro, pressione o botão de travamento central no painel.  \nDepois, todas as portas vão travar.  \nPor fim, verifique se o indicador de travamento está aceso.  \n\nSe precisar de mais detalhes, avise."
+      ],
+      "fonte": "manual, pagina 204 e 142",
+      "repetidas": []
+    },
+    {
+      "id": "G064",
+      "pergunta": "onde fica a caixa de fusiveis",
+      "texto": "A caixa de fusíveis fica em dois lugares.  \nNo painel de instrumentos, do lado do condutor, há uma cobertura que se abre puxando para frente.  \nNo compartimento do motor, há outra caixa de fusíveis com uma tampa que se destrava pressionando as travas no sentido da seta.",
+      "falas": [
+        "A caixa de fusíveis fica em dois lugares.  \nNo painel de instrumentos, do lado do condutor, há uma cobertura que se abre puxando para frente.  \nNo compartimento do motor, há outra caixa de fusíveis com uma tampa que se destrava pressionando as travas no sentido da seta."
+      ],
+      "fonte": "manual, pagina 177 e 181",
+      "repetidas": []
+    },
+    {
+      "id": "G065",
+      "pergunta": "como regulo a altura do volante",
+      "texto": "Para ajustar a altura do volante, ajuste a altura do banco do condutor até que o ponto superior do volante esteja ao alcance. Primeiro, levante ou abaixe o banco. Depois, verifique se consegue alcançar o topo do volante. Por fim, ajuste até que o ponto superior esteja confortável. Se precisar de mais ajuda, diga.",
+      "falas": [
+        "Para ajustar a altura do volante, ajuste a altura do banco do condutor até que o ponto superior do volante esteja ao alcance. Primeiro, levante ou abaixe o banco. Depois, verifique se consegue alcançar o topo do volante. Por fim, ajuste até que o ponto superior esteja confortável. Se precisar de mais ajuda, diga."
+      ],
+      "fonte": "manual, pagina 36 e 81",
+      "repetidas": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+id,pergunta,esperado,grupo
+V01,as luzes do painel estao todas acesas,simbolos,luz-variacao
+V02,acenderam duas luzes vermelhas,simbolos,luz-variacao
+V03,apareceram uns simbolos amarelos,simbolos,luz-variacao
+V04,tem uma luz no painel que nao apaga,simbolos,luz-variacao
+V05,que luz e essa no painel,simbolos,luz-variacao
+V06,a luz do oleo o que eu faco,simbolos,luz-variacao
+V07,a luz da bateria ta acesa como procedo,simbolos,luz-variacao
+V08,as luzes de freio do painel acenderam,simbolos,luz-variacao
+V09,piscou uma luz laranja e sumiu,simbolos,luz-variacao
+V10,o painel indicou falha no motor,simbolos,luz-variacao
+V11,ficou aceso um simbolo de chave,simbolos,luz-variacao
+V12,tem luzes amarelas acesas no painel,simbolos,luz-variacao
+V13,a luzinha do motor acendeu,simbolos,luz-variacao
+V14,ta aparecendo um desenho de oleo,simbolos,luz-variacao
+V15,as luzes vermelhas ficaram piscando,simbolos,luz-variacao
+V16,o simbolo do airbag nao apaga como resolvo,simbolos,luz-variacao
+V17,uma luz acendeu aqui no quadro,simbolos,luz-variacao
+V18,os indicadores do painel acenderam todos,simbolos,luz-variacao
+V19,apareceram dois avisos no painel,simbolos,luz-variacao
+V20,a luz do abs e a do freio estao acesas,simbolos,luz-variacao
+V21,que simbolos sao esses acesos,simbolos,luz-variacao
+V22,tem um aviso vermelho piscando,simbolos,luz-variacao
+V23,o ponteiro esta no vermelho,simbolos,luz-variacao
+V24,acenderam as luzes de advertencia,simbolos,luz-variacao
+V25,a luz da temperatura e grave,simbolos,luz-variacao
+V26,surgiram umas luzes brancas no painel,simbolos,luz-variacao
+V27,essa luz do cinto fica piscando como faco para parar,simbolos,luz-variacao
+V28,o painel esta mostrando um simbolo de bateria,simbolos,luz-variacao
+V29,tem uma luz verde aqui o que significa,simbolos,luz-variacao
+V30,a luz do freio de mao acende sozinha,simbolos,luz-variacao
+V31,como troco a luz do teto,manual,manual-com-pista-3
+V32,como ligo as luzes de dentro,manual,manual-com-pista-3
+V33,como regulo o painel para ficar mais claro,manual,manual-com-pista-3
+V34,onde fica o botao da luz de neblina,manual,manual-com-pista-3
+V35,como apago as luzes ao sair do carro,manual,manual-com-pista-3
+V36,qual a potencia da lampada do farol alto,manual,manual-com-pista-3
+V37,como uso o computador de bordo no painel,manual,manual-com-pista-3
+V38,como desligo o aviso sonoro das luzes acesas,manual,manual-com-pista-3
+V39,como vejo a quilometragem parcial no quadro,manual,manual-com-pista-3
+V40,a luz do porta copos existe nesse carro,manual,manual-com-pista-3
+V41,como ajusto o farol quando o carro esta carregado,manual,manual-com-pista-3
+V42,como ligo a luz do espelho do para sol,manual,manual-com-pista-3
+V43,como mudo a cor da iluminacao interna,manual,manual-com-pista-3
+V44,como funciona o acendimento automatico dos farois,manual,manual-com-pista-3
+V45,onde vejo o nivel de combustivel no painel,manual,manual-com-pista-3
+V46,como troco a lampada da luz da placa,manual,manual-com-pista-3
+V47,como desativo a luz de conducao diurna,manual,manual-com-pista-3
+V48,como limpo as luzes traseiras,manual,manual-com-pista-3
+V49,como ligo o pisca para a esquerda,manual,manual-com-pista-3
+V50,como regulo a altura das luzes,manual,manual-com-pista-3
+V51,as luzes da rua estao apagadas,nenhum,fora-com-pista-3
+V52,apareceram formigas na cozinha,nenhum,fora-com-pista-3
+V53,acenderam os refletores do estadio,nenhum,fora-com-pista-3
+V54,qual o melhor painel de madeira para sala,nenhum,fora-com-pista-3
+V55,o sinal do wifi tem tres luzes acesas,nenhum,fora-com-pista-3
+V56,a luz do sol atrapalha a tela do celular,nenhum,fora-com-pista-3
+V57,comprei uma camisa vermelha,nenhum,fora-com-pista-3
+V58,o quadro da bicicleta trincou,nenhum,fora-com-pista-3
+V59,as luzes de natal estao piscando,nenhum,fora-com-pista-3
+V60,surgiram umas manchas brancas na parede,nenhum,fora-com-pista-3

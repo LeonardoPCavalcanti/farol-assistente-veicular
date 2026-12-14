@@ -1,0 +1,81 @@
+id,pergunta,esperado,grupo
+T01,quem descobriu o brasil,fora,longe-visto
+T02,qual a capital do canada,fora,longe-visto
+T03,quanto e trinta e sete mais quinze,fora,longe-visto
+T04,vai fazer sol amanha,fora,longe-visto
+T05,esta engarrafado na ponte agora,fora,longe-visto
+T06,me lembra de comprar pao daqui a uma hora,fora,longe-visto
+T07,manda um audio para o joao dizendo que estou chegando,fora,longe-visto
+T08,conta uma historia engracada,fora,longe-visto
+T09,me indica uma serie boa para assistir,fora,longe-visto
+T10,como faco arroz soltinho,fora,longe-visto
+T11,que dia e hoje,fora,longe-visto
+T12,quantos habitantes tem natal,fora,longe-visto
+T13,quem ganhou o jogo do flamengo ontem,fora,longe-visto
+T14,quanto esta o dolar hoje,fora,longe-visto
+T15,que horas fecha a farmacia,fora,longe-visto
+T16,toca um forro para mim,fora,longe-visto
+T17,acende a luz da sala,fora,longe-visto
+T18,me diz a hora por favor,fora,longe-visto
+T19,liga para o meu pai,fora,longe-visto
+T20,o que tem na minha agenda amanha,fora,longe-visto
+T21,estou com dor de cabeca o que eu tomo,fora,longe-novo
+T22,como se diz obrigado em ingles,fora,longe-novo
+T23,como se escreve excecao,fora,longe-novo
+T24,qual o meu signo,fora,longe-novo
+T25,como faco para reconquistar minha namorada,fora,longe-novo
+T26,como faco um laco em python,fora,longe-novo
+T27,qual a senha do wifi,fora,longe-novo
+T28,escreve um poema sobre o mar,fora,longe-novo
+T29,como declarar o imposto de renda,fora,longe-novo
+T30,qual o seu nome,fora,longe-novo
+T31,meu cachorro pode comer chocolate,fora,longe-novo
+T32,quando devo podar a roseira,fora,longe-novo
+T33,que roupa eu uso em um casamento de dia,fora,longe-novo
+T34,deus existe,fora,longe-novo
+T35,como tirar passaporte,fora,longe-novo
+T36,quantas horas de sono eu preciso,fora,longe-novo
+T37,como pedir aumento para o chefe,fora,longe-novo
+T38,qual o resultado da mega sena,fora,longe-novo
+T39,como formatar um pendrive,fora,longe-novo
+T40,quanto tempo de licenca maternidade eu tenho,fora,longe-novo
+T41,como troco a vela de uma moto,fora,perto
+T42,onde fica a bateria do corsa,fora,perto
+T43,como ligo o ar condicionado do hb20,fora,perto
+T44,qual o consumo do onix na cidade,fora,perto
+T45,quanto custa o seguro do polo,fora,perto
+T46,quanto vale um polo 2019 na tabela fipe,fora,perto
+T47,quantos pontos perco se avancar o sinal vermelho,fora,perto
+T48,posso estacionar em fila dupla rapidinho,fora,perto
+T49,como tiro a segunda via do documento do carro,fora,perto
+T50,como turbinar o motor do polo,fora,perto
+T51,quanto custa trocar a embreagem na oficina,fora,perto
+T52,quanto custa o licenciamento este ano,fora,perto
+T53,quanto custa o litro do etanol hoje,fora,perto
+T54,qual a multa por dirigir falando ao celular,fora,perto
+T55,como regulo o guidao da bicicleta,fora,perto
+T56,como funciona o motor de um navio,fora,perto
+T57,qual carro e melhor o polo ou o onix,fora,perto
+T58,como rebaixar a suspensao do carro,fora,perto
+T59,quanto custa a troca de oleo na concessionaria,fora,perto
+T60,posso dirigir de chinelo,fora,perto
+T61,como acerto a hora do relogio do painel,dentro,dentro-espelho
+T62,como conecto meu celular no bluetooth do carro,dentro,dentro-espelho
+T63,como atendo uma ligacao pelo volante,dentro,dentro-espelho
+T64,como aumento o volume do radio,dentro,dentro-espelho
+T65,como ligo o radio,dentro,dentro-espelho
+T66,onde fica a entrada usb,dentro,dentro-espelho
+T67,quanto de combustivel cabe no tanque,dentro,dentro-espelho
+T68,qual a pressao certa dos pneus,dentro,dentro-espelho
+T69,onde fica o estepe,dentro,dentro-espelho
+T70,como abro o capo,dentro,dentro-espelho
+T71,onde fica a caixa de fusiveis,dentro,dentro-espelho
+T72,qual o oleo certo para o motor,dentro,dentro-espelho
+T73,como ligo o farol de neblina,dentro,dentro-espelho
+T74,como uso o piloto automatico,dentro,dentro-espelho
+T75,como desligo o alarme do carro,dentro,dentro-espelho
+T76,posso lavar o motor com agua,dentro,dentro-espelho
+T77,como coloco a cadeirinha de crianca no banco de tras,dentro,dentro-espelho
+T78,como vejo o consumo medio no painel,dentro,dentro-espelho
+T79,de quanto em quanto tempo faco a revisao,dentro,dentro-espelho
+T80,como ligo o limpador de para brisa quando chove,dentro,dentro-espelho

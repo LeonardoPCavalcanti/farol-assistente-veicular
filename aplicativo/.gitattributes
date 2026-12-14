@@ -1,0 +1,3 @@
+# O gradlew e script de shell: com CRLF ele nao roda fora do Windows.
+gradlew text eol=lf
+*.jar binary

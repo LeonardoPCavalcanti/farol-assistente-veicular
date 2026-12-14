@@ -1,0 +1,41 @@
+{
+  "name": "assistente-veicular-servidor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor do assistente veicular por voz em oculos inteligentes. TCC de Leonardo Pessoa Cavalcanti, UFRN.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "indexar": "node ingestao/indexar.js",
+    "embutir": "node ingestao/embutir.js",
+    "dev": "node --watch src/servidor.js",
+    "start": "node src/servidor.js",
+    "test": "node --test \"test/*.test.js\"",
+    "gabarito": "node ferramentas/gerar-gabarito.mjs",
+    "avaliar": "node ferramentas/avaliar.mjs",
+    "conferir": "node ferramentas/conferir-afirmacoes.mjs",
+    "painel": "node --env-file-if-exists=.env ferramentas/visao-painel.mjs",
+    "ablacao": "node ferramentas/ablacao.mjs",
+    "robustez": "node ferramentas/robustez.mjs",
+    "curva": "node ferramentas/curva-operacao.mjs",
+    "mal-ouvido": "node ferramentas/mal-ouvido.mjs",
+    "sondar": "node ferramentas/sondar.mjs",
+    "varrer": "node ferramentas/varrer-limiar.mjs",
+    "simbolos": "node ferramentas/testar-simbolos.mjs",
+    "conversar": "node ferramentas/conversar.mjs",
+    "latencia": "node ferramentas/medir-latencia.mjs",
+    "contexto": "node ferramentas/medir-contexto.mjs",
+    "congelar": "node ferramentas/congelar-respostas.mjs",
+    "prejulgar": "node ferramentas/prejulgar.mjs",
+    "concordancia": "node ferramentas/concordancia.mjs",
+    "banco:migrar": "node src/banco/migrar.js",
+    "banco:exportar": "node ferramentas/exportar-turnos.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "4.10.38",
+    "pg": "8.23.1",
+    "ws": "8.22.0"
+  }
+}

@@ -1,0 +1,15 @@
+# artefatos de compilacao do LaTeX
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.loq
+*.lof
+*.lot
+*.log
+*.out
+*.synctex.gz
+*.toc
+monografia.pdf

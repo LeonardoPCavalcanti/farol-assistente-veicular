@@ -1,0 +1,26 @@
+% Figura: leitura das respostas dos modelos locais nas 32 perguntas genericas de manual (limiar 0,10).
+% Tabela de afirmacoes: 1,5B 3/4/11/2 de 20; 3B 9/5/5 de 19; llama 8/3/4 de 15; gemma 11/2/7 de 20;
+% 3B hibrida 9/3/5 de 17; 3B indice v2 9/4/5 de 18. Leitura de um leitor, nao cega.
+\begin{tikzpicture}
+\begin{axis}[farolplot,
+  xbar stacked, bar width=5mm,
+  width=0.66\textwidth, height=72mm,
+  xmin=0, xmax=21,
+  xlabel={Respostas dadas pelo modelo, por classe da leitura},
+  ytick=data, y dir=reverse,
+  yticklabels={{qwen2.5 1,5B},{qwen2.5 3B},{llama3.2 3B},{gemma3 4B},{qwen2.5 3B, busca híbrida},{qwen2.5 3B, índice reextraído}},
+  yticklabel style={font=\scriptsize},
+  enlarge y limits=0.12,
+  legend style={at={(0.5,-0.22)}, anchor=north, legend columns=4}, legend cell align=left,
+  grid=major, grid style={cinzaclaro}]
+\addplot[draw=verde, fill=verdeclaro] coordinates {(3,0)(9,1)(8,2)(11,3)(9,4)(9,5)};
+\addlegendentry{certa}
+\addplot[draw=cinza, fill=cinzaclaro] coordinates {(4,0)(5,1)(3,2)(2,3)(3,4)(4,5)};
+\addlegendentry{parcial}
+\addplot[draw=alerta, fill=alertaclaro] coordinates {(11,0)(5,1)(4,2)(7,3)(5,4)(5,5)};
+\addlegendentry{errada}
+\addplot[draw=cinza, pattern=north east lines, pattern color=cinza] coordinates {(2,0)(0,1)(0,2)(0,3)(0,4)(0,5)};
+\addlegendentry{degenerada}
+\draw[farol, very thick, dashed] (axis cs:12,-0.6) -- (axis cs:12,5.6);
+\end{axis}
+\end{tikzpicture}

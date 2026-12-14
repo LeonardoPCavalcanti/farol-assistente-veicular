@@ -1,0 +1,33 @@
+node_modules/
+.env
+dados/manual-polo-2019.pdf
+dados/indice-embeddings.json
+*.log
+ferramentas/model_q8.onnx
+ferramentas/tokenizer.json
+dados/vetores.json
+dados/exportacao/
+ferramentas/voz/
+dados/latencia/
+ferramentas/.venv-embeddings/
+dados/ablacao/
+dados/robustez/
+dados/curva/
+dados/julgamento/lacrado/
+# Detalhe da reserva: so se olha em marco, e nunca sobe junto de um git add -A.
+dados/resultado-gabarito-reserva.csv
+# Escrita pela metade das ferramentas de julgamento (gravam ao lado e renomeiam).
+dados/julgamento/*.tmp
+ferramentas/.venv-asr/
+ferramentas/.venv-painel/
+# Paineis simulados e resultados: o gerador e a semente refazem tudo.
+dados/painel/
+dados/asr/
+dados/calibracao/
+dados/tts/
+__pycache__/
+
+# Ruido de cabine de terceiros (DEMAND TCAR, Zenodo 1227121): baixado, fora do git; so a origem entra.
+dados/ruido/*
+!dados/ruido/ORIGEM.txt
+dados/vetores-v2.json

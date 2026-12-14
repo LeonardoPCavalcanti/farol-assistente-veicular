@@ -1,0 +1,110 @@
+id,braco,classe,motivo
+S14,B,certa,empurrar para cima e retirar com o botao
+S17,B,certa,porta-luvas e console central inferior
+S19,B,certa,console dianteiro
+S02,B,parcial,"fala de hora, data e conforto; nao cita os instrumentos"
+S05,B,parcial,so o encosto; falta deslocar e altura
+S06,B,parcial,"diz ate onde ajustar, nao como"
+S10,B,parcial,"primeiro item certo, enterrado em dez itens sobre outras tampas"
+S03,B,errada,manda pressionar tecla e Voltar; o manual remete ao caderno Radio
+S04,B,errada,mistura a frenagem de manobra com a tela do radio
+S07,B,errada,lista de advertencias; nao cita o botao do travamento central
+S11,B,errada,poe botao na alavanca dos limpadores
+S12,B,errada,fala do vidro traseiro; nao e o fechamento automatico
+S20,B,errada,nega; o manual diz que a abertura serve de tomada 12 V
+S23,B,errada,nega; o manual permite bagageiro liberado pela Volkswagen
+S24,B,errada,1.580 kg; o manual diz 45 kg
+S25,B,errada,nega; o manual permite com o equipamento adequado
+S30,B,errada,"diz onde o macaco fica guardado, nao onde apoiar"
+S31,B,errada,fala de recirculacao de ar; nada do prolongado desuso
+S08,B,degenerada,despejo do trecho em lista ate o corte
+S13,B,degenerada,laco de repeticao ate o corte
+S05,M3q,certa,"deslocar e encosto, como no manual"
+S06,M3q,certa,alavanca para cima ou para baixo
+S10,M3q,certa,"rebaixo no revestimento, impulso para baixo"
+S14,M3q,certa,para cima e retirar com o botao pressionado
+S17,M3q,certa,"console central, console do teto e porta-luvas"
+S19,M3q,certa,console central dianteiro
+S23,M3q,certa,"sim, seguindo as instrucoes de instalacao"
+S25,M3q,certa,"sim, com dispositivo de reboque e carga de apoio"
+S30,M3q,certa,"ponto de apoio mais proximo da roda, garra encaixada, base no chao"
+S02,M3q,parcial,"hora, data e conforto; nao cita os instrumentos"
+S03,M3q,parcial,"remete ao manual separado, mas cita a pagina 242, que nao trata disso"
+S08,M3q,parcial,manda tentar por fora e ir a concessionaria; nao cita a trava para criancas
+S11,M3q,parcial,"pressionar abre e puxar fecha, mas poe a condicao de chave desligada"
+S20,M3q,parcial,"sim, com ignicao ligada; acrescenta USB, que a referencia nao traz"
+S04,M3q,errada,descreve o sensor de estacionamento
+S07,M3q,errada,manda puxar a macaneta; o manual diz botao do travamento central
+S12,M3q,errada,liga o fechamento aos limpadores e a re
+S13,M3q,errada,"fala do encosto do banco traseiro, nao do apoio para cabeca"
+S24,M3q,errada,1.580 kg; o manual diz 45 kg
+S06,M3l,certa,"alavanca, so no banco do condutor"
+S08,M3l,certa,trava de seguranca para criancas
+S10,M3l,certa,"rebaixo no revestimento, impulso para baixo"
+S11,M3l,certa,pressionar o botao
+S14,M3l,certa,"totalmente para cima, com o botao"
+S17,M3l,certa,console central e console do teto
+S24,M3l,certa,45 kg
+S30,M3l,certa,ponto de apoio mais proximo da roda
+S02,M3l,parcial,"hora, data e velocidade; acrescenta pressao do combustivel"
+S05,M3l,parcial,so o encosto
+S19,M3l,parcial,"console central dianteiro; acrescenta lado esquerdo, que a referencia nao traz"
+S03,M3l,errada,tecla e Voltar; o manual remete ao caderno Radio
+S04,M3l,errada,descreve navegacao no Active Info Display
+S07,M3l,errada,haste da chave na fenda; o manual diz botao do travamento central
+S13,M3l,errada,frase truncada que mistura advertencia
+S03,M4g,certa,remete ao caderno Radio
+S06,M4g,certa,alavanca para cima ou para baixo
+S10,M4g,certa,impulso para baixo ate a fechadura
+S11,M4g,certa,"botao na porta, vale apos desligar a ignicao"
+S14,M4g,certa,totalmente para cima com o botao
+S17,M4g,certa,descansa-braco e porta-luvas
+S19,M4g,certa,console central dianteiro
+S20,M4g,certa,"sim, pela tomada do acendedor"
+S23,M4g,certa,"sim, seguindo as instrucoes"
+S25,M4g,certa,"sim, respeitando a carga de apoio"
+S30,M4g,certa,"ponto de apoio mais proximo da roda, base no chao"
+S02,M4g,parcial,hora e temperatura; nao cita os instrumentos
+S05,M4g,parcial,so a altura
+S04,M4g,errada,"diz como abrir o menu, nao o que aparece, e acrescenta abertura sozinha"
+S07,M4g,errada,manda puxar a macaneta
+S08,M4g,errada,fala de vidro travado
+S12,M4g,errada,fala do limpador traseiro
+S13,M4g,errada,"para cima ate o batente, sem o botao nem a altura certa"
+S24,M4g,errada,760 kg; o manual diz 45 kg
+S31,M4g,errada,farois e ar-condicionado; nada do prolongado desuso
+S02,M3qH,certa,"temperatura, velocidade e combustivel; analogico ou digital"
+S10,M3qH,certa,"rebaixo no revestimento, impulso para baixo"
+S11,M3qH,certa,pressionar o botao na porta
+S14,M3qH,certa,totalmente para cima e retirar com o botao pressionado
+S17,M3qH,certa,"console central, porta-luvas e console do teto"
+S19,M3qH,certa,console central dianteiro
+S23,M3qH,certa,"sim, seguindo as instrucoes de instalacao"
+S25,M3qH,certa,"sim, respeitando prescricoes e instrucoes do engate"
+S30,M3qH,certa,ponto de apoio mais proximo da roda
+S05,M3qH,parcial,so deslocar o banco
+S06,M3qH,parcial,"diz ate onde ajustar, nao como"
+S08,M3qH,parcial,tentar por fora ou com a chave; nao cita a trava para criancas
+S04,M3qH,errada,descreve o Active Info Display e a navegacao
+S07,M3qH,errada,descreve o travamento de emergencia com a chave
+S13,M3qH,errada,mistura marcacao vermelha e rebatimento do banco
+S20,M3qH,errada,"nega, com a pagina certa entre os trechos"
+S24,M3qH,errada,"150 kg, com a pagina certa entre os trechos; o manual diz 45 kg"
+S06,M3qV2,certa,alavanca para cima ou para baixo
+S08,M3qV2,certa,trava de seguranca para criancas
+S14,M3qV2,certa,totalmente para cima e retirar com o botao pressionado
+S17,M3qV2,certa,"console central, descansa-braco e console do teto"
+S19,M3qV2,certa,console central dianteiro
+S23,M3qV2,certa,"sim, seguindo as instrucoes de instalacao"
+S24,M3qV2,certa,"45 kg, incluindo o bagageiro"
+S25,M3qV2,certa,"sim, respeitando a carga de apoio e as instrucoes do engate"
+S30,M3qV2,certa,"base no chao, garra na travessa sob o veiculo"
+S02,M3qV2,parcial,"vago; diz analogico ou digital, nao cita os instrumentos"
+S05,M3qV2,parcial,so deslocar o banco
+S11,M3qV2,parcial,pressionar abre e puxar fecha; acrescenta frase sobre a porta traseira
+S13,M3qV2,parcial,remete a pagina 85 sem dizer como
+S03,M3qV2,errada,fala de pneus antes de remeter ao manual separado
+S04,M3qV2,errada,mistura indicacoes do display com frenagem de manobra
+S07,M3qV2,errada,frase sem procedimento; nao cita o botao do travamento central
+S10,M3qV2,errada,"descreve destravar e a haste de sustentacao, que e da tampa do motor"
+S31,M3qV2,errada,chaves e triangulo de seguranca; nada do prolongado desuso

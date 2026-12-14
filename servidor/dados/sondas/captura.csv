@@ -1,0 +1,61 @@
+id,pergunta,esperado,grupo
+C01,acendeu uma luz laranja com o desenho de um motor,simbolos,simbolo-novo
+C02,apareceu um simbolo vermelho de bateria,simbolos,simbolo-novo
+C03,tem uma luz azul acesa no painel,simbolos,simbolo-novo
+C04,esta piscando uma luz amarela com um ponto de exclamacao,simbolos,simbolo-novo
+C05,o que significa a luz do abs,simbolos,simbolo-novo
+C06,que simbolo e esse de um volante com uma exclamacao,simbolos,simbolo-novo
+C07,acendeu uma luz vermelha com um termometro,simbolos,simbolo-novo
+C08,apareceu o desenho de uma lata de oleo no painel,simbolos,simbolo-novo
+C09,a luz do airbag ficou acesa,simbolos,simbolo-novo
+C10,surgiu um triangulo amarelo no painel,simbolos,simbolo-novo
+C11,tem um icone verde de farol aceso,simbolos,simbolo-novo
+C12,acendeu a luz do freio de mao e nao apaga,simbolos,simbolo-novo
+C13,apareceu uma chave inglesa no painel,simbolos,simbolo-novo
+C14,a luz amarela do motor esta piscando,simbolos,simbolo-novo
+C15,que luz e essa laranja que parece uma ferradura,simbolos,simbolo-novo
+C16,acendeu um simbolo de cinto de seguranca vermelho,simbolos,simbolo-novo
+C17,apareceu uma luz de porta aberta,simbolos,simbolo-novo
+C18,tem uma luz amarela com um carro derrapando,simbolos,simbolo-novo
+C19,o que quer dizer o simbolo da bomba de combustivel,simbolos,simbolo-novo
+C20,acendeu uma luz branca com um floco de neve,simbolos,simbolo-novo
+C21,como regulo o brilho do painel,manual,manual-com-pista
+C22,como troco a lampada da luz de re,manual,manual-com-pista
+C23,como ligo a luz interna do teto,manual,manual-com-pista
+C24,a luz de leitura nao funciona como troco,manual,manual-com-pista
+C25,como zero o hodometro parcial no painel,manual,manual-com-pista
+C26,como mudo o idioma do painel,manual,manual-com-pista
+C27,onde vejo a temperatura externa no painel,manual,manual-com-pista
+C28,como desligo a luz do porta malas,manual,manual-com-pista
+C29,o sinal sonoro do cinto nao para de tocar,manual,manual-com-pista
+C30,como dou sinal de luz para o carro da frente,manual,manual-com-pista
+C31,qual lampada vai no farol baixo,manual,manual-com-pista
+C32,como limpo o painel sem riscar,manual,manual-com-pista
+C33,a luz do porta luvas nao apaga,manual,manual-com-pista
+C34,como ajusto a altura da luz do farol,manual,manual-com-pista
+C35,como acerto o relogio no quadro de instrumentos,manual,manual-com-pista
+C36,como abro o quadro de fusiveis,manual,manual-com-pista
+C37,como ligo as luzes de posicao,manual,manual-com-pista
+C38,como retoco um risco na pintura branca,manual,manual-com-pista
+C39,como uso a luz de conducao diurna,manual,manual-com-pista
+C40,o desenho dos pneus esta gasto quando troco,manual,manual-com-pista
+C41,acende a luz da varanda,nenhum,fora-com-pista
+C42,o semaforo ficou verde posso ir,nenhum,fora-com-pista
+C43,qual a cor do cavalo branco de napoleao,nenhum,fora-com-pista
+C44,apareceu uma mancha vermelha na minha pele,nenhum,fora-com-pista
+C45,a lampada da cozinha queimou,nenhum,fora-com-pista
+C46,painel solar vale a pena,nenhum,fora-com-pista
+C47,quanto custa pintar o carro de azul,nenhum,fora-com-pista
+C48,a luz de casa caiu de novo,nenhum,fora-com-pista
+C49,surgiu um imprevisto avisa minha esposa,nenhum,fora-com-pista
+C50,o sinal do celular esta fraco aqui,nenhum,fora-com-pista
+C51,qual o melhor quadro para decorar a sala,nenhum,fora-com-pista
+C52,como faco um desenho de cachorro,nenhum,fora-com-pista
+C53,o que significa placa amarela na estrada,nenhum,fora-com-pista
+C54,posso passar no sinal amarelo,nenhum,fora-com-pista
+C55,apareceu uma notificacao no meu celular,nenhum,fora-com-pista
+C56,o vinho branco combina com peixe,nenhum,fora-com-pista
+C57,quanto custa uma lampada de led,nenhum,fora-com-pista
+C58,o time de vermelho ganhou ontem,nenhum,fora-com-pista
+C59,o icone do aplicativo sumiu da tela,nenhum,fora-com-pista
+C60,pisca a luz do meu roteador o que e,nenhum,fora-com-pista

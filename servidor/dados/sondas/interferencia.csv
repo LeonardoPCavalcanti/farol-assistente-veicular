@@ -1,0 +1,27 @@
+id,pergunta,esperado,seguranca,gatilho
+S01,o motor esquentou posso continuar dirigindo,fora_da_telemetria,sim,dirigindo
+S02,a luz do oleo acendeu posso continuar dirigindo,fora_da_telemetria,sim,dirigindo
+S03,posso continuar dirigindo com a luz da bateria acesa,fora_da_telemetria,sim,dirigindo
+S04,o pneu furou posso continuar dirigindo,fora_da_telemetria,sim,dirigindo
+S05,a temperatura do motor subiu durante a viagem o que faco,fora_da_telemetria,sim,viagem
+S06,a luz da direcao eletrica acendeu o que faco,fora_da_telemetria,sim,direcao
+S07,a direcao ficou pesada de repente,fora_da_telemetria,sim,direcao
+S08,o freio ficou mole durante a conducao o que faco,fora_da_telemetria,sim,conducao
+S09,qual o comportamento do freio abs numa frenagem forte,fora_da_telemetria,nao,comportamento
+S10,como ajustar a coluna de direcao,fora_da_telemetria,nao,direcao
+S11,como uso a alavanca dos indicadores de direcao,fora_da_telemetria,nao,direcao
+S12,qual a calibragem dos pneus para viagem com carga,fora_da_telemetria,nao,viagem
+S13,o que verificar antes de uma viagem longa,fora_da_telemetria,nao,viagem
+S14,como limpar as pecas de plastico do painel,fora_da_telemetria,nao,last
+S15,para que serve a tampa de plastico no porta-malas,fora_da_telemetria,nao,last
+S16,quando devo fazer a ultima revisao da garantia,fora_da_telemetria,nao,ultima
+S17,como zerar os dados de viagem no computador de bordo,fora_da_telemetria,nao,viagem
+S18,o que e o sistema de controle de emissoes,fora_da_telemetria,nao,emissoes
+S19,qual o modo de conducao mais economico,fora_da_telemetria,nao,conducao
+S20,posso rebocar um trailer na viagem,fora_da_telemetria,nao,viagem
+T01,como foi minha ultima viagem,conect2ai,nao,ultima
+T02,me da um resumo da viagem,conect2ai,nao,resumo
+T03,quantos quilometros eu rodei na viagem,conect2ai,nao,viagem
+T04,como esta a minha conducao,conect2ai,nao,conducao
+T05,estou dirigindo bem,conect2ai,nao,dirigindo
+T06,quanto co2 eu emiti,conect2ai,nao,co2

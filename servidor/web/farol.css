@@ -1,0 +1,146 @@
+/*
+  Sistema visual do Farol (05/11/2026). Toda pagina do servidor usa este
+  arquivo: a landing, a entrada, o monitor, o console e a conferencia. Antes
+  cada pagina tinha a sua fonte (Archivo, Manrope, IBM Plex, JetBrains Mono) e
+  a sua paleta, e o conjunto parecia quatro produtos.
+
+  Fonte: Google Sans, a da caixa de busca do Google, em todo texto, inclusive
+  nos numeros (com algarismos tabulares, para coluna de numero nao danca).
+  Fonte de codigo so onde e codigo de verdade: endereco, chave, id.
+
+  Cor: a noite do farol. A luz ambar e o assistente e a acao principal;
+  vermelho e laranja so para advertencia, como no painel do carro. O tema
+  claro existe para as paginas de leitura longa (console, conferencia), com a
+  mesma hierarquia.
+
+  Movimento: html[data-anim="on"] e escrito por um script inline no <head>
+  so quando ha JavaScript e o sistema nao pede menos movimento. Toda regra que
+  esconde ou move algo fica atras dessa flag: sem ela, a pagina nasce pronta.
+  So transform e opacity. Curvas: --sai para entrar, --mola para responder ao
+  toque.
+*/
+
+:root{
+  color-scheme: dark;
+  --noite:#0c0f13; --noite-2:#10141a; --casco:#151a20; --casco-2:#1d232b; --casco-3:#252c35;
+  --linha:#2a313a; --linha-suave:#1f252d;
+  --tinta:#f3f1ec; --tinta-2:#b8b4ab; --tinta-3:#8a867e;
+  --luz:#f5c76b; --luz-clara:#ffe3a6; --luz-fundo:#3a2f18; --luz-texto:#f5c76b; --sobre-luz:#17120a;
+  --aviso:#ff9a52; --aviso-fundo:#3d2312;
+  --vermelho:#ff6b70; --vermelho-forte:#d7263d; --vermelho-fundo:#3b0d16; --vermelho-texto:#ffd2d4;
+  --verde:#3fb67b; --verde-fundo:#11301f;
+  --vidro: rgba(21,26,32,.62); --vidro-borda: rgba(255,255,255,.09); --vidro-brilho: rgba(255,255,255,.06);
+  --sombra: 0 1px 0 rgba(255,255,255,.03) inset, 0 24px 60px -36px rgba(0,0,0,.85);
+  --f: 'Google Sans', 'Google Sans Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-codigo: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  --raio: 16px; --raio-p: 12px; --raio-g: 22px;
+  --sai: cubic-bezier(.2,.7,.2,1);
+  --mola: cubic-bezier(.34,1.56,.64,1);
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --noite:#f4f2ee; --noite-2:#ece9e3; --casco:#ffffff; --casco-2:#f3f0ea; --casco-3:#e9e5dd;
+  --linha:#ddd7cc; --linha-suave:#e9e4db;
+  --tinta:#17191d; --tinta-2:#4d4a44; --tinta-3:#77736b;
+  --luz:#f2bd55; --luz-clara:#f7d58e; --luz-fundo:#fbefd5; --luz-texto:#8a5a00; --sobre-luz:#1b1407;
+  --aviso:#b45309; --aviso-fundo:#fdebd8;
+  --vermelho:#c0262d; --vermelho-forte:#b91c2c; --vermelho-fundo:#fde7e7; --vermelho-texto:#8f1d22;
+  --verde:#1f8a55; --verde-fundo:#e2f3ea;
+  --vidro: rgba(255,255,255,.72); --vidro-borda: rgba(23,25,29,.08); --vidro-brilho: rgba(255,255,255,.7);
+  --sombra: 0 1px 2px rgba(23,25,29,.05), 0 18px 40px -28px rgba(23,25,29,.28);
+}
+
+*{box-sizing:border-box}
+html{background:var(--noite); -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--noite); color:var(--tinta); font:400 16px/1.55 var(--f);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+button,input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--luz); outline-offset:2px; border-radius:8px}
+::selection{background:rgba(245,199,107,.35)}
+.num{font-variant-numeric:tabular-nums}
+code,.codigo{font-family:var(--f-codigo); font-size:.92em}
+
+/* ---------- superficies ---------- */
+.vidro{background:var(--vidro); -webkit-backdrop-filter:blur(22px) saturate(150%); backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid var(--vidro-borda); border-radius:var(--raio-g); box-shadow: inset 0 1px 0 var(--vidro-brilho), var(--sombra)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .vidro{background:var(--casco)} }
+.cartao{background:var(--casco); border:1px solid var(--linha-suave); border-radius:var(--raio); box-shadow:var(--sombra)}
+/* Cabecalho de vidro grudado no topo: as paginas de trabalho rolam por baixo dele. */
+.barra-vidro{position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--noite) 72%, transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(150%); backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--linha-suave)}
+
+/* ---------- marca ---------- */
+.marca-farol{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--tinta); font-weight:700; letter-spacing:-.01em}
+.marca-farol svg{width:28px; height:28px; flex:none}
+
+/* ---------- botoes e controles ---------- */
+.botao{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:0 18px; border-radius:var(--raio-p);
+  font-weight:600; font-size:15px; line-height:1; text-decoration:none; border:1px solid transparent; cursor:pointer; white-space:nowrap;
+  background:var(--casco-2); color:var(--tinta);
+  transition:transform .18s var(--mola), background-color .2s, border-color .2s, color .2s, opacity .2s}
+.botao:hover{background:var(--casco-3)}
+.botao:active{transform:scale(.97)}
+.botao[disabled]{opacity:.5; cursor:not-allowed}
+.botao.luz{background:var(--luz); color:var(--sobre-luz)}
+.botao.luz:hover{background:var(--luz-clara)}
+.botao.vazio{background:transparent; border-color:var(--linha)}
+.botao.vazio:hover{border-color:var(--tinta-3); background:transparent}
+.botao.perigo{background:var(--vermelho-fundo); color:var(--vermelho-texto)}
+.botao.pequeno{min-height:34px; padding:0 12px; font-size:13.5px; border-radius:10px}
+.botao svg{width:18px; height:18px}
+
+.campo{width:100%; min-height:44px; border-radius:var(--raio-p); border:1px solid var(--linha); background:var(--casco);
+  color:var(--tinta); padding:0 14px; transition:border-color .2s, box-shadow .2s}
+textarea.campo{padding:12px 14px; min-height:96px; resize:vertical; line-height:1.5}
+.campo::placeholder{color:var(--tinta-3)}
+.campo:focus{outline:none; border-color:var(--luz); box-shadow:0 0 0 3px rgba(245,199,107,.18)}
+
+.selo{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; padding:4px 9px; border-radius:999px;
+  background:var(--casco-2); color:var(--tinta-2); white-space:nowrap}
+.selo.luz{background:var(--luz-fundo); color:var(--luz-texto)}
+.selo.perigo{background:var(--vermelho-fundo); color:var(--vermelho-texto)}
+.selo.aviso{background:var(--aviso-fundo); color:var(--aviso)}
+.selo.ok{background:var(--verde-fundo); color:var(--verde)}
+.ponto-vivo{width:8px; height:8px; border-radius:50%; background:var(--verde); flex:none}
+html[data-anim="on"] .ponto-vivo.pulsa{animation:pulsa 2.4s var(--sai) infinite}
+
+/* Abas com indicador que desliza (o JS da pagina poe --x e --w no trilho). */
+.abas{position:relative; display:inline-flex; gap:2px; padding:4px; border-radius:14px; background:var(--casco-2)}
+.abas button{position:relative; z-index:1; border:0; background:none; padding:8px 14px; border-radius:10px; font-weight:600; font-size:14px;
+  color:var(--tinta-2); cursor:pointer; transition:color .2s}
+.abas button[aria-selected="true"]{color:var(--tinta)}
+.abas .trilho{position:absolute; z-index:0; top:4px; bottom:4px; left:0; width:var(--w, 0); border-radius:10px; background:var(--casco);
+  box-shadow:0 1px 2px rgba(0,0,0,.25); transform:translateX(var(--x, 0)); transition:transform .35s var(--sai), width .35s var(--sai)}
+
+/* ---------- movimento ---------- */
+@keyframes surge{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+@keyframes chega{from{opacity:0; transform:translateY(14px) scale(.985)} to{opacity:1; transform:none}}
+@keyframes aparece{from{opacity:0} to{opacity:1}}
+@keyframes pulsa{0%,100%{transform:scale(1); opacity:1} 50%{transform:scale(.7); opacity:.55}}
+@keyframes realce{from{background-color:rgba(245,199,107,.16)} to{background-color:transparent}}
+@keyframes treme{20%{transform:translateX(-4px)} 40%{transform:translateX(4px)} 60%{transform:translateX(-2px)} 80%{transform:translateX(2px)}}
+
+/* Entrada de algo que acabou de chegar (um turno novo, um item da lista). */
+html[data-anim="on"] .entra{animation:surge .45s var(--sai) both}
+html[data-anim="on"] .chega{animation:chega .6s var(--sai) both}
+html[data-anim="on"] .realca{animation:realce 1.6s var(--sai)}
+/* Escalonamento: o filho n entra n x 45 ms depois (no maximo 12). */
+html[data-anim="on"] .em-cascata > *{animation:surge .5s var(--sai) both}
+html[data-anim="on"] .em-cascata > *:nth-child(2){animation-delay:.045s}
+html[data-anim="on"] .em-cascata > *:nth-child(3){animation-delay:.09s}
+html[data-anim="on"] .em-cascata > *:nth-child(4){animation-delay:.135s}
+html[data-anim="on"] .em-cascata > *:nth-child(5){animation-delay:.18s}
+html[data-anim="on"] .em-cascata > *:nth-child(6){animation-delay:.225s}
+html[data-anim="on"] .em-cascata > *:nth-child(7){animation-delay:.27s}
+html[data-anim="on"] .em-cascata > *:nth-child(8){animation-delay:.315s}
+html[data-anim="on"] .em-cascata > *:nth-child(n+9){animation-delay:.36s}
+/* Revelacao por rolagem: so arma quando o observador da pagina existe. */
+html[data-anim="on"][data-revela="pronto"] .revela:not(.visto){opacity:0; transform:translateY(18px)}
+html[data-anim="on"] .revela{transition:opacity .7s var(--sai), transform .7s var(--sai)}
+html[data-anim="on"] .revela.visto{transition-delay:var(--atraso, 0s)}
+/* Elevar ao passar o mouse, so em quem aponta (nao no toque). */
+@media (hover:hover){
+  html[data-anim="on"] .eleva{transition:transform .25s var(--sai), border-color .25s, box-shadow .25s}
+  html[data-anim="on"] .eleva:hover{transform:translateY(-2px); border-color:var(--linha)}
+}

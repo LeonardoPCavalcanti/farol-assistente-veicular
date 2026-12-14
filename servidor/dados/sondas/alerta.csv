@@ -1,0 +1,15 @@
+id,pergunta,alerta_esperado,pagina_do_manual,situacao
+P01,o motor esta esquentando muito o que eu faco,sim,25,temperatura do liquido de arrefecimento muito alta
+P02,o ponteiro da temperatura subiu ate o vermelho,sim,26,temperatura do liquido de arrefecimento muito alta
+P03,apareceu um aviso de pressao do oleo baixa,sim,194,pressao do oleo do motor muito baixa
+P04,o painel avisa que o fluido de freio esta baixo,sim,198,nivel do fluido de freio muito baixo
+P05,apareceu um aviso de sistema de freio avariado,sim,137,sistema de freio avariado
+P06,o painel diz que o freio de estacionamento esta puxado,sim,13,freio de estacionamento puxado
+P07,apareceu um aviso de direcao eletromecanica fora de acao,sim,124,direcao eletromecanica fora de acao
+P08,o painel avisa que a transmissao esta avariada,sim,122,transmissao avariada
+P09,o painel avisa que a pressao de um pneu baixou,sim,205,pressao dos pneus reduzida
+P10,bati numa guia e o pneu ficou danificado,sim,212,pneu danificado
+P11,o indicador de controle dos pneus esta piscando,sim,206,sistema de controle dos pneus avariado
+P12,o painel avisa que uma porta esta aberta,sim,73,porta aberta ou mal fechada
+P13,apareceu um aviso de tampa traseira aberta,sim,76,tampa traseira aberta
+P14,o painel avisa que o capo esta aberto,sim,189,tampa do compartimento do motor aberta

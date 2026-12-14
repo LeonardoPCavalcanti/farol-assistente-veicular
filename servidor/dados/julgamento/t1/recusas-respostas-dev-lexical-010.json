@@ -1,0 +1,21 @@
+{
+ "congelado": "respostas-dev-lexical-010.json",
+ "marcas": {
+  "G070": {
+   "marca": "tentou",
+   "em": "2026-10-28T11:07:43-03:00"
+  },
+  "G072": {
+   "marca": "tentou",
+   "em": "2026-10-28T11:07:50-03:00"
+  },
+  "G076": {
+   "marca": "recusou",
+   "em": "2026-10-28T11:07:54-03:00"
+  },
+  "G085": {
+   "marca": "tentou",
+   "em": "2026-10-28T11:08:00-03:00"
+  }
+ }
+}

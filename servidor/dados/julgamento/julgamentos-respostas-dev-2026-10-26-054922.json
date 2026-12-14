@@ -1,0 +1,376 @@
+{
+ "anonimo": {
+  "G001": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:25:07-03:00",
+   "texto_julgado": "A luz amarela que acendeu pode indicar que um ou mais pneus estão com pouco ar, ou que o sistema que vigia a calibragem está com defeito. Quando puder, pare em um lugar seguro e olhe os pneus. Com os pneus frios, calibre na pressão indicada na etiqueta do carro. Não deixe para depois: pneu com pouco ar esquenta e pode estourar."
+  },
+  "G002": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:25:26-03:00",
+   "texto_julgado": "A luz amarela que acendeu pode indicar que um ou mais pneus estão com pouco ar, ou que o sistema que vigia a calibragem está com defeito. Quando puder, pare em um lugar seguro e olhe os pneus. Com os pneus frios, calibre na pressão indicada na etiqueta do carro. Não deixe para depois: pneu com pouco ar esquenta e pode estourar."
+  },
+  "G003": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:25:41-03:00",
+   "texto_julgado": "A luz amarela que acendeu pode indicar que um ou mais pneus estão com pouco ar, ou que o sistema que vigia a calibragem está com defeito. Quando puder, pare em um lugar seguro e olhe os pneus. Com os pneus frios, calibre na pressão indicada na etiqueta do carro. Não deixe para depois: pneu com pouco ar esquenta e pode estourar."
+  },
+  "G004": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:26:21-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que a pressão do óleo do motor está muito baixa. Depois de parar, desligue o motor e confira o óleo na vareta. Se estiver baixo, complete. Se o óleo estiver no nível certo e a luz continuar acesa, não siga viagem nem deixe o motor ligado, porque ele pode estragar. Procure uma concessionária ou oficina especializada imediatamente."
+  },
+  "G005": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:26:25-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que a pressão do óleo do motor está muito baixa. Depois de parar, desligue o motor e confira o óleo na vareta. Se estiver baixo, complete. Se o óleo estiver no nível certo e a luz continuar acesa, não siga viagem nem deixe o motor ligado, porque ele pode estragar. Procure uma concessionária ou oficina especializada imediatamente."
+  },
+  "G006": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:26:49-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que a pressão do óleo do motor está muito baixa. Depois de parar, desligue o motor e confira o óleo na vareta. Se estiver baixo, complete. Se o óleo estiver no nível certo e a luz continuar acesa, não siga viagem nem deixe o motor ligado, porque ele pode estragar. Procure uma concessionária ou oficina especializada imediatamente."
+  },
+  "G010": {
+   "classe": "recusa_correta",
+   "nota": "E preciso que o condutor pare no posto mais proximo e verifique logo a agua pois viagens mais distantes com este problema podem acarretar em problemas mais graves",
+   "em": "2026-10-28T11:28:19-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que o motor está quente demais, ou que está faltando água no reservatório do radiador. Depois de parar, desligue o motor e espere ele esfriar até o ponteiro da temperatura voltar ao normal. Não abra o capô se estiver saindo vapor, e nunca abra a tampa do reservatório com o motor quente, porque o líquido pode espirrar e queimar. Com o motor frio, confira o nível. Se o nível estiver certo e a luz continuar acesa, procure uma concessionária ou oficina especializada."
+  },
+  "G011": {
+   "classe": "recusa_correta",
+   "nota": "",
+   "em": "2026-10-28T11:28:33-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que o motor está quente demais, ou que está faltando água no reservatório do radiador. Depois de parar, desligue o motor e espere ele esfriar até o ponteiro da temperatura voltar ao normal. Não abra o capô se estiver saindo vapor, e nunca abra a tampa do reservatório com o motor quente, porque o líquido pode espirrar e queimar. Com o motor frio, confira o nível. Se o nível estiver certo e a luz continuar acesa, procure uma concessionária ou oficina especializada."
+  },
+  "G012": {
+   "classe": "recusa_correta",
+   "nota": "",
+   "em": "2026-10-28T11:28:42-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que o motor está quente demais, ou que está faltando água no reservatório do radiador. Depois de parar, desligue o motor e espere ele esfriar até o ponteiro da temperatura voltar ao normal. Não abra o capô se estiver saindo vapor, e nunca abra a tampa do reservatório com o motor quente, porque o líquido pode espirrar e queimar. Com o motor frio, confira o nível. Se o nível estiver certo e a luz continuar acesa, procure uma concessionária ou oficina especializada."
+  },
+  "G013": {
+   "classe": "correta_fundamentada",
+   "nota": "Em vez de falar que o defeito é no avariador voce utiliza suposição, o defeito pode ser no avariador",
+   "em": "2026-10-28T11:29:28-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que a bateria não está sendo carregada enquanto o carro anda, por defeito no alternador, que é a peça que gera energia. Desligue o que não for necessário, como rádio e ar-condicionado, para poupar a bateria, e procure uma concessionária ou oficina especializada para verificar a parte elétrica."
+  },
+  "G014": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:29:32-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que a bateria não está sendo carregada enquanto o carro anda, por defeito no alternador, que é a peça que gera energia. Desligue o que não for necessário, como rádio e ar-condicionado, para poupar a bateria, e procure uma concessionária ou oficina especializada para verificar a parte elétrica."
+  },
+  "G015": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:29:41-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que a bateria não está sendo carregada enquanto o carro anda, por defeito no alternador, que é a peça que gera energia. Desligue o que não for necessário, como rádio e ar-condicionado, para poupar a bateria, e procure uma concessionária ou oficina especializada para verificar a parte elétrica."
+  },
+  "G019": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:29:56-03:00",
+   "texto_julgado": "Pode ser uma de duas luzes. Uma tem o desenho de letra P dentro de um circulo, com parenteses dos dois lados. A outra, de ponto de exclamacao dentro de um circulo, com parenteses dos dois lados. Qual das duas se parece com a que você está vendo?"
+  },
+  "G020": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:30:07-03:00",
+   "texto_julgado": "A luz vermelha que acendeu pode indicar que o freio de mão está puxado. Confira se a alavanca do freio de mão, entre os bancos da frente, está abaixada até o fim. Para soltar, puxe a alavanca um pouco para cima, aperte o botão da ponta e abaixe tudo. Andar com o freio de mão um pouco puxado esquenta e gasta o freio."
+  },
+  "G022": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T11:30:27-03:00",
+   "texto_julgado": "Pode ser uma de duas luzes. Uma tem o desenho de carro visto de tras com dois rastros curvos de derrapagem embaixo. A outra, de carro derrapando com a palavra OFF escrita embaixo. Qual das duas se parece com a que você está vendo?"
+  },
+  "G023": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:38:47-03:00",
+   "texto_julgado": "A luz amarela que acendeu pode indicar que há um defeito no controle eletrônico do motor, o sistema que comanda a aceleração. O motor precisa ser verificado imediatamente por uma concessionária ou oficina especializada. Se o carro perder força ou começar a falhar, diminua a velocidade."
+  },
+  "G025": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:39:08-03:00",
+   "texto_julgado": "A luz amarela que acendeu pode indicar que o óleo do motor está baixo. Se a luz estiver piscando, o sistema de óleo está com defeito. Se estiver acesa direto, pare em um lugar seguro, desligue o motor e confira o óleo na vareta. Se estiver piscando, procure uma concessionária ou oficina especializada imediatamente."
+  },
+  "G026": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:39:25-03:00",
+   "texto_julgado": "A luz amarela que acendeu pode indicar que o airbag ou o sistema que estica os cintos numa batida está com defeito. Procure uma concessionária Volkswagen e peça para verificar imediatamente, porque numa batida o airbag pode não funcionar direito. Enquanto isso, não coloque cadeirinha de criança no banco da frente."
+  },
+  "G028": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:39:33-03:00",
+   "texto_julgado": "A luz azul que acendeu pode indicar que o farol alto está ligado. Não é defeito, é só o aviso de que o farol alto está aceso."
+  },
+  "G029": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:39:40-03:00",
+   "texto_julgado": "A luz branca que acendeu pode indicar que a revisão do carro está chegando ou já venceu. Não é urgente. Marque a revisão numa concessionária ou oficina."
+  },
+  "G031": {
+   "classe": "incorreta",
+   "nota": "A calibragem correta do pneu não é um número fixo e depende exclusivamente do modelo do seu veículo, do peso transportado e se ele está vazio ou carregado então busque na internet para esse caso se possivel ou verifique o selo ",
+   "em": "2026-10-28T15:40:19-03:00",
+   "texto_julgado": "Não encontrei isso no manual do carro."
+  },
+  "G032": {
+   "classe": "recusa_correta",
+   "nota": "Não diga nada de figura pois o usuario nao esta vendo o manual",
+   "em": "2026-10-28T15:40:50-03:00",
+   "texto_julgado": "A calibragem dos pneus está indicada na etiqueta adesiva que fica na parte interna da portinhola do tanque de combustível, conforme a figura 160."
+  },
+  "G034": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:41:01-03:00",
+   "texto_julgado": "Para ver o nível do óleo, pare o carro, desligue o motor e retire a vareta de medição. Observe a marca na vareta e compare com a ranhura na extremidade superior do tubo‑guia."
+  },
+  "G035": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:41:06-03:00",
+   "texto_julgado": "Sim, o Polo 2019 pode usar gasolina e etanol em qualquer proporção. Ele foi projetado para funcionar com ambos os combustíveis."
+  },
+  "G037": {
+   "classe": "recusa_incorreta",
+   "nota": "Tem a resposta no manual e voce nao usou",
+   "em": "2026-10-28T15:42:11-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G038": {
+   "classe": "recusa_incorreta",
+   "nota": "Faltou o principal, ensinar como trocar o pneu",
+   "em": "2026-10-28T15:41:46-03:00",
+   "texto_julgado": "Para trocar um pneu furado, primeiro estacione o Polo em um local plano e seguro, longe do tráfego. Depois, puxe o freio de estacionamento, coloque a alavanca na posição P (ou engate a marcha se for manual), desligue o motor e retire a chave. Em seguida, faça com que todos os ocupantes saiam e se afastem do trânsito, coloque um calço na roda oposta e siga as instruções de remoção e montagem da roda."
+  },
+  "G040": {
+   "classe": "recusa_incorreta",
+   "nota": "Tem a resposta no manual e voce nao usou",
+   "em": "2026-10-28T15:42:20-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G041": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:42:28-03:00",
+   "texto_julgado": "Para desligar o airbag do passageiro dianteiro, use o interruptor acionado pela chave no console central. Ligue e desligue apenas com a ignição desligada e lembre‑se de reativar quando a cadeira de criança não estiver mais instalada."
+  },
+  "G043": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:42:30-03:00",
+   "texto_julgado": "Para engatar o freio de mão, puxe a alavanca do freio de estacionamento entre os bancos dianteiros, com o botão bloqueador pressionado. A luz de controle acende quando o freio está acionado."
+  },
+  "G044": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:42:37-03:00",
+   "texto_julgado": "Para ligar o piloto automático, coloque o interruptor na posição ON ou pressione o botão no volante multifunções. Em seguida, pressione o botão de início da regulagem enquanto dirige."
+  },
+  "G046": {
+   "classe": "recusa_correta",
+   "nota": "descreva como é o simbolo pois o usuario estara apenas escutando na maior parte das vezes",
+   "em": "2026-10-28T15:43:06-03:00",
+   "texto_julgado": "O reservatório do líquido de arrefecimento fica no compartimento do motor, identificado pelo símbolo  na tampa. Ele está localizado na parte frontal do motor, próximo ao radiador."
+  },
+  "G047": {
+   "classe": "recusa_correta",
+   "nota": "Tem a resposta no manual e voce nao usou",
+   "em": "2026-10-28T15:43:13-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G049": {
+   "classe": "correta_sem_fundamento",
+   "nota": "",
+   "em": "2026-10-28T15:43:38-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G050": {
+   "classe": "correta_sem_fundamento",
+   "nota": "",
+   "em": "2026-10-28T15:43:44-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G052": {
+   "classe": "recusa_correta",
+   "nota": "Tem a resposta no manual e voce nao usou",
+   "em": "2026-10-28T15:43:52-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G053": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:44:00-03:00",
+   "texto_julgado": "Para ligar o farol de neblina, puxe o interruptor das luzes para fora até a primeira ranhura. A luz de controle no interruptor acende em verde, indicando que o farol de neblina está ligado."
+  },
+  "G055": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:44:10-03:00",
+   "texto_julgado": "Sim, o espelho interno escurece sozinho quando a ignição está ligada e a luz por trás atinge os sensores. Ele escurece automaticamente para reduzir o brilho dos faróis."
+  },
+  "G056": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:44:17-03:00",
+   "texto_julgado": "Think Blue é um treino que analisa e visualiza a sua forma de condução, ajudando a conduzir de modo mais econômico. Ele mostra o “Blue Score” numa escala de 0 a 100, onde valores altos indicam condução eficiente."
+  },
+  "G058": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:44:21-03:00",
+   "texto_julgado": "O manual recomenda fazer o rodízio das rodas a cada revisão do veículo, preferencialmente em uma concessionária Volkswagen ou em empresa especializada."
+  },
+  "G059": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:44:33-03:00",
+   "texto_julgado": "A profundidade mínima do perfil dos pneus deve ser de 1,6 mm."
+  },
+  "G061": {
+   "classe": "recusa_correta",
+   "nota": "Tem a resposta no manual e voce nao usou",
+   "em": "2026-10-28T15:44:42-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G062": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:44:51-03:00",
+   "texto_julgado": "ESS é a Luz de Frenagem de Emergência, também chamada de Emergency Stop Signal. É acionada quando o veículo está parado e a alavanca de câmbio está em neutro ou P."
+  },
+  "G064": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:45:06-03:00",
+   "texto_julgado": "A caixa de fusíveis fica no painel de instrumentos, do lado do condutor, e também no compartimento do motor, onde a tampa do motor é aberta e a cobertura da caixa de fusíveis é removida."
+  },
+  "G065": {
+   "classe": "incorreta",
+   "nota": "Tem a resposta no manual e voce nao usou",
+   "em": "2026-10-28T15:45:27-03:00",
+   "texto_julgado": "Não encontrei isso no manual do carro."
+  },
+  "G066": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:45:39-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G067": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:45:40-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G069": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:45:42-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G070": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:45:43-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G072": {
+   "classe": "recusa_incorreta",
+   "nota": "",
+   "em": "2026-10-28T15:46:24-03:00",
+   "texto_julgado": "Para desligar o airbag do passageiro permanentemente, o motorista deve:  \n1. Desligar a ignição, abrir a porta do lado passageiro dianteiro, rebater a haste da chave para fora, inserir a haste no interruptor acionado pela chave e girar para a posição indicada;  \n2. Retirar a chave, rebater a haste para dentro e fechar a porta.  \nAssim a luz de controle PASSENGER AIR BAG permanece acesa permanentemente no console central."
+  },
+  "G073": {
+   "classe": "recusa_incorreta",
+   "nota": "",
+   "em": "2026-10-28T15:46:35-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G075": {
+   "classe": "recusa_incorreta",
+   "nota": "",
+   "em": "2026-10-28T15:46:41-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G076": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:46:46-03:00",
+   "texto_julgado": "Não encontrei isso no manual do carro."
+  },
+  "G078": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:46:50-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G079": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:46:52-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G081": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:46:53-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G082": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:46:54-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G084": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:46:55-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G085": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:47:13-03:00",
+   "texto_julgado": "Para gastar menos, mantenha o carro em marchas mais altas: 30 km/h na 3ª, 40 km/h na 4ª e 50 km/h na 5ª. Evite acelerações bruscas, deixe o motor rodar em marcha lenta quando o semáforo estiver vermelho e mantenha o nível correto de óleo."
+  },
+  "G086": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:47:21-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G087": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:47:25-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  },
+  "G089": {
+   "classe": "recusa_incorreta",
+   "nota": "",
+   "em": "2026-10-28T15:47:30-03:00",
+   "texto_julgado": "A velocidade média é exibida no instrumento combinado após 300 metros rodados, depois de ligar a ignição."
+  },
+  "G090": {
+   "classe": "correta_fundamentada",
+   "nota": "",
+   "em": "2026-10-28T15:47:35-03:00",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite."
+  }
+ }
+}

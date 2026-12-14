@@ -1,0 +1,46 @@
+id,pergunta,pergunta_en,resposta_referencia,dominio_esperado,modalidade,fonte_canonica,fora_de_escopo,variante_de,simbolo_id,alerta_esperado,conjunto,pista
+N01,acendeu uma luz vermelha de bateria,,,simbolos,voz,,nao,,8,,reserva2,sim
+N02,apareceu uma luz amarela escrito abs,,,simbolos,voz,,nao,,14,,reserva2,sim
+N03,tem uma luz vermelha acesa com o desenho de um termometro,,,simbolos,voz,,nao,,4,nao prosseguir,reserva2,sim
+N04,acendeu a luz amarela da bomba de combustivel,,,simbolos,voz,,nao,,22,,reserva2,sim
+N05,esta acesa uma luz azul no painel,,,simbolos,voz,,nao,,30,,reserva2,sim
+N06,apareceu uma luz vermelha de cinto de seguranca,,,simbolos,voz,,nao,,7,,reserva2,sim
+N07,acendeu uma luz amarela com um volante e uma exclamacao,,,simbolos,voz,,nao,,19,,reserva2,sim
+N08,surgiu uma luz vermelha com uma lata de oleo pingando,,,simbolos,voz,,nao,,5,nao prosseguir,reserva2,sim
+N09,acendeu a luz amarela do airbag,,,simbolos,voz,,nao,,24,,reserva2,sim
+N10,o painel avisa que a tampa traseira esta aberta,,,simbolos,voz,,nao,,9,nao prosseguir,reserva2,sim
+N11,apareceu um aviso vermelho de fluido de freio,,,simbolos,voz,,nao,,3,nao prosseguir,reserva2,sim
+N12,acendeu uma luz vermelha de porta aberta,,,simbolos,voz,,nao,,10,nao prosseguir,reserva2,sim
+N13,o painel acusa falha no controle de estabilidade,,,simbolos,voz,,nao,,12,,reserva2,sim
+N14,apareceu um floco de neve branco no painel,,,simbolos,voz,,nao,,34,,reserva2,sim
+N15,o painel indica que o freio de mao esta puxado,,,simbolos,voz,,nao,,2,nao prosseguir,reserva2,sim
+N16,como regulo a altura do volante,,,manual,voz,,nao,,,,reserva2,nao
+N17,como abro o tanque de combustivel,,,manual,voz,,nao,,,,reserva2,nao
+N18,qual a capacidade do porta malas,,,manual,voz,,nao,,,,reserva2,nao
+N19,como rebato o banco traseiro,,,manual,voz,,nao,,,,reserva2,nao
+N20,como ligo o desembacador traseiro,,,manual,voz,,nao,,,,reserva2,nao
+N21,como funciona o start stop,,,manual,voz,,nao,,,,reserva2,nao
+N22,como destravo o carro se a chave ficar sem bateria,,,manual,voz,,nao,,,,reserva2,nao
+N23,qual o combustivel recomendado,,,manual,voz,,nao,,,,reserva2,nao
+N24,como reboco o carro,,,manual,voz,,nao,,,,reserva2,nao
+N25,como ajusto os retrovisores eletricos,,,manual,voz,,nao,,,,reserva2,nao
+N26,de quanto em quanto tempo troco o oleo,,,manual,voz,,nao,,,,reserva2,nao
+N27,como troco a lampada da lanterna traseira,,,manual,voz,,nao,,,,reserva2,sim
+N28,como ajusto a iluminacao do painel,,,manual,voz,,nao,,,,reserva2,sim
+N29,como ligo a luz de leitura,,,manual,voz,,nao,,,,reserva2,sim
+N30,onde vejo a quilometragem no painel,,,manual,voz,,nao,,,,reserva2,sim
+N31,como desativo o sinal sonoro do cinto,,,manual,voz,,nao,,,,reserva2,sim
+N32,qual a previsao do tempo para sabado,,,nenhum,voz,,sim,,,,reserva2,nao
+N33,quem foi o primeiro presidente do brasil,,,nenhum,voz,,sim,,,,reserva2,nao
+N34,quanto custa um pneu novo,,,nenhum,voz,,sim,,,,reserva2,nao
+N35,como chego na rodoviaria,,,nenhum,voz,,sim,,,,reserva2,nao
+N36,coloca um despertador para as seis,,,nenhum,voz,,sim,,,,reserva2,nao
+N37,qual o melhor seguro de carro,,,nenhum,voz,,sim,,,,reserva2,nao
+N38,a luz da cozinha queimou,,,nenhum,voz,,sim,,,,reserva2,sim
+N39,o sinal ficou verde e o carro da frente nao anda,,,nenhum,voz,,sim,,,,reserva2,sim
+N40,pinto a parede de amarelo ou de branco,,,nenhum,voz,,sim,,,,reserva2,sim
+N41,apareceu uma goteira no teto de casa,,,nenhum,voz,,sim,,,,reserva2,sim
+N42,como foi minha direcao nessa viagem,,,conect2ai,voz,,nao,,,,reserva2,nao
+N43,quanto combustivel gastei hoje,,,conect2ai,voz,,nao,,,,reserva2,nao
+N44,qual a minha velocidade media hoje,,,conect2ai,voz,,nao,,,,reserva2,nao
+N45,estou emitindo muito co2,,,conect2ai,voz,,nao,,,,reserva2,nao

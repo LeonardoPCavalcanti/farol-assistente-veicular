@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farol: política de privacidade</title>
+<style>
+  :root { --fundo:#101317; --casco:#181C22; --tinta:#ECE7DC; --tinta2:#B8B2A6; --luz:#F5C76B; --linha:#2A3038; }
+  @media (prefers-color-scheme: light) { :root { --fundo:#FBF6EA; --casco:#FFFFFF; --tinta:#1B1E22; --tinta2:#4E525A; --luz:#9A6A0B; --linha:#E2DACB; } }
+  body { margin:0; background:var(--fundo); color:var(--tinta); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { font-size:1.7rem; margin:0 0 4px; } h2 { font-size:1.15rem; margin:32px 0 8px; color:var(--luz); }
+  p, li { color:var(--tinta2); } strong { color:var(--tinta); }
+  .data { color:var(--tinta2); font-size:.9rem; }
+  hr { border:0; border-top:1px solid var(--linha); margin:48px 0; }
+  a { color:var(--luz); }
+</style>
+</head>
+<body>
+<main>
+<h1>Farol: política de privacidade</h1>
+<p class="data">Versão de 6 de novembro de 2026. App Android <strong>Car Mentor</strong> (pacote br.ufrn.assistenteveicular).</p>
+
+<p>O Farol é um protótipo de pesquisa do trabalho de conclusão de curso de Leonardo Pessoa Cavalcanti, em Engenharia de Computação na Universidade Federal do Rio Grande do Norte (UFRN). Ele responde, por voz, perguntas sobre o manual do proprietário de um carro. Não é um produto comercial, não tem anúncios e não vende dados.</p>
+
+<h2>O que o app usa</h2>
+<ul>
+  <li><strong>Sua voz, para virar texto.</strong> No modo telefone, o reconhecimento de fala é o do Android (em geral o do Google), sob a política de privacidade de quem o fornece. No modo óculos, o reconhecimento roda nos óculos Meta pelo Wearables Device Access Toolkit, sob a política da Meta. O app recebe só o texto reconhecido; ele não grava o seu áudio.</li>
+  <li><strong>A pergunta em texto</strong>, enviada ao servidor do projeto que você configurou no app.</li>
+  <li><strong>Tempos de resposta</strong> (quando a fala começou e terminou, quando o primeiro som saiu) e de onde veio a voz (telefone, óculos ou óculos simulados), para medir a latência, que é o objeto da pesquisa.</li>
+  <li><strong>Endereço e chave do servidor</strong>, guardados só no seu aparelho.</li>
+</ul>
+
+<h2>O que o servidor guarda</h2>
+<p>O servidor grava, por sessão, o texto de cada pergunta, o texto da resposta, os trechos do manual usados como fonte e os tempos medidos. Ele não grava áudio. A voz da resposta é sintetizada no próprio servidor, sem serviço externo, ou pelo sintetizador de voz do telefone; o app mantém o áudio dos últimos turnos apenas na memória, para você ouvir de novo, e o descarta ao fechar.</p>
+
+<h2>Com quem o texto é compartilhado</h2>
+<p>Quando o servidor está configurado para redigir respostas com um modelo de linguagem na nuvem, a pergunta e os trechos do manual são enviados ao provedor desse modelo (Groq ou OpenAI), sob a política de privacidade dele. Sem essa configuração, nada sai do servidor. Os dados não são vendidos nem usados para publicidade.</p>
+
+<h2>Uso na pesquisa</h2>
+<p>Os registros servem para medir acerto, recusa e latência do assistente. O que for publicado na monografia sai em números agregados ou em perguntas sem identificação de quem as fez.</p>
+
+<h2>Seus direitos</h2>
+<p>Você pode parar de usar o app a qualquer momento e pedir a exclusão das sessões em que participou, pelo contato abaixo. Os direitos previstos na Lei Geral de Proteção de Dados (Lei 13.709/2018) se aplicam.</p>
+
+<h2>Contato</h2>
+<p>Leonardo Pessoa Cavalcanti: <a href="mailto:leonardo.cavalcanti.136@ufrn.edu.br">leonardo.cavalcanti.136@ufrn.edu.br</a></p>
+
+<hr>
+
+<h1 lang="en">Farol: privacy policy</h1>
+<p class="data" lang="en">Version of November 6, 2026. Android app <strong>Car Mentor</strong> (package br.ufrn.assistenteveicular).</p>
+<div lang="en">
+<p>Farol is a research prototype for the undergraduate thesis of Leonardo Pessoa Cavalcanti, Computer Engineering, Federal University of Rio Grande do Norte (UFRN), Brazil. It answers spoken questions about a car's owner's manual. It is not a commercial product, shows no ads and sells no data.</p>
+<h2>What the app uses</h2>
+<ul>
+  <li><strong>Your voice, to turn it into text.</strong> In phone mode, speech recognition is Android's (usually Google's), under its provider's privacy policy. In glasses mode, recognition runs on the Meta glasses through the Wearables Device Access Toolkit, under Meta's policy. The app only receives the recognized text; it does not record your audio.</li>
+  <li><strong>The question as text</strong>, sent to the project server you configured in the app.</li>
+  <li><strong>Response timings</strong> (when speech started and ended, when the first sound played) and where the voice came from (phone, glasses or simulated glasses), to measure latency, which is what the research studies.</li>
+  <li><strong>Server address and key</strong>, stored only on your device.</li>
+</ul>
+<h2>What the server stores</h2>
+<p>Per session, the server stores the text of each question, the text of the answer, the manual excerpts used as sources and the measured timings. It stores no audio. The spoken answer is synthesized on the server itself, with no external service, or by the phone's text-to-speech engine; the app keeps the audio of the last turns in memory only, so you can replay them, and discards it when closed.</p>
+<h2>Who the text is shared with</h2>
+<p>When the server is set up to write answers with a cloud language model, the question and the manual excerpts are sent to that model's provider (Groq or OpenAI), under its privacy policy. Without that setting, nothing leaves the server. Data is not sold or used for advertising.</p>
+<h2>Research use</h2>
+<p>Records are used to measure the assistant's accuracy, refusals and latency. Anything published in the thesis appears as aggregate numbers or as questions with no identification of who asked them.</p>
+<h2>Your rights</h2>
+<p>You may stop using the app at any time and ask for the sessions you took part in to be deleted, through the contact below. The rights under Brazil's General Data Protection Law (Law 13,709/2018) apply.</p>
+<h2>Contact</h2>
+<p>Leonardo Pessoa Cavalcanti: <a href="mailto:leonardo.cavalcanti.136@ufrn.edu.br">leonardo.cavalcanti.136@ufrn.edu.br</a></p>
+</div>
+</main>
+</body>
+</html>

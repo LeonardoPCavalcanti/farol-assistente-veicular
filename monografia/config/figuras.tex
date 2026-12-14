@@ -1,0 +1,92 @@
+% ----------------------------------------------------------
+% Estilo comum das figuras feitas em TikZ e pgfplots.
+% Uma cor de destaque, uma de alerta e cinzas: a figura precisa
+% continuar legivel impressa em preto e branco.
+% ----------------------------------------------------------
+\usepackage{array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,shapes.geometric,shapes.multipart,decorations.pathreplacing,backgrounds,matrix,patterns}
+\usepgfplotslibrary{fillbetween}
+
+\definecolor{farol}{HTML}{1F5F8B}
+\definecolor{farolclaro}{HTML}{E3EEF6}
+\definecolor{farolmedio}{HTML}{9DBFD8}
+\definecolor{alerta}{HTML}{B4462E}
+\definecolor{alertaclaro}{HTML}{F6E3DE}
+\definecolor{verde}{HTML}{3C7A3A}
+\definecolor{verdeclaro}{HTML}{E2EFE1}
+\definecolor{cinza}{HTML}{5E5E5E}
+\definecolor{cinzamedio}{HTML}{A8A8A8}
+\definecolor{cinzaclaro}{HTML}{F0F0F0}
+
+\tikzset{
+  etapa/.style={draw=farol, fill=farolclaro, rounded corners=2pt, align=center,
+    minimum height=10mm, inner sep=3pt, font=\small},
+  neutra/.style={draw=cinza, fill=cinzaclaro, rounded corners=2pt, align=center,
+    minimum height=10mm, inner sep=3pt, font=\small},
+  aviso/.style={draw=alerta, fill=alertaclaro, rounded corners=2pt, align=center,
+    minimum height=10mm, inner sep=3pt, font=\small},
+  certa/.style={draw=verde, fill=verdeclaro, rounded corners=2pt, align=center,
+    minimum height=10mm, inner sep=3pt, font=\small},
+  decisao/.style={draw=alerta, fill=alertaclaro, diamond, aspect=2.2, align=center,
+    inner sep=1pt, font=\small},
+  fluxo/.style={-{Latex[length=2mm]}, thick, draw=cinza},
+  fluxofino/.style={-{Latex[length=1.6mm]}, draw=cinza},
+  rotulo/.style={font=\scriptsize, text=cinza, align=center},
+  chave/.style={decorate, decoration={brace, amplitude=5pt}, draw=cinza},
+}
+
+% Numeros com virgula decimal nos eixos, como pede a norma.
+\pgfplotsset{
+  farolplot/.style={
+    /pgf/number format/use comma,
+    /pgf/number format/1000 sep={.},
+    /pgf/number format/assume math mode=true,
+    /pgf/number format/fixed,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    legend style={font=\scriptsize, draw=cinzamedio, fill=white},
+    axis line style={cinza},
+    every axis plot/.append style={thick},
+  },
+}
+
+% Icones desenhados em TikZ, no estilo das figuras do Glasses2Car (FREIRE et al., 2026).
+\usetikzlibrary{shapes.symbols}
+\tikzset{
+  pics/pessoa/.style={code={\begin{scope}[x=1cm, y=1cm]
+    \fill[farol] (0,0.32) circle (0.17);
+    \fill[farol] (-0.3,-0.12) arc[start angle=180, end angle=0, radius=0.3] -- cycle;
+  \end{scope}}},
+  pics/oculos/.style={code={\begin{scope}[x=1cm, y=1cm]
+    \draw[line width=1.6pt, cinza, rounded corners=1.5pt] (-0.42,-0.1) rectangle (-0.06,0.14);
+    \draw[line width=1.6pt, cinza, rounded corners=1.5pt] (0.06,-0.1) rectangle (0.42,0.14);
+    \draw[line width=1.6pt, cinza] (-0.06,0.06) -- (0.06,0.06);
+    \draw[line width=1.2pt, cinza] (-0.42,0.1) -- (-0.52,0.16) (0.42,0.1) -- (0.52,0.16);
+  \end{scope}}},
+  pics/telefone/.style={code={\begin{scope}[x=1cm, y=1cm]
+    \draw[line width=1.2pt, cinza, fill=white, rounded corners=2.5pt] (-0.2,-0.38) rectangle (0.2,0.38);
+    \fill[farol] (-0.15,-0.27) rectangle (0.15,0.29);
+    \fill[cinza] (0,-0.33) circle (0.025);
+  \end{scope}}},
+  pics/servidor/.style={code={\begin{scope}[x=1cm, y=1cm]
+    \foreach \y in {-0.3,-0.05,0.2} {
+      \draw[cinza, fill=cinzaclaro, rounded corners=1pt] (-0.3,\y) rectangle (0.3,\y+0.2);
+      \fill[verde] (0.18,\y+0.1) circle (0.03);
+      \draw[cinzamedio] (-0.22,\y+0.1) -- (0.06,\y+0.1);
+    }
+  \end{scope}}},
+  pics/banco/.style={code={\begin{scope}[x=1cm, y=1cm]
+    \node[cylinder, shape border rotate=90, draw=farol, fill=farolclaro, aspect=0.25, minimum width=0.55cm, minimum height=0.7cm] {};
+  \end{scope}}},
+  pics/nuvem/.style={code={\begin{scope}[x=1cm, y=1cm]
+    \node[cloud, cloud puffs=10, cloud puff arc=110, aspect=1.6, draw=cinza, fill=cinzaclaro, minimum width=0.95cm, minimum height=0.6cm] {};
+  \end{scope}}},
+  pics/wifi/.style={code={\begin{scope}[x=1cm, y=1cm]
+    \foreach \r in {0.08,0.16,0.24} \draw[cinza, line width=0.8pt] (45:\r) arc[start angle=45, end angle=135, radius=\r];
+    \fill[cinza] (0,0) circle (0.025);
+  \end{scope}}},
+  pedido/.style={-{Latex[length=2mm]}, thick, draw=farol},
+  resposta/.style={-{Latex[length=2mm]}, thick, draw=alerta!85!black, dashed},
+}

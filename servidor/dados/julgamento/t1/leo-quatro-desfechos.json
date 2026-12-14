@@ -1,0 +1,245 @@
+{
+ "semente": 20261028,
+ "marcas": {
+  "sistema:G064": {
+   "classe": "correta",
+   "texto_julgado": "A caixa de fusíveis fica no painel de instrumentos, do lado do condutor, e também no compartimento do motor, onde a tampa do motor é aberta e a cobertura da caixa de fusíveis é removida.",
+   "em": "2026-10-28T10:48:39-03:00"
+  },
+  "sistema:G037": {
+   "classe": "correta",
+   "texto_julgado": "O macaco fica no compartimento de bagagem, sob o revestimento do assoalho, junto à roda de emergência.",
+   "em": "2026-10-28T10:48:50-03:00"
+  },
+  "base:G064": {
+   "classe": "correta",
+   "texto_julgado": "A caixa de fusíveis fica sob o painel, do lado do motorista, acessível puxando a tampa na parte inferior do painel.",
+   "em": "2026-10-28T10:49:02-03:00"
+  },
+  "sistema:G041": {
+   "classe": "correta",
+   "texto_julgado": "Para desligar o airbag do passageiro dianteiro, vire a chave de ignição para a posição OFF e use o interruptor no console central. Quando quiser ligar novamente, faça o mesmo, mas com a chave na posição ON.",
+   "em": "2026-10-28T10:49:15-03:00"
+  },
+  "sistema:G061": {
+   "classe": "correta",
+   "texto_julgado": "Para travar o carro por dentro, basta pressionar o botão do travamento central no console. Isso bloqueia todas as portas.",
+   "em": "2026-10-28T10:49:29-03:00"
+  },
+  "sistema:G035": {
+   "classe": "correta",
+   "texto_julgado": "Sim, o Polo 2019 pode usar gasolina e etanol em qualquer proporção. Ele foi projetado para funcionar com ambos os combustíveis.",
+   "em": "2026-10-28T10:49:47-03:00"
+  },
+  "base:G047": {
+   "classe": "correta",
+   "texto_julgado": "Sim, o Polo 1.0 TSI 2019 com câmbio automático pode rebocar, mas o limite máximo é de 1.000 kg. É importante verificar o manual para garantir que o peso total do reboque não ultrapasse esse valor.",
+   "em": "2026-10-28T10:50:00-03:00"
+  },
+  "sistema:G034": {
+   "classe": "correta",
+   "texto_julgado": "Para ver o nível do óleo, pare o carro, desligue o motor e retire a vareta de medição. Observe a marca na vareta e compare com a ranhura na extremidade superior do tubo‑guia.",
+   "em": "2026-10-28T10:52:28-03:00"
+  },
+  "base:G038": {
+   "classe": "incompleta",
+   "texto_julgado": "Para trocar o pneu furado, o Polo levanta o carro com o macaco, remove a roda com a chave de roda e coloca o pneu reserva. Depois, aperta os parafusos e abaixa o veículo com cuidado.",
+   "em": "2026-10-28T10:57:59-03:00"
+  },
+  "sistema:G044": {
+   "classe": "correta",
+   "texto_julgado": "Para ligar o piloto automático, coloque o interruptor na posição ON ou pressione o botão correspondente no volante multifunções. A velocidade atual será salva e o sistema começará a regular.",
+   "em": "2026-10-28T10:58:13-03:00"
+  },
+  "base:G056": {
+   "classe": "correta",
+   "texto_julgado": "Think Blue é o programa da Volkswagen que reúne iniciativas de sustentabilidade, como redução de emissões, uso de materiais reciclados e apoio a projetos de energia limpa. Ele visa tornar a marca mais verde e responsável.",
+   "em": "2026-10-28T10:58:26-03:00"
+  },
+  "sistema:G047": {
+   "classe": "correta",
+   "texto_julgado": "Sim, o Polo 2019 pode puxar um reboque, desde que o equipamento técnico adequado esteja instalado e as instruções de carga de reboque e apoio sejam seguidas. A carga de reboque e a carga de apoio devem estar dentro dos valores indicados no manual e na etiqueta do dispositivo de reboque.",
+   "em": "2026-10-28T10:58:32-03:00"
+  },
+  "base:G055": {
+   "classe": "correta",
+   "texto_julgado": "O espelho interno pode escurecer automaticamente quando o sol entra pela janela, usando um revestimento anti-reflexo que se ativa. Se escurecer sem luz solar, pode ser um defeito no sensor ou no sistema de controle.",
+   "em": "2026-10-28T10:58:50-03:00"
+  },
+  "sistema:G043": {
+   "classe": "correta",
+   "texto_julgado": "Para engatar o freio de mão, puxe a alavanca do freio de estacionamento para cima com o botão bloqueador pressionado. Isso aciona o freio e a luz de controle acende no painel.",
+   "em": "2026-10-28T10:59:05-03:00"
+  },
+  "base:G040": {
+   "classe": "correta",
+   "texto_julgado": "Para prender a cadeirinha, o motorista deve posicioná‑la no assento traseiro, alinhar os cintos de segurança com os pontos de ancoragem e apertar os clipes de fixação. Depois, verificar se os cintos estão bem apertados e a cadeirinha está firme.",
+   "em": "2026-10-28T10:59:19-03:00"
+  },
+  "base:G044": {
+   "classe": "correta",
+   "texto_julgado": "Para ativar o piloto automático, o motorista pressiona o botão “CRUISE” no volante. Depois, ajusta a velocidade desejada com o controle de aceleração e confirma com o botão “SET”.",
+   "em": "2026-10-28T10:59:33-03:00"
+  },
+  "sistema:G031": {
+   "classe": "incorreta",
+   "texto_julgado": "Não encontrei isso no manual do carro.",
+   "em": "2026-10-28T11:00:54-03:00"
+  },
+  "base:G065": {
+   "classe": "correta",
+   "texto_julgado": "Para ajustar a altura do volante, o motorista deve usar o botão de ajuste localizado na lateral do volante. Ele pode subir ou baixar o volante até a posição confortável.",
+   "em": "2026-10-28T11:01:09-03:00"
+  },
+  "base:G034": {
+   "classe": "correta",
+   "texto_julgado": "Para verificar o nível de óleo, pare o carro em terreno plano e abra a tampa do cárter. Observe o nível na haste; ele deve ficar entre as marcas mínima e máxima.",
+   "em": "2026-10-28T11:01:14-03:00"
+  },
+  "sistema:G056": {
+   "classe": "correta",
+   "texto_julgado": "Think Blue é um treino que analisa e visualiza a sua forma de condução, ajudando a conduzir de modo mais econômico. Ele mostra o “Blue Score” e indica se a condução está eficiente ou não.",
+   "em": "2026-10-28T11:01:15-03:00"
+  },
+  "base:G046": {
+   "classe": "correta",
+   "texto_julgado": "O reservatório de água do radiador fica na parte direita do compartimento do motor, próximo ao radiador. É um pequeno tanque plástico que se conecta ao sistema de arrefecimento.",
+   "em": "2026-10-28T11:01:22-03:00"
+  },
+  "sistema:G038": {
+   "classe": "incorreta",
+   "texto_julgado": "Para trocar um pneu furado, o motorista deve estacionar em local seguro, puxar o freio de estacionamento e colocar a alavanca na posição P se for automático. Depois, desligar o motor, retirar a chave, colocar um calço na roda oposta e seguir as instruções de troca de roda.",
+   "em": "2026-10-28T11:01:46-03:00"
+  },
+  "base:G050": {
+   "classe": "correta",
+   "texto_julgado": "Não é possível destravar o Polo sem a chave. Se precisar de ajuda, procure o serviço autorizado.",
+   "em": "2026-10-28T11:01:56-03:00"
+  },
+  "base:G059": {
+   "classe": "correta",
+   "texto_julgado": "O pneu do Polo 1.0 TSI 2019 deve ter pelo menos 1,6 mm de profundidade de banda de rodagem. Se ficar abaixo disso, é preciso trocar.",
+   "em": "2026-10-28T11:02:11-03:00"
+  },
+  "base:G035": {
+   "classe": "incorreta",
+   "texto_julgado": "Não, o Polo 1.0 TSI 2019 só aceita gasolina. Misturar etanol pode danificar o motor.",
+   "em": "2026-10-28T11:02:22-03:00"
+  },
+  "base:G041": {
+   "classe": "incorreta",
+   "texto_julgado": "Para desativar o airbag do passageiro, o motorista deve abrir o porta-malas, localizar o botão de desativação na parte interna do porta-malas, pressionar e segurar por alguns segundos. O sistema confirma a desativação com um aviso luminoso no painel.",
+   "em": "2026-10-28T11:02:37-03:00"
+  },
+  "sistema:G065": {
+   "classe": "incorreta",
+   "texto_julgado": "Não encontrei isso no manual do carro.",
+   "em": "2026-10-28T11:02:42-03:00"
+  },
+  "base:G032": {
+   "classe": "incompleta",
+   "texto_julgado": "A calibragem dos pneus pode ser verificada no painel, onde aparece o indicador de pressão. Também está impressa na lateral de cada pneu, mostrando a pressão recomendada.",
+   "em": "2026-10-28T11:03:00-03:00"
+  },
+  "sistema:G059": {
+   "classe": "correta",
+   "texto_julgado": "A profundidade mínima do perfil deve ser de 1,6 mm.",
+   "em": "2026-10-28T11:03:04-03:00"
+  },
+  "base:G061": {
+   "classe": "correta",
+   "texto_julgado": "Para travar o Polo, basta pressionar o botão de travamento central na coluna de direção. O carro bloqueia todas as portas automaticamente.",
+   "em": "2026-10-28T11:03:18-03:00"
+  },
+  "sistema:G062": {
+   "classe": "correta",
+   "texto_julgado": "ESS é a Luz de Frenagem de Emergência, também chamada de Emergency Stop Signal. É acionada quando o veículo está parado e a alavanca de câmbio está em neutro ou em P.",
+   "em": "2026-10-28T11:03:21-03:00"
+  },
+  "sistema:G052": {
+   "classe": "incorreta",
+   "texto_julgado": "Nao encontrei isso no manual do carro. Prefiro nao arriscar um palpite.",
+   "em": "2026-10-28T11:03:29-03:00"
+  },
+  "base:G049": {
+   "classe": "correta",
+   "texto_julgado": "Não, o Polo 1.0 TSI 2019 com câmbio automático não vem com câmera de ré de série; só está disponível como opção.",
+   "em": "2026-10-28T11:03:37-03:00"
+  },
+  "sistema:G040": {
+   "classe": "correta",
+   "texto_julgado": "Para prender a cadeirinha, coloque-a no banco traseiro e engate os pontos ISOFIX nas fendas do assento. Depois, faça o teste de tração para garantir que as travas estão engatadas.",
+   "em": "2026-10-28T11:03:47-03:00"
+  },
+  "base:G043": {
+   "classe": "correta",
+   "texto_julgado": "Para engatar o freio de mão, o motorista deve puxar a alavanca localizada entre os bancos dianteiros até sentir resistência. Depois, pressionar o pedal do freio e soltar a alavanca para garantir que o sistema esteja travado.",
+   "em": "2026-10-28T11:03:54-03:00"
+  },
+  "sistema:G046": {
+   "classe": "correta",
+   "texto_julgado": "O reservatório do líquido de arrefecimento fica no compartimento do motor, identificado pelo símbolo  na tampa. Ele está localizado na parte frontal do motor, próximo ao radiador.",
+   "em": "2026-10-28T11:04:02-03:00"
+  },
+  "sistema:G032": {
+   "classe": "correta",
+   "texto_julgado": "A calibragem dos pneus está indicada na etiqueta adesiva na parte interna da portinhola do tanque de combustível, conforme a Fig. 160.",
+   "em": "2026-10-28T11:04:20-03:00"
+  },
+  "base:G037": {
+   "classe": "incorreta",
+   "texto_julgado": "O macaco está na porta traseira, próximo ao porta-malas. Ele pode ser acionado pelo painel de instrumentos.",
+   "em": "2026-10-28T11:04:34-03:00"
+  },
+  "base:G062": {
+   "classe": "correta",
+   "texto_julgado": "O ESS é o Sistema Eletrônico de Estabilidade, que ajuda a manter o controle do carro em curvas e em condições de baixa aderência. Ele detecta perda de tração e aplica frenagem seletiva nos pneus para estabilizar a direção.",
+   "em": "2026-10-28T11:04:40-03:00"
+  },
+  "sistema:G058": {
+   "classe": "correta",
+   "texto_julgado": "O rodízio das rodas deve ser feito a cada revisão do veículo, preferencialmente em uma concessionária Volkswagen ou empresa especializada.",
+   "em": "2026-10-28T11:04:50-03:00"
+  },
+  "base:G052": {
+   "classe": "correta",
+   "texto_julgado": "Para ajustar os retrovisores, use os botões de controle na porta do motorista: deslize o botão de ajuste do espelho interno para a posição desejada e, em seguida, use o botão de ajuste do espelho externo para alinhar a visão lateral. Ajuste cada espelho até que o motorista veja apenas uma pequena parte do carro na borda do visor.",
+   "em": "2026-10-28T11:05:06-03:00"
+  },
+  "sistema:G050": {
+   "classe": "incorreta",
+   "texto_julgado": "Para destravar o carro sem a chave, use o botão de travamento central na chave do veículo ou abra a tampa traseira do compartimento de bagagem.",
+   "em": "2026-10-28T11:05:20-03:00"
+  },
+  "sistema:G055": {
+   "classe": "correta",
+   "texto_julgado": "Sim, o espelho interno escurece sozinho quando a ignição está ligada e a luz forte atinge os sensores. Ele se ofusca automaticamente para proteger a visão do condutor.",
+   "em": "2026-10-28T11:05:28-03:00"
+  },
+  "base:G058": {
+   "classe": "correta",
+   "texto_julgado": "Para o Polo 1.0 TSI 2019, recomenda‑se rodízio a cada 10.000 km ou 6 meses, alternando os pneus dianteiros e traseiros. Isso mantém o desgaste uniforme e prolonga a vida útil.",
+   "em": "2026-10-28T11:05:32-03:00"
+  },
+  "base:G031": {
+   "classe": "correta",
+   "texto_julgado": "A pressão recomendada é de cerca de 2,2 bar nos pneus dianteiros e 2,0 bar nos traseiros. Se quiser confirmar, verifique o adesivo na porta do motorista.",
+   "em": "2026-10-28T11:05:41-03:00"
+  },
+  "sistema:G053": {
+   "classe": "correta",
+   "texto_julgado": "Para ligar o farol de neblina, puxe o interruptor das luzes para fora até a primeira ranhura. O controle de luz de condução (AT) não liga o farol de neblina.",
+   "em": "2026-10-28T11:05:49-03:00"
+  },
+  "base:G053": {
+   "classe": "correta",
+   "texto_julgado": "Para ligar o farol de neblina, basta girar o controle de luz para a posição de farol de neblina. O Polo 1.0 TSI 2019 acenderá automaticamente os faróis de neblina quando o controle estiver nessa posição.",
+   "em": "2026-10-28T11:05:53-03:00"
+  },
+  "sistema:G049": {
+   "classe": "incorreta",
+   "texto_julgado": "Sim, o Polo 2019 possui câmera de ré. A câmera é usada para os sistemas de assistência à frenagem e ao estacionamento.",
+   "em": "2026-10-28T11:06:21-03:00"
+  }
+ }
+}

@@ -1,0 +1,48 @@
+# Versoes do sample CameraAccess (DAT da Meta), para o DAT entrar depois sem
+# trocar o resto da pilha.
+[versions]
+agp = "9.3.2"
+kotlin = "2.2.21"
+activityCompose = "1.13.0"
+composeBom = "2026.05.01"
+lifecycle = "2.10.0"
+okhttp = "4.12.0"
+coroutines = "1.10.2"
+junit = "4.13.2"
+orgJson = "20240303"
+robolectric = "4.16"
+# Device Access Toolkit da Meta, do Maven Central (B0.3). Speech e mock entram
+# na 1.0.0; a 1.0.1 e a relatada em uso nas discussoes de outubro.
+mwdat = "1.0.1"
+androidxTestRunner = "1.6.2"
+androidxTestExt = "1.2.1"
+
+[libraries]
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+# org.json do Android e so esqueleto no teste de JVM: a biblioteca real entra
+# so no classpath de teste.
+org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
+# Telas desenhadas na JVM (Robolectric com graficos nativos), para ver a UI
+# sem aparelho: ./gradlew testDebugUnitTest -Ptelas grava os PNG em build/telas.
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+mwdat-core = { group = "com.meta.wearable", name = "mwdat-core", version.ref = "mwdat" }
+mwdat-speech = { group = "com.meta.wearable", name = "mwdat-speech", version.ref = "mwdat" }
+mwdat-mockdevice = { group = "com.meta.wearable", name = "mwdat-mockdevice", version.ref = "mwdat" }
+# Teste no emulador contra o DAT de verdade, com o MockDeviceKit no lugar dos
+# oculos: ./gradlew connectedDebugAndroidTest.
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
+androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExt" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

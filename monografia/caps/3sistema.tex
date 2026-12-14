@@ -1,0 +1,123 @@
+% ----------------------------------------------------------
+% Capítulo 3: Sistema
+% ----------------------------------------------------------
+\chapter[O sistema Farol]{O sistema Farol}
+\label{cap:sistema}
+
+Este capítulo descreve a arquitetura e a implementação do Farol. A descrição parte da visão geral, detalha o aplicativo Android e o protocolo que o liga ao servidor, e termina no servidor, onde ficam os domínios, a recuperação de trechos do manual e os mecanismos de recusa e de alerta. Todas as afirmações deste capítulo referem-se ao código do repositório do trabalho no estado medido no Capítulo~\ref{cap:resultados}.
+
+\section{Visão geral}
+
+O Farol é composto por dois processos. O primeiro é um aplicativo Android, escrito em Kotlin, que cuida da voz, da tela e da sessão com os óculos. O segundo é um servidor, escrito em JavaScript para a plataforma Node.js, que concentra o roteamento das perguntas, a recuperação de informação, a geração opcional por modelo de linguagem e, também opcionalmente, a síntese de voz. A Figura~\ref{fig:arquitetura} resume essa divisão.
+
+\begin{figure}[htb]
+\caption{\label{fig:arquitetura}Visão geral da arquitetura do Farol}
+\centering
+\input{figs/tikz/visao-geral}
+\fonte{Elaborado pelo autor (2026), no formato da visão geral de \citeonline{freire2026}.}
+\end{figure}
+
+A decisão que organiza o projeto é a de que o aplicativo não conhece nenhum domínio. Ele envia a pergunta transcrita e recebe frases para falar; o nome do domínio, o rótulo e a fonte da resposta chegam como texto, que a tela apenas exibe. Todo o conhecimento sobre o veículo fica no servidor, atrás de um contrato único de domínio. Essa separação é a que permite afirmar, e medir, que a camada de voz é reutilizável: acrescentar um domínio não deve exigir nenhuma alteração no aplicativo.
+
+\section{Aplicativo Android}
+
+O aplicativo tem como alvo o Android~16 (API~36), com versão mínima Android~12 (API~31), e usa Kotlin~2.2 com a biblioteca de interface Jetpack Compose. A integração com os óculos usa a versão 1.0.1 do \textit{Wearables Device Access Toolkit} \cite{meta2026dat}, e a comunicação com o servidor usa a biblioteca OkHttp.
+
+\subsection{Portas de entrada e de saída de voz}
+
+A organização interna segue a arquitetura de portas e adaptadores \cite{cockburn2005}: a lógica do turno depende de duas interfaces, e cada tecnologia de voz é um adaptador que as implementa, em linha com o padrão \textit{Adapter} \cite{gamma2000}. A porta de entrada de voz expõe as operações de ouvir, parar e cancelar, e notifica o início da fala, o nível do sinal, as transcrições parciais, o fim da fala e o texto reconhecido com sua confiança. Há dois adaptadores para ela. O primeiro usa o reconhecedor de fala do próprio Android, configurado para o português do Brasil. O segundo usa a capacidade \textit{Speech} do toolkit, na qual o reconhecimento roda nos óculos e o aplicativo recebe apenas o texto. Um terceiro modo, de teste, usa o simulador de dispositivo do toolkit com o reconhecedor do telefone, o que permite exercitar todo o caminho dos óculos sem o equipamento.
+
+A porta de saída de voz expõe as operações de falar um texto, tocar um trecho de áudio já sintetizado e calar, e notifica quando o som começa e quando termina. Seu único adaptador mantém uma fila ordenada que aceita tanto o sintetizador de voz do aparelho quanto o áudio sintetizado pelo servidor. No servidor, a síntese é opcional e dispõe de um catálogo de seis vozes em português do Brasil, todas executadas localmente e sem rede: três do sistema Piper \cite{piper} e três do Kokoro \cite{kokoro}, selecionadas por uma única variável de configuração. Como a saída é reproduzida pelo sistema de áudio do telefone, ela segue para os alto-falantes dos óculos quando eles estão conectados por Bluetooth.
+
+Uma consequência dessa organização merece registro. A alternativa de capturar o microfone dos óculos pelo perfil \textit{Hands-Free} e reconhecer a fala com um modelo próprio, prevista no projeto, não chegou a ser implementada como adaptador do aplicativo. O efeito do canal de banda estreita sobre o reconhecimento é avaliado em bancada, com o procedimento descrito no Capítulo~\ref{cap:metodologia}.
+
+\subsection{Estados do turno}
+
+A interação é governada por quatro estados de voz: pronto, ouvindo, pensando e falando. Um único gesto, o toque, tem significado em todos eles: inicia a escuta quando o sistema está pronto, encerra a escuta quando está ouvindo e interrompe a resposta quando está pensando ou falando. Cada turno passa ainda por fases próprias (pensando, respondendo, concluído, interrompido ou falho), que a tela usa para exibir o andamento. Nenhuma falha termina em silêncio: quando o servidor não responde, o reconhecimento falha ou a permissão de microfone é negada, o aplicativo diz, por voz e na tela, o que ocorreu.
+
+A Figura~\ref{fig:telas} mostra a tela principal do aplicativo, uma resposta sobre uma luz do painel e o detalhamento do caminho da pergunta, que o aplicativo exibe em cada resposta.
+
+\begin{figure}[htb]
+\caption{\label{fig:telas}Telas do aplicativo: abertura, resposta e caminho da pergunta}
+\centering
+\includegraphics[width=0.31\textwidth]{telas/03-conectado.png}\hfill
+\includegraphics[width=0.31\textwidth]{telas/04-luz-amarela-pneu.png}\hfill
+\includegraphics[width=0.31\textwidth]{telas/05-como-cheguei.png}
+\fonte{Capturas do aplicativo em execução no telefone, feitas pelo autor (2026).}
+\end{figure}
+
+\subsection{Lançamento por voz}
+
+A partir da versão 1.0 do toolkit, o aplicativo pode ser aberto pelo comando de voz nativo dos óculos. O pedido de lançamento chega ao aplicativo por dois caminhos independentes, a intenção de abertura da atividade e um evento da sessão com os óculos, com dezenas de milissegundos de diferença entre eles. Tratar os dois faria o assistente iniciar duas escutas para um único pedido. O aplicativo resolve isso com um portão que aceita o primeiro aviso e descarta o segundo quando ele chega em uma janela de 1,5~s, e responde a cada pedido exatamente uma vez. Trata-se de um caso de mensagem duplicada, para o qual a literatura de sistemas distribuídos recomenda tornar a operação idempotente \cite{coulouris2013}.
+
+\subsection{Instrumentação}
+
+O aplicativo registra, para cada turno, marcos de tempo em um relógio monotônico: o fim da fala, o instante em que o texto foi reconhecido, o envio da pergunta, a chegada da primeira frase da resposta, o primeiro som e o silêncio final. A partir deles calculam-se três tempos até o primeiro som, cada um com uma finalidade: a partir do fim da fala, que é o que o motorista percebe; a partir do comando reconhecido, que é a definição adotada pelo Glasses2Car \cite{freire2026} e serve à comparação; e a partir do envio, que isola a rede, o servidor e a síntese, e é o único disponível quando a pergunta é digitada. O marco do primeiro som é tomado quando o áudio começa efetivamente a tocar, e não quando a síntese é solicitada. Os marcos são enviados ao servidor ao fim do turno, depois de a fala silenciar.
+
+\section{Protocolo entre o aplicativo e o servidor}
+
+O aplicativo e o servidor trocam mensagens em formato JSON sobre uma conexão WebSocket \cite{fette2011}, que oferece um canal bidirecional persistente sobre TCP \cite{kurose2021}. O aplicativo envia três tipos de mensagem: a pergunta, com o texto, os identificadores do turno e da sessão e a confiança do reconhecimento; o pedido de interrupção; e a telemetria do turno. O servidor responde, em ordem, com a identificação da sessão, um alerta quando houver, uma mensagem parcial para cada frase da resposta, o áudio de cada frase quando a síntese no servidor está ligada, a resposta completa com a fonte e, por fim, o encerramento do turno.
+
+A resposta em fluxo, frase a frase, é o que mantém baixo o tempo até o primeiro som quando há um modelo de linguagem: a primeira frase é falada assim que se fecha, sem aguardar o restante da geração. A sessão de conversa não se confunde com a conexão. Ela é identificada em cada pergunta, de modo que uma queda da rede não apaga o contexto, e o aplicativo reconecta com espera crescente, limitada a 30~s.
+
+O acesso ao servidor é controlado. Requisições originadas na própria máquina são aceitas diretamente. De fora dela, exige-se um \textit{token} portador no cabeçalho de autorização \cite{jones2012}, comparado em tempo constante. O console de avaliação, acessado por navegador, usa um \textit{cookie} de sessão com validade de 12~horas, autenticado por HMAC \cite{krawczyk1997}. Sem \textit{token} configurado, o servidor não aceita nenhuma conexão externa.
+
+A \autoref{fig:turno} mostra as mensagens de um turno na ordem em que ocorrem, e o intervalo medido como tempo até o primeiro som nos resultados.
+
+\begin{figure}[htb]
+\caption{\label{fig:turno}Mensagens trocadas em um turno entre o aplicativo e o servidor}
+\centering
+\input{figs/tikz/turno-websocket}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+\section{Servidor}
+
+\subsection{Contrato de domínio e roteador}
+
+Um domínio é um módulo que declara um nome e um rótulo, e que, dada uma pergunta, devolve um texto, a fonte, uma confiança e a indicação de que a pergunta é suportada; opcionalmente, devolve um alerta e uma pendência, quando precisa perguntar algo de volta ao motorista. O roteador consulta os domínios em uma ordem fixa (luzes do painel, manual e telemetria) e adota a resposta do primeiro que declara suporte e supera o limiar de confiança. A ordem fixa foi preferida à comparação de confianças porque as confianças de domínios diferentes não estão na mesma escala. Quando nenhum domínio supera o limiar, o sistema recusa explicitamente, informando que não encontrou a resposta no manual e que prefere não arriscar um palpite.
+
+A \autoref{fig:roteador} resume a decisão do roteador na configuração padrão, com os domínios na ordem em que são consultados.
+
+\begin{figure}[htb]
+\caption{\label{fig:roteador}Decisão do roteador na configuração padrão, de forma simplificada}
+\centering
+\input{figs/tikz/roteador}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+\subsection{Domínio das luzes do painel}
+
+O manual do veículo traz uma tabela com 35 luzes de advertência e de controle. Para cada uma, o domínio guarda a aparência (cor e desenho, descritos com as palavras que um leigo usaria) separada do significado (o texto do manual). A pergunta do motorista é comparada com as aparências, e a resposta é sempre o significado registrado no manual. O domínio só reivindica a pergunta quando nela se combinam indícios de que se trata de uma luz ou de um aviso do painel: um evento, como algo que acendeu ou apareceu; um objeto, como luz, símbolo ou ponteiro; o painel como lugar ou como sujeito que avisa; uma cor; ou um termo presente na descrição de algum símbolo. Um indício isolado não basta, pois perguntas sobre a luz interna ou sobre o relógio do painel pertencem ao manual. Essa regra substituiu, após a medida descrita no Capítulo~5, a regra original, que aceitava qualquer pergunta com uma cor ou uma dessas palavras. Quando a descrição é insuficiente, o domínio pergunta de volta a cor ou o desenho, e a resposta curta do motorista é combinada com a pergunta original. Sete das 35 luzes são marcadas pelo manual como situações em que não se deve prosseguir; para elas, a resposta é precedida de um alerta fixo para parar em local seguro. Esse domínio não usa modelo de linguagem.
+
+\subsection{Domínio do manual}
+
+O manual, com 271 páginas, foi dividido em 791 trechos, cada um associado à sua página e à sua seção. A recuperação é lexical, com a função de ordenação BM25 \cite{robertson2009, manning2008}, implementada no próprio servidor com os parâmetros $k_1 = 1{,}5$ e $b = 0{,}75$. A consulta é normalizada (minúsculas, sem acentos, sem palavras vazias) e expandida por um vocabulário de 73 entradas escritas à mão, que aproxima o modo de falar do motorista dos termos do manual; a expansão é aplicada à consulta, nunca ao índice. São recuperados os quatro trechos de maior pontuação.
+
+A decisão de responder ou recusar depende de uma medida de confiança calculada sobre o primeiro trecho. Ela combina a cobertura dos termos da pergunta nesse trecho, ponderada pela raridade de cada termo, com a pontuação BM25:
+\begin{equation}
+\mbox{confiança} = \mbox{cobertura} \times \left(0{,}5 + 0{,}5 \times \min\left(1, \frac{\mbox{BM25}}{12}\right)\right).
+\end{equation}
+A pergunta só é respondida quando a confiança alcança o limiar de 0,275. Esse valor foi escolhido no conjunto de desenvolvimento por uma varredura com custo assimétrico declarado de antemão, em que responder a uma pergunta fora de escopo custa dez vezes mais do que recusar uma pergunta legítima. Recusar quando a evidência é insuficiente é a opção de rejeição da classificação \cite{chow1970}, hoje tratada como predição seletiva \cite{geifman2017}.
+
+Há ainda uma recuperação híbrida, opcional, que combina a busca lexical com a busca por similaridade de vetores do modelo multilíngue E5 \cite{wang2024e5}, por fusão de postos recíprocos \cite{cormack2009}. Ela fica desligada na configuração padrão.
+
+A resposta pode ser entregue de dois modos. Sem modelo de linguagem, que é o padrão e o único modo disponível quando não há rede nem modelo local, a resposta é extrativa: o sistema fala uma ou duas frases literais do trecho recuperado, seguidas da página. Para isso, o trecho é limpo das marcas de diagramação do documento (remissões a figuras e páginas, cabeçalhos, palavras partidas no fim da linha), dividido em frases, e só são aceitas frases inteiras, de 8 a 45 palavras, que não tragam título de seção colado nem texto de outra coluna intercalado. Entre as aceitas, escolhe-se a que contém os termos da pergunta de maior peso, e a frase seguinte é acrescentada quando o conjunto cabe em 320 caracteres. Como nada é gerado, nada pode ser inventado: o que o motorista ouve está escrito no manual, na página citada. Quando nenhuma frase atende aos critérios, o sistema apenas informa a página. Com um modelo de linguagem, os trechos recuperados são passados ao modelo, no arranjo conhecido como geração aumentada por recuperação \cite{lewis2020}, com a instrução de responder apenas a partir deles, em no máximo duas frases curtas, sem inventar números, prazos ou procedimentos, e de recusar quando os trechos não contêm a resposta. O provedor do modelo é intercambiável: o servidor usa a interface de conversa com resposta em fluxo adotada pelos principais provedores, o que permite alternar entre um serviço na nuvem e um modelo pequeno executado localmente sem alterar o restante do sistema.
+
+\subsection{Alerta de parada e guarda de segurança}
+
+Dois mecanismos tratam das situações de risco, e nenhum deles depende do modelo de linguagem. O alerta de parada é emitido, com texto fixo, quando o trecho recuperado contém uma instrução de não prosseguir, de parar o veículo ou de desligar o motor. A guarda de segurança atua na direção contrária: quando a pergunta menciona um componente associado a essas situações e o manual não alcança o limiar, o roteador encerra a busca e recusa, em vez de entregar a pergunta ao domínio seguinte. A guarda foi introduzida depois de se observar que perguntas de segurança recusadas pelo manual podiam ser respondidas, indevidamente, pelo domínio de telemetria.
+
+\subsection{Segundo domínio: telemetria}
+
+O segundo domínio responde a perguntas sobre a viagem a partir de um arquivo de telemetria, uma viagem de 12 de agosto de 2026 com cerca de uma amostra por segundo, que o grupo de pesquisa publicou com o Glasses2Car \cite{freire2026} sob licença MIT. O arquivo foi copiado uma vez para o servidor e é lido do disco: o Farol não se conecta ao aplicativo de coleta nem a nenhum serviço do laboratório, e todo o sistema, do aplicativo ao servidor e à sua interface de programação, foi desenvolvido neste trabalho. O domínio reconhece por vocabulário três intenções (comportamento de direção, emissões e resumo da viagem). Seu papel no trabalho é metodológico: ele existe para verificar se um domínio novo pode ser acrescentado sem alterar o aplicativo, e quanto isso custa.
+
+\subsection{Conversa e persistência}
+
+O servidor mantém uma memória curta de conversa, em processo. Ela guarda a pendência aberta por um domínio, válida por 60~s, e permite que uma resposta curta do motorista complete a pergunta anterior. As conversas podem ser gravadas em um banco de dados relacional \cite{elmasri2018}, com uma tabela de sessões, uma de turnos, que inclui os marcos de tempo do servidor e do aplicativo, e uma de julgamentos. A gravação é assíncrona, e uma falha do banco não altera nem atrasa a resposta.
+
+Uma regra de configuração serve à medição. O servidor não lê o arquivo de variáveis de ambiente do projeto, com a única exceção do \textit{token} de acesso: o provedor do modelo de linguagem, o da voz e o endereço do banco precisam ser definidos explicitamente no ambiente de execução. Com isso, nenhuma medida é feita com um modelo diferente do declarado.
+
+\section{Limitações da implementação}
+
+Três limitações da implementação condicionam a leitura dos resultados. A primeira é que o caminho dos óculos foi exercitado com o simulador de dispositivo do toolkit e com testes instrumentados no telefone, e não em uso contínuo com o equipamento. A segunda é que a capacidade \textit{Speech} segue o idioma configurado no assistente dos óculos e não permite escolher o idioma do reconhecimento; o suporte ao português não é documentado. A terceira, já mencionada, é que a captura pelo perfil \textit{Hands-Free} não tem adaptador no aplicativo. O Capítulo~\ref{cap:metodologia} declara como cada uma delas é tratada na avaliação.

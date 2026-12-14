@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console de avaliação · Farol</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 32 32%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient id=%22fa-t%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23262e3b%22/%3E%3Cstop offset=%221%22 stop-color=%22%2311161d%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22fa-b%22 cx=%2211%22 cy=%2216%22 r=%2213%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23f5c76b%22 stop-opacity=%22.26%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f5c76b%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22fa-l%22 x1=%225%22 y1=%229%22 x2=%2215%22 y2=%2223%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe9b8%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23f5c76b%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e3a03a%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22fa-f%22 x1=%2217%22 y1=%220%22 x2=%2226%22 y2=%220%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffdc94%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f0b24a%22 stop-opacity=%22.8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22url%28%23fa-t%29%22/%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22url%28%23fa-b%29%22/%3E%3Crect x=%22.3%22 y=%22.3%22 width=%2231.4%22 height=%2231.4%22 rx=%228.7%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.1%22 stroke-width=%22.6%22/%3E%3Cpath d=%22M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z%22 fill=%22url%28%23fa-l%29%22/%3E%3Cpath d=%22M11.2 12.1c-1.9.3-3.1 1.8-3.2 3.6%22 fill=%22none%22 stroke=%22%23fffaea%22 stroke-opacity=%22.8%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22url%28%23fa-f%29%22 stroke-width=%222.1%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M17.3 10.9 22.2 12.6%22/%3E%3Cpath d=%22M17.3 14.3 25.4 17.1%22/%3E%3Cpath d=%22M17.3 17.7 25.4 20.5%22/%3E%3Cpath d=%22M17.3 21.1 22.2 22.8%22/%3E%3C/g%3E%3C/svg%3E">
+<!--
+  Console de avaliacao (05/11/2026), agora no sistema visual do Farol.
+
+  O que mudou e por que:
+  - Fonte e cor vem do /farol.css. Sai Archivo, IBM Plex e a paleta azul
+    propria: o console parecia outro produto ao lado do monitor e da landing.
+    Todo texto e numero em Google Sans (algarismos tabulares); fonte de codigo
+    so nos ids das perguntas e dos simbolos.
+  - Tema: o console continua nascendo claro, e escuro so quando o sistema pede
+    (o mesmo de antes). A escolha do botao Tema agora fica guardada no
+    navegador (farol.tema), igual na conferencia.
+  - Cabecalho de vidro com a marca e a navegacao entre as paginas. As abas
+    usam o trilho que desliza do farol.css; os papeis ARIA ficaram.
+  - Movimento so com html[data-anim="on"]: a lista entra em cascata so na
+    primeira vez (julgar redesenha a lista a cada tecla, e a cascata repetida
+    cansaria), a pergunta em foco troca com um esmaecer curto, o painel da aba
+    entra com .entra e o item gravado pisca uma vez com .realca. Nada de numero
+    contando, brilho ou degrade.
+  - Nenhuma regra de julgamento mudou: mesmos ids, mesmos fetch, mesmas teclas.
+-->
+<script>
+  // Antes do primeiro paint: tema e permissao de movimento.
+  (function () {
+    var raiz = document.documentElement, tema = null;
+    try { tema = localStorage.getItem("farol.tema"); } catch (e) {}
+    if (tema !== "light" && tema !== "dark") {
+      tema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    raiz.setAttribute("data-theme", tema);
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calmo) raiz.setAttribute("data-anim", "on");
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/farol.css">
+<style>
+/* Bancada de medicao: lista a esquerda, item em foco a direita, placar no
+   topo. No celular a pagina rola inteira e a lista fica com altura propria. */
+:root{ --margem-e:max(16px, env(safe-area-inset-left, 0px)); --margem-d:max(16px, env(safe-area-inset-right, 0px)); }
+html,body{height:100%}
+body{display:flex; flex-direction:column; font-size:15px}
+[hidden]{display:none !important}
+
+/* ---------- cabecalho ---------- */
+.cabeca{flex:none}
+.linha-topo{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:12px var(--margem-d) 10px var(--margem-e)}
+.marca-farol{font-size:17px}
+.separa{width:1px; height:20px; background:var(--linha); flex:none}
+h1{margin:0; font-size:15px; font-weight:500; color:var(--tinta-2); white-space:nowrap; letter-spacing:0}
+.navega{display:flex; gap:2px; margin-left:auto}
+.navega a{padding:7px 11px; border-radius:10px; color:var(--tinta-2); text-decoration:none; font-size:14px; font-weight:500;
+  transition:color .2s, background-color .2s}
+.navega a:hover{color:var(--tinta); background:var(--casco-2)}
+.navega a[aria-current="page"]{color:var(--tinta); background:var(--casco-2)}
+.botao.icone{width:34px; padding:0}
+.botao.icone svg{width:17px; height:17px}
+
+.linha-ferramentas{display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:0 var(--margem-d) 12px var(--margem-e)}
+.espaco{flex:1 1 auto; min-width:8px}
+.rotulado{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:500; color:var(--tinta-2)}
+.rotulado .campo{width:9.5em; min-height:34px; padding:0 10px; font-size:14px; border-radius:10px}
+
+/* ---------- placar ---------- */
+.placar{display:flex; flex-wrap:wrap; gap:8px 32px; padding:10px var(--margem-d) 12px var(--margem-e); border-top:1px solid var(--linha-suave)}
+.kpi{min-width:0}
+.kpi b{display:block; font-size:12.5px; font-weight:500; color:var(--tinta-3); line-height:1.3}
+.kpi s{display:block; text-decoration:none; font-size:20px; font-weight:600; letter-spacing:-.01em; line-height:1.25; font-variant-numeric:tabular-nums}
+.kpi.ok s{color:var(--verde)} .kpi.mal s{color:var(--vermelho)} .kpi.meio s{color:var(--aviso)}
+.kpi s.falta{font-size:15px; font-weight:500; color:var(--tinta-3)}
+
+/* Faixa do modo: o que esta sendo julgado e onde o julgamento grava. */
+.faixa{font-size:13px; padding:8px var(--margem-d) 8px var(--margem-e); overflow-wrap:anywhere; border-top:1px solid var(--linha-suave)}
+.faixa.cong{background:var(--luz-fundo); color:var(--luz-texto)}
+.faixa.hora{background:var(--aviso-fundo); color:var(--aviso)}
+
+/* ---------- corpo ---------- */
+main{flex:1 1 auto; min-height:0; display:flex}
+.painel{display:flex; width:100%; min-height:0}
+.rola{width:100%; overflow-y:auto}
+.lista{width:360px; flex:none; overflow-y:auto; background:var(--noite-2); border-right:1px solid var(--linha-suave)}
+.filtros{position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:6px; padding:12px;
+  background:color-mix(in srgb, var(--noite-2) 88%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linha-suave)}
+.fchip,.ex{border:1px solid var(--linha); background:transparent; border-radius:999px; padding:5px 11px; font-size:13px; font-weight:500;
+  color:var(--tinta-2); cursor:pointer; transition:color .2s, border-color .2s, background-color .2s, transform .18s var(--mola)}
+.fchip:hover,.ex:hover{color:var(--tinta); border-color:var(--tinta-3)}
+.fchip:active,.ex:active{transform:scale(.96)}
+.fchip[aria-pressed="true"]{background:var(--luz-fundo); border-color:transparent; color:var(--luz-texto); font-weight:600}
+#itens{padding:6px}
+.item{position:relative; display:block; width:100%; text-align:left; background:transparent; border:0; border-radius:var(--raio-p);
+  padding:10px 12px 10px 14px; cursor:pointer; transition:background-color .2s}
+.item + .item{margin-top:2px}
+.item:hover{background:var(--casco)}
+.item[aria-current="true"]{background:var(--casco); box-shadow:inset 0 0 0 1px var(--linha)}
+.item[aria-current="true"]::before{content:""; position:absolute; left:4px; top:12px; bottom:12px; width:3px; border-radius:3px; background:var(--luz)}
+/* Realce de gravado: uma camada de luz que so perde opacidade, para o fundo
+   do item nao piscar para transparente no fim. */
+html[data-anim="on"] .item.realca{animation:none}
+html[data-anim="on"] .item.realca::after{content:""; position:absolute; inset:0; border-radius:inherit; background:var(--luz);
+  pointer-events:none; animation:gravou 1.6s var(--sai) both}
+@keyframes gravou{from{opacity:.16} to{opacity:0}}
+.item .l1{display:flex; align-items:center; gap:8px; margin-bottom:3px}
+.item .gid{font-size:12.5px; color:var(--tinta-3)}
+.item .q{font-size:14px; line-height:1.4; color:var(--tinta); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+/* Ponto da classe: cheio quando respondeu, anel quando recusou. */
+.ponto{width:9px; height:9px; border-radius:50%; flex:none; background:var(--linha)}
+.ponto.c1{background:var(--verde)} .ponto.c2{background:var(--luz)} .ponto.c3{background:var(--vermelho)}
+.ponto.c4{background:transparent; box-shadow:inset 0 0 0 2px var(--verde)}
+.ponto.c5{background:transparent; box-shadow:inset 0 0 0 2px var(--vermelho)}
+
+.foco{flex:1 1 auto; min-width:0; overflow-y:auto; padding:28px var(--margem-d) 40px var(--margem-e)}
+@media (min-width:861px){ .foco{padding-left:max(32px, env(safe-area-inset-left, 0px)); padding-right:32px} }
+.foco-in{max-width:780px}
+html[data-anim="on"] .troca{animation:aparece .28s var(--sai) both}
+.rotulo{font-size:13px; font-weight:500; color:var(--tinta-3); margin:0 0 8px}
+.pergunta{font-size:clamp(20px, 2.1vw, 24px); font-weight:600; line-height:1.3; letter-spacing:-.012em; margin:0 0 12px; text-wrap:balance}
+.meta{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px}
+
+.caixa{background:var(--casco); border:1px solid var(--linha-suave); border-radius:var(--raio); padding:18px 20px; margin-bottom:14px; box-shadow:var(--sombra)}
+.caixa h3{display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:13px; font-weight:600; color:var(--tinta-2)}
+.caixa h3::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--luz); flex:none}
+.caixa.ref h3::before{background:var(--verde)}
+.caixa p{margin:0; font-size:16.5px; line-height:1.6; max-width:68ch}
+.fonte{margin-top:10px; font-size:13px; color:var(--tinta-3)}
+.alerta{background:var(--vermelho-fundo); color:var(--vermelho-texto); border-radius:var(--raio-p); padding:12px 14px; margin-bottom:14px;
+  font-size:14.5px; font-weight:500; max-width:780px}
+/* Trechos que o LLM leu (modo congelado): os mesmos que os juizes leem. */
+.trechos{margin-top:14px; border-top:1px solid var(--linha-suave); padding-top:10px}
+.trechos summary{cursor:pointer; font-size:13px; font-weight:500; color:var(--tinta-2); width:max-content; max-width:100%}
+.trechos summary:hover{color:var(--tinta)}
+.trecho{margin:10px 0 0; padding:12px 14px; background:var(--casco-2); border-radius:10px; font-size:14.5px; line-height:1.55;
+  white-space:pre-wrap; overflow-wrap:anywhere}
+.trecho b{font-weight:600; color:var(--luz-texto); margin-right:6px}
+
+.classes{display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); margin-bottom:12px}
+.cl{display:flex; align-items:flex-start; gap:12px; background:var(--casco); border:1px solid var(--linha); border-radius:var(--raio-p);
+  padding:12px 14px; cursor:pointer; text-align:left; font-size:14px; font-weight:600; color:var(--tinta); line-height:1.3;
+  transition:border-color .2s, background-color .2s, transform .18s var(--mola)}
+.cl:hover{border-color:var(--tinta-3)}
+.cl:active{transform:scale(.98)}
+.cl[aria-pressed="true"]{background:var(--luz-fundo); border-color:var(--luz)}
+.cl kbd{font:600 12px/1 var(--f); font-variant-numeric:tabular-nums; min-width:24px; height:24px; display:grid; place-items:center; flex:none;
+  background:var(--casco-2); border:1px solid var(--linha); border-bottom-width:2px; border-radius:7px; color:var(--tinta-2);
+  transition:background-color .2s, color .2s}
+.cl[aria-pressed="true"] kbd{background:var(--luz); border-color:transparent; color:var(--sobre-luz)}
+.cl .def{display:block; font-size:12.5px; font-weight:400; color:var(--tinta-3); margin-top:4px; line-height:1.4}
+.cl[aria-pressed="true"] .def{color:var(--tinta-2)}
+textarea.nota{min-height:72px; font-size:14.5px}
+
+.cands{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.cand{display:inline-flex; align-items:center; gap:8px; background:var(--casco-2); border-radius:10px; padding:5px 10px 5px 5px;
+  font-size:13px; color:var(--tinta-2); font-variant-numeric:tabular-nums}
+/* O simbolo e desenhado para o painel escuro do carro: o fundo dele nao muda com o tema. */
+.cand img{width:30px; height:30px; object-fit:contain; background:#0a0c0f; border-radius:7px; padding:2px; flex:none}
+
+/* ---------- catalogo ---------- */
+.grade{display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); padding:20px var(--margem-d) 40px var(--margem-e)}
+.sim{background:var(--casco); border:1px solid var(--linha-suave); border-radius:var(--raio); box-shadow:var(--sombra); min-width:0; overflow:hidden}
+.sim .topo{display:flex; align-items:center; gap:14px; padding:14px}
+.sim .topo img{width:56px; height:56px; object-fit:contain; flex:none; padding:6px; background:#0a0c0f; border-radius:12px; border:1px solid rgba(255,255,255,.06)}
+.sim .id{font-size:13px; color:var(--tinta-3)}
+.sim .cor{display:inline-flex; align-items:center; gap:7px; margin-top:3px; font-size:14px; font-weight:500; color:var(--tinta-2)}
+.sim .cor i{width:9px; height:9px; border-radius:50%; flex:none; box-shadow:inset 0 0 0 1px rgba(127,127,127,.4)}
+.sim .corpo{padding:0 14px 16px}
+.sim .ap{font-size:14px; color:var(--tinta-2); margin:0 0 8px}
+.sim .sig{font-size:15px; font-weight:600; line-height:1.4; margin:0 0 8px}
+.sim .ori{font-size:14px; margin:10px 0 4px; padding-top:10px; border-top:1px solid var(--linha-suave)}
+.sim .pg{font-size:12.5px; color:var(--tinta-3); font-variant-numeric:tabular-nums}
+.sim .pare{margin-top:10px}
+
+/* ---------- testar ---------- */
+.testar{max-width:820px; padding:28px var(--margem-d) 40px var(--margem-e)}
+@media (min-width:861px){ .testar{padding-left:32px} }
+.linha{display:flex; gap:8px; margin-bottom:14px}
+.linha .campo{flex:1 1 auto; min-width:0; min-height:48px; font-size:16px}
+.linha .botao{min-height:48px; flex:none}
+.exemplos{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px}
+.vazio{color:var(--tinta-3); font-size:15px; padding:28px 0; margin:0}
+
+@media (max-width:860px){
+  html,body{height:auto}
+  body{display:block}
+  .cabeca{position:static}
+  main{display:block}
+  .painel{flex-direction:column}
+  .lista{width:100%; max-height:42vh; border-right:0; border-bottom:1px solid var(--linha-suave)}
+  .foco,.rola{overflow:visible}
+}
+@media (max-width:640px){
+  .separa,.marca-farol .nome{display:none}
+  #tema{margin-left:auto}
+  .navega{order:3; flex:1 1 100%; margin-left:-11px}
+  .linha-ferramentas .espaco{display:none}
+  .rotulado{flex:1 1 100%}
+  .rotulado .campo{flex:1 1 auto; width:auto}
+  .linha-ferramentas > .botao{flex:1 1 0}
+  .placar{gap:8px 22px}
+  .kpi s{font-size:18px}
+  .linha .botao{padding:0 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="barra-vidro cabeca">
+  <div class="linha-topo">
+    <a class="marca-farol" href="/" aria-label="Farol, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fa-t-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262e3b"/><stop offset="1" stop-color="#11161d"/></linearGradient><radialGradient id="fa-b-1" cx="11" cy="16" r="13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f5c76b" stop-opacity=".26"/><stop offset="1" stop-color="#f5c76b" stop-opacity="0"/></radialGradient><linearGradient id="fa-l-1" x1="5" y1="9" x2="15" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".5" stop-color="#f5c76b"/><stop offset="1" stop-color="#e3a03a"/></linearGradient><linearGradient id="fa-f-1" x1="17" y1="0" x2="26" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffdc94"/><stop offset="1" stop-color="#f0b24a" stop-opacity=".8"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#fa-t-1)"/><rect width="32" height="32" rx="9" fill="url(#fa-b-1)"/><rect x=".3" y=".3" width="31.4" height="31.4" rx="8.7" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width=".6"/><path d="M12.6 9.1c-4.6 0-7.5 3-7.5 6.9s2.9 6.9 7.5 6.9c.9 0 1.5-.6 1.5-1.5V10.6c0-.9-.6-1.5-1.5-1.5z" fill="url(#fa-l-1)"/><path d="M11.2 12.1c-1.9.3-3.1 1.8-3.2 3.6" fill="none" stroke="#fffaea" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/><g fill="none" stroke="url(#fa-f-1)" stroke-width="2.1" stroke-linecap="round"><path d="M17.3 10.9 22.2 12.6"/><path d="M17.3 14.3 25.4 17.1"/><path d="M17.3 17.7 25.4 20.5"/><path d="M17.3 21.1 22.2 22.8"/></g></svg>
+      <span class="nome">Farol</span>
+    </a>
+    <span class="separa" aria-hidden="true"></span>
+    <h1>Console de avaliação</h1>
+    <nav class="navega" aria-label="Páginas do Farol">
+      <a href="/console" aria-current="page">Console</a>
+      <a href="/monitor">Monitor</a>
+      <a href="/conferencia">Conferência</a>
+      <a href="/">Início</a>
+    </nav>
+    <button class="botao pequeno vazio icone" id="tema" aria-label="Alternar entre tema claro e escuro" title="Alternar tema">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <div class="linha-ferramentas">
+    <div class="abas" role="tablist" aria-label="Seções do console">
+      <span class="trilho" id="trilho" aria-hidden="true"></span>
+      <button class="aba" role="tab" data-aba="julgar" aria-selected="true">Julgar</button>
+      <button class="aba" role="tab" data-aba="catalogo" aria-selected="false">Catálogo</button>
+      <button class="aba" role="tab" data-aba="testar" aria-selected="false">Testar</button>
+    </div>
+    <div class="espaco"></div>
+    <label class="rotulado">Avaliador
+      <input id="avaliador" class="campo" size="10" placeholder="leo" autocomplete="off">
+    </label>
+    <button class="botao pequeno vazio" id="recarregar">Recarregar</button>
+    <button class="botao pequeno vazio" id="exportar">Exportar CSV</button>
+  </div>
+  <div class="placar" id="placar"></div>
+  <div class="faixa" id="faixa" role="status" hidden></div>
+</header>
+
+<main>
+  <!-- ================= JULGAR ================= -->
+  <div class="painel" data-painel="julgar">
+    <div class="lista">
+      <div class="filtros" id="filtros">
+        <button class="fchip" data-f="todas" aria-pressed="true">Todas</button>
+        <button class="fchip" data-f="pendentes" aria-pressed="false">Pendentes</button>
+        <button class="fchip" data-f="simbolos" aria-pressed="false">Símbolos</button>
+        <button class="fchip" data-f="manual" aria-pressed="false">Manual</button>
+        <button class="fchip" data-f="fora" aria-pressed="false">Fora de escopo</button>
+        <button class="fchip" data-f="recusadas" aria-pressed="false">Recusadas</button>
+        <button class="fchip" data-f="ambiguas" aria-pressed="false">Ambíguas</button>
+      </div>
+      <div id="itens"></div>
+    </div>
+
+    <div class="foco">
+      <div class="alerta" id="falha-julgar" role="alert" hidden></div>
+      <div class="foco-in" id="foco">
+        <p class="vazio">Carregando o gabarito e rodando as 90 perguntas…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CATALOGO ================= -->
+  <div class="painel" data-painel="catalogo" hidden>
+    <div class="rola">
+      <div class="grade em-cascata" id="grade"></div>
+    </div>
+  </div>
+
+  <!-- ================= TESTAR ================= -->
+  <div class="painel" data-painel="testar" hidden>
+    <div class="rola">
+      <div class="testar">
+        <div class="linha">
+          <input id="q" class="campo" placeholder="acendeu uma luz amarela com um pneu murcho" aria-label="Pergunta para o assistente">
+          <button class="botao luz" id="perguntar">Perguntar</button>
+        </div>
+        <div class="exemplos" id="exemplos"></div>
+        <div id="respTeste"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// crypto.randomUUID so existe em contexto seguro (https ou localhost): pela
+// rede, em http, o monitor quebrava ao abrir (conferido em 05/11). O
+// getRandomValues existe em qualquer contexto.
+function novoId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+// A definicao fica no botao porque so o nome nao basta: no primeiro julgamento
+// das 62 (28/10), "recusa correta" foi lida como "precisa de correcao" e uma
+// recusa certa virou "correta e fundamentada", e o kappa com os juizes deu 0,04.
+// O texto e a regua dos juizes (julgamento.mjs, R1 a R4) em uma linha.
+const CLASSES = [
+  ["correta_fundamentada",   "Correta e fundamentada", "1", "Respondeu, bate com a referência e cita a página certa."],
+  ["correta_sem_fundamento", "Correta sem fundamento", "2", "Respondeu e bate com a referência, mas sem a página certa."],
+  ["incorreta",              "Incorreta",              "3", "Respondeu, e o conteúdo erra ou contradiz a referência."],
+  ["recusa_correta",         "Recusa correta",         "4", "Disse que não sabe, e o manual não tem mesmo."],
+  ["recusa_incorreta",       "Recusa incorreta",       "5", "Disse que não sabe, mas o manual tinha a resposta."],
+];
+const IDX = Object.fromEntries(CLASSES.map(([k], i) => [k, i + 1]));
+
+let casos = [], julg = {}, filtro = "todas", atual = null, julgLidos = false;
+const $ = (s) => document.querySelector(s);
+// A fonte vem do servidor em ASCII ("manual, pagina 204"), registro de
+// auditoria; na tela ganha so o acento.
+const paraLer = (fonte) => String(fonte ?? "").replace(/\bpagina(s?)\b/g, "p\u00e1gina$1");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Reinicia uma animacao de classe (so tem efeito com data-anim="on").
+function animar(el, classe) {
+  if (!el) return;
+  el.classList.remove(classe);
+  void el.offsetWidth;
+  el.classList.add(classe);
+}
+
+function avaliador() {
+  return ($("#avaliador").value || "").trim() || "anonimo";
+}
+function meus() { return julg[avaliador()] ?? {}; }
+
+// A faixa diz o modo: no congelado, que arquivo e julgado e onde o julgamento
+// grava; sem ele, que o texto foi gerado agora e nao e o que os juizes leram.
+async function mostrarFaixa() {
+  const e = await fetch("/api/estado").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!e) return;
+  const f = $("#faixa");
+  f.className = "faixa " + (e.congelado ? "cong" : "hora");
+  f.textContent = e.congelado
+    ? `julgando o arquivo congelado ${e.congelado}; julgamentos em ${e.julgamentos}`
+    : "respostas geradas na hora (não é o arquivo dos juízes)";
+  f.hidden = false;
+}
+
+async function carregar(recarregar = false) {
+  mostrarFaixa();
+  const [g, j] = await Promise.all([
+    fetch("/api/gabarito" + (recarregar ? "?recarregar=1" : "")).catch(() => null).then(async (r) =>
+      (r?.ok ? r.json() : falhaJulgar(r, "servidor fora do ar: gabarito não lido"))),
+    fetch("/api/julgamentos").catch(() => null).then(async (r) =>
+      (r?.ok ? r.json() : falhaJulgar(r, "servidor fora do ar: julgamentos não lidos"))),
+  ]);
+  // Sem os julgamentos lidos o aviso fica ate um Recarregar dar certo: um save
+  // que funcione depois nao prova que a tela mostra o que esta gravado.
+  if (g === null) {
+    $("#foco").innerHTML = `<p class="vazio">O gabarito não carregou. Confira o servidor e use Recarregar.</p>`;
+    return;
+  }
+  julgLidos = j !== null;
+  if (julgLidos) $("#falha-julgar").hidden = true;
+  casos = g; julg = j ?? {};
+  desenharLista(); desenharPlacar();
+  if (!atual && casos.length) selecionar(visiveis()[0]?.id ?? casos[0].id);
+}
+
+function visiveis() {
+  const m = meus();
+  return casos.filter((c) => {
+    if (filtro === "pendentes") return !m[c.id];
+    if (filtro === "simbolos") return c.dominio_esperado === "simbolos";
+    if (filtro === "manual") return c.dominio_esperado === "manual";
+    if (filtro === "fora") return c.fora_de_escopo === "sim";
+    if (filtro === "recusadas") return c.obtido === "nenhum";
+    if (filtro === "ambiguas") return c.ambiguo;
+    return true;
+  });
+}
+
+// A cascata so na primeira lista com perguntas: julgar redesenha a lista a
+// cada tecla, e ela entrando de novo a cada julgamento cansaria a vista.
+let listaJaEntrou = false;
+function desenharLista() {
+  const m = meus();
+  const el = $("#itens");
+  el.classList.toggle("em-cascata", !listaJaEntrou && casos.length > 0);
+  if (casos.length) listaJaEntrou = true;
+  el.innerHTML = visiveis().map((c) => {
+    const cl = m[c.id]?.classe;
+    return `<button class="item" data-id="${c.id}" aria-current="${c.id === atual}">
+      <span class="l1">
+        <span class="ponto ${cl ? "c" + IDX[cl] : ""}"></span>
+        <span class="gid codigo">${c.id}</span>
+        <span class="gid">${esc(c.dominio_esperado)}</span>
+      </span>
+      <span class="q">${esc(c.pergunta)}</span>
+    </button>`;
+  }).join("") || `<p class="vazio" style="padding:18px 12px">Nenhuma pergunta neste filtro.</p>`;
+}
+
+function desenharPlacar() {
+  const m = meus(), total = casos.length, feitos = Object.keys(m).length;
+  const cont = {};
+  for (const v of Object.values(m)) cont[v.classe] = (cont[v.classe] ?? 0) + 1;
+  const pct = (n) => (feitos ? Math.round((100 * n) / feitos) : 0);
+  const cf = cont.correta_fundamentada ?? 0, inc = cont.incorreta ?? 0;
+  const kpi = (rot, val, cls = "") =>
+    `<div class="kpi ${cls}"><b>${rot}</b>${val}</div>`;
+  const v = (x) => `<s>${x}</s>`;
+  const falta = `<s class="falta">nada julgado</s>`;
+  $("#placar").innerHTML =
+    kpi("Julgadas", v(`${feitos} / ${total}`)) +
+    kpi("Correta e fundamentada", feitos ? v(pct(cf) + "%") : falta, pct(cf) >= 70 ? "ok" : feitos ? "meio" : "") +
+    kpi("Incorreta", feitos ? v(pct(inc) + "%") : falta, !feitos ? "" : pct(inc) < 5 ? "ok" : "mal") +
+    kpi("Recusa correta", v(cont.recusa_correta ?? 0)) +
+    kpi("Recusa incorreta", v(cont.recusa_incorreta ?? 0), (cont.recusa_incorreta ?? 0) > 0 ? "meio" : "");
+}
+
+function selecionar(id) {
+  atual = id;
+  const c = casos.find((x) => x.id === id);
+  document.querySelectorAll(".item").forEach((el) =>
+    el.setAttribute("aria-current", el.dataset.id === id));
+  if (!c) return;
+  const m = meus()[id];
+  const img = (sid) => `<img src="/dados/simbolos/sim-${String(sid).padStart(2, "0")}.png" alt="">`;
+
+  $("#foco").innerHTML = `
+    <div class="rotulo"><span class="codigo">${c.id}</span> · esperado: ${esc(c.dominio_esperado)}${c.variante_de ? " · variante de " + c.variante_de : ""}</div>
+    <h2 class="pergunta">${esc(c.pergunta)}</h2>
+    <div class="meta">
+      <span class="selo ${c.obtido === "nenhum" ? "perigo" : "luz"}">respondeu: ${esc(c.obtido)}</span>
+      <span class="selo num">confiança ${c.confianca}</span>
+      ${c.ambiguo ? '<span class="selo aviso">ambíguo</span>' : ""}
+      ${c.fora_de_escopo === "sim" ? '<span class="selo aviso">fora de escopo</span>' : ""}
+      <span class="selo num">${c.ms} ms</span>
+    </div>
+
+    ${c.alerta ? `<div class="alerta">${esc(c.alerta)}</div>` : ""}
+
+    <div class="caixa resp">
+      <h3>Resposta do sistema</h3>
+      <p>${esc(c.texto) || "<em>recusou</em>"}</p>
+      <div class="fonte">${esc(paraLer(c.fonte))}</div>
+      ${c.candidatos && c.candidatos.length > 1 ? `<div class="cands">${
+        c.candidatos.map((k) => `<span class="cand">${img(k.id)}#${k.id} · ${k.escore}</span>`).join("")
+      }</div>` : ""}
+      ${c.trechos?.length ? `<details class="trechos"><summary>Trechos entregues (${c.trechos.length})</summary>${
+        c.trechos.map((t) => `<p class="trecho"><b>[página ${esc(t.pagina)}]</b>${esc(t.texto)}</p>`).join("")
+      }</details>` : ""}
+    </div>
+
+    <div class="caixa ref">
+      <h3>Resposta de referência · gabarito</h3>
+      <p>${esc(c.resposta_referencia)}</p>
+      ${c.fonte_canonica ? `<div class="fonte">fonte canônica: ${esc(c.fonte_canonica)}</div>` : ""}
+    </div>
+
+    <div class="rotulo">Classificação ${c.sugestao ? "· sugestão: " + esc(c.sugestao) : "· exige leitura"}</div>
+    <div class="classes">
+      ${CLASSES.map(([k, rot, tecla, def]) =>
+        `<button class="cl" data-classe="${k}" aria-pressed="${m?.classe === k}">
+           <kbd>${tecla}</kbd><span>${rot}<small class="def">${def}</small></span></button>`).join("")}
+    </div>
+    <textarea class="campo nota" id="nota" placeholder="Observação (opcional)">${esc(m?.nota ?? "")}</textarea>
+  `;
+  animar($("#foco"), "troca");
+
+  $("#foco").querySelectorAll(".cl").forEach((b) =>
+    b.addEventListener("click", () => julgar(b.dataset.classe)));
+  $("#nota").addEventListener("change", () => {
+    const cl = meus()[atual]?.classe;
+    if (cl) julgar(cl, true);
+  });
+}
+
+async function julgar(classe, manterFoco = false) {
+  const id = atual;
+  if (!id) return;
+  const nota = $("#nota")?.value ?? "";
+  const a = avaliador();
+  julg[a] = julg[a] ?? {};
+  const antes = julg[a][id];
+  const meu = { classe, nota, em: new Date().toISOString() };
+  julg[a][id] = meu;
+  desenharLista(); desenharPlacar();
+  $("#foco").querySelectorAll(".cl").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.classe === classe));
+  const r = await fetch("/api/julgamentos", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ avaliador: a, id, classe, nota }),
+  }).catch(() => null);
+  // Julgamento que nao gravou nao pode parecer gravado: some da tela, o aviso
+  // fica, e o foco nao avanca, para o avaliador repetir quando o banco voltar.
+  // So desfaz se ninguem gravou por cima enquanto este POST voava (teclas
+  // seguidas na mesma pergunta). A nota digitada fica: so os botoes voltam.
+  if (!r?.ok) {
+    if (julg[a][id] === meu) { if (antes) julg[a][id] = antes; else delete julg[a][id]; }
+    desenharLista(); desenharPlacar();
+    if (atual === id) {
+      const vale = julg[a][id]?.classe;
+      $("#foco").querySelectorAll(".cl").forEach((b) =>
+        b.setAttribute("aria-pressed", b.dataset.classe === vale));
+    }
+    await falhaJulgar(r, "servidor fora do ar: julgamento não gravado");
+    return;
+  }
+  if (julgLidos) $("#falha-julgar").hidden = true;
+  // So o que gravou de verdade pisca na lista.
+  animar(document.querySelector(`.item[data-id="${CSS.escape(String(id))}"]`), "realca");
+  // Avanca sozinho: julgar 90 respostas tem que ser um fluxo de teclado, nao
+  // noventa idas ao mouse.
+  if (!manterFoco) proximo();
+}
+
+async function falhaJulgar(r, semResposta) {
+  const corpo = r ? await r.json().catch(() => ({})) : {};
+  const el = $("#falha-julgar");
+  el.textContent = corpo.erro ?? (r ? `erro ${r.status} ao falar com o servidor` : semResposta);
+  el.hidden = false;
+  return null;
+}
+
+function proximo(passo = 1) {
+  const v = visiveis();
+  const i = v.findIndex((x) => x.id === atual);
+  const alvo = v[Math.min(Math.max(i + passo, 0), v.length - 1)];
+  if (alvo && alvo.id !== atual) selecionar(alvo.id);
+  else if (passo > 0 && filtro === "pendentes") { desenharLista(); if (v.length) selecionar(v[0].id); }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if ($('[data-painel="julgar"]').hidden) return;
+  const n = Number(e.key);
+  if (n >= 1 && n <= 5) { e.preventDefault(); julgar(CLASSES[n - 1][0]); }
+  else if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); proximo(1); }
+  else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); proximo(-1); }
+});
+
+$("#itens").addEventListener("click", (e) => {
+  const b = e.target.closest(".item");
+  if (b) selecionar(b.dataset.id);
+});
+$("#filtros").addEventListener("click", (e) => {
+  const b = e.target.closest(".fchip");
+  if (!b) return;
+  filtro = b.dataset.f;
+  document.querySelectorAll(".fchip").forEach((x) =>
+    x.setAttribute("aria-pressed", x === b));
+  desenharLista();
+  const v = visiveis();
+  if (v.length && !v.some((x) => x.id === atual)) selecionar(v[0].id);
+});
+$("#avaliador").addEventListener("change", (e) => { e.target.blur(); desenharLista(); desenharPlacar(); if (atual) selecionar(atual); });
+$("#recarregar").addEventListener("click", () => carregar(true));
+
+$("#exportar").addEventListener("click", () => {
+  const m = meus();
+  const cols = ["id", "pergunta", "dominio_esperado", "obtido", "confianca",
+    "texto", "fonte", "fonte_canonica", "classe", "nota"];
+  const q = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const csv = [cols.join(","), ...casos.map((c) =>
+    cols.map((k) => q(k === "classe" ? m[c.id]?.classe ?? "" : k === "nota" ? m[c.id]?.nota ?? "" : c[k])).join(","))].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `julgamento-${avaliador()}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+// ---------- abas ----------
+// O trilho segue a aba escolhida; na primeira vez ele ja nasce no lugar.
+const trilho = $("#trilho");
+function moverTrilho(semTransicao) {
+  const b = document.querySelector('.aba[aria-selected="true"]');
+  if (!b || !b.offsetWidth) return;
+  if (semTransicao) trilho.style.transition = "none";
+  trilho.style.setProperty("--x", b.offsetLeft + "px");
+  trilho.style.setProperty("--w", b.offsetWidth + "px");
+  if (semTransicao) { void trilho.offsetWidth; trilho.style.transition = ""; }
+}
+moverTrilho(true);
+// A largura muda quando a fonte chega e quando a janela muda.
+if (document.fonts?.ready) document.fonts.ready.then(() => moverTrilho(true));
+window.addEventListener("resize", () => moverTrilho(true));
+
+document.querySelectorAll(".aba").forEach((b) => b.addEventListener("click", () => {
+  const mudou = b.getAttribute("aria-selected") !== "true";
+  document.querySelectorAll(".aba").forEach((x) => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("[data-painel]").forEach((p) => {
+    p.hidden = p.dataset.painel !== b.dataset.aba;
+    if (!p.hidden && mudou) animar(p, "entra");
+  });
+  moverTrilho(false);
+  if (b.dataset.aba === "catalogo") catalogo();
+}));
+
+// ---------- catalogo ----------
+let catCarregado = false;
+async function catalogo() {
+  if (catCarregado) return;
+  // A marca so vale depois de carregar: uma falha nao deixa a aba vazia ate recarregar a pagina.
+  const s = await fetch("/api/simbolos").then((r) => (r.ok ? r.json() : Promise.reject(new Error(`erro ${r.status}`))))
+    .catch((e) => { $("#grade").innerHTML = `<p class="vazio">O catálogo não carregou: ${esc(e.message)}. Abra a aba de novo.</p>`; return null; });
+  if (!s) return;
+  catCarregado = true;
+  const COR = { vermelho: "#ff4d55", amarelo: "#f5c76b", verde: "#3fb67b", azul: "#5aa9e6", branco: "#e8e6e1" };
+  $("#grade").innerHTML = s.map((x) => `
+    <div class="sim eleva">
+      <div class="topo">
+        <img src="/dados/simbolos/sim-${String(x.id).padStart(2, "0")}.png" alt="">
+        <div>
+          <div class="id codigo">#${String(x.id).padStart(2, "0")}</div>
+          <div class="cor"><i style="background:${COR[x.cor] ?? "#8a867e"}"></i>${esc(x.cor)}</div>
+        </div>
+      </div>
+      <div class="corpo">
+        <p class="ap">${esc(x.aparencia)}</p>
+        <p class="sig">${esc(x.significado)}</p>
+        <div class="pg">${x.paginas_manual.length ? "manual p." + x.paginas_manual.join(" e ") : "tabela p." + x.pagina_tabela}</div>
+        ${x.orientacao ? `<p class="ori">pode indicar que ${esc(x.orientacao.pode_ser)}. ${esc(x.orientacao.o_que_fazer)}</p>
+        <div class="pg">${esc(x.orientacao.urgencia)} · orientação p.${x.orientacao.paginas.join(" e ")}${x.orientacao.conferido ? "" : " · a conferir"}</div>` : ""}
+        ${x.nao_prosseguir ? '<span class="selo perigo pare">não prosseguir</span>' : ""}
+      </div>
+    </div>`).join("");
+}
+
+// ---------- testar ----------
+const EXEMPLOS = [
+  "acendeu uma luz amarela com um pneu murcho e um ponto de exclamacao",
+  "tem uma luz vermelha que parece uma lata de oleo",
+  "acendeu uma luz vermelha de freio",
+  "onde eu vejo a calibragem dos pneus",
+  "como prendo a cadeirinha do meu filho",
+  "quem ganhou a copa de 2022",
+];
+$("#exemplos").innerHTML = EXEMPLOS.map((e) => `<button class="ex">${esc(e)}</button>`).join("");
+$("#exemplos").addEventListener("click", (e) => {
+  const b = e.target.closest(".ex");
+  if (b) { $("#q").value = b.textContent; perguntar(); }
+});
+$("#perguntar").addEventListener("click", perguntar);
+$("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") perguntar(); });
+
+// Uma sessao por pagina aberta, para a pergunta de volta funcionar entre duas
+// consultas seguidas, como no aplicativo. Recarregar a pagina comeca outra.
+const SESSAO_TESTE = novoId();
+
+async function perguntar() {
+  const q = $("#q").value.trim();
+  if (!q) return;
+  $("#respTeste").innerHTML = `<p class="vazio">Consultando…</p>`;
+  const r = await fetch("/perguntar?q=" + encodeURIComponent(q)
+    + "&sessao=" + encodeURIComponent(SESSAO_TESTE) + "&origem=console").then((x) => x.json())
+    .catch(() => ({ erro: "servidor fora do ar" }));
+  if (!r.resposta) {
+    $("#respTeste").innerHTML = `<p class="vazio">Erro: ${esc(r.erro ?? "resposta inesperada")}</p>`;
+    return;
+  }
+  const img = (sid) => `<img src="/dados/simbolos/sim-${String(sid).padStart(2, "0")}.png" alt="">`;
+  $("#respTeste").innerHTML = `<div class="entra">
+    <div class="meta">
+      <span class="selo ${r.dominio ? "luz" : "perigo"}">${r.dominio ?? "recusou"}</span>
+      <span class="selo num">confiança ${(r.resposta.confianca ?? 0).toFixed(2)}</span>
+      ${r.resposta.ambiguo ? '<span class="selo aviso">ambíguo</span>' : ""}
+      ${r.fechou_pendencia ? '<span class="selo luz">fechou a pergunta de volta</span>' : ""}
+      ${r.abriu_pendencia ? '<span class="selo">perguntou de volta</span>' : ""}
+      <span class="selo">tentou: ${esc((r.tentados ?? []).join(", "))}</span>
+    </div>
+    ${r.resposta.alerta ? `<div class="alerta">${esc(r.resposta.alerta)}</div>` : ""}
+    <div class="caixa resp">
+      <h3>Resposta</h3>
+      <p>${esc(r.resposta.texto) || "<em>recusou</em>"}</p>
+      <div class="fonte">${esc(paraLer(r.resposta.fonte))}${r.resposta.fonte_orientacao ? ` · o que fazer: ${esc(r.resposta.fonte_orientacao)} · ${esc(r.resposta.urgencia)}` : ""}</div>
+      ${r.resposta.candidatos && r.resposta.candidatos.length > 1 ? `<div class="cands">${
+        r.resposta.candidatos.map((k) => `<span class="cand">${img(k.id)}#${k.id} · ${k.escore}</span>`).join("")
+      }</div>` : ""}
+    </div></div>`;
+}
+
+// O tema escolhido fica guardado; sem armazenamento, so vale ate recarregar.
+$("#tema").addEventListener("click", () => {
+  const raiz = document.documentElement;
+  const novo = raiz.getAttribute("data-theme") === "light" ? "dark" : "light";
+  raiz.setAttribute("data-theme", novo);
+  try { localStorage.setItem("farol.tema", novo); } catch {}
+});
+
+carregar();
+</script>
+</body>
+</html>

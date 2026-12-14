@@ -1,0 +1,20 @@
+Ruido de cabine para o corpus de ASR (plano 2026-11-04-ruido-de-cabine).
+
+Fonte: DEMAND, Diverse Environments Multichannel Acoustic Noise Database.
+J. Thiemann, N. Ito, E. Vincent. "The Diverse Environments Multi-channel
+Acoustic Noise Database (DEMAND): A database of multichannel environmental
+noise recordings". 21st International Congress on Acoustics, Montreal, 2013.
+Zenodo: https://zenodo.org/records/1227121 (doi 10.5281/zenodo.1227121)
+
+Licenca: a API do Zenodo lista cc-by-4.0 (conferido em 04/11/2026); a
+descricao do registro diz Creative Commons Attribution-ShareAlike 3.0. As
+duas pedem atribuicao, que e esta. O audio nao e redistribuido no repositorio.
+
+Categoria usada: TCAR, interior de carro de passeio particular, gravado em
+Rennes (Franca) entre 05/2012 e 02/2013, arranjo de 16 microfones no banco do
+passageiro na altura do peito (DEMAND.pdf). Usa-se so o canal 1 (ch01.wav).
+Nao e o Polo, nem a cabine dele.
+
+Arquivos baixados em 04/11/2026, MD5 conferido contra o Zenodo:
+  TCAR_16k.zip  4d930012796bd298932245a26189f973
+  DEMAND.pdf    a513afe131e08cdacf7c1854b174d5ab

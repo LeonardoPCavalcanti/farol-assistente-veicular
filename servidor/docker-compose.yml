@@ -1,0 +1,26 @@
+# Banco das conversas. Rode de dentro de servidor/: o Compose le o .env desta
+# pasta sozinho, e e de la que vem BANCO_SENHA (o .env nao vai para o git).
+#   docker compose up -d
+#   docker compose ps          # espere "healthy"
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: assistente
+      POSTGRES_USER: assistente
+      POSTGRES_PASSWORD: ${BANCO_SENHA:?defina BANCO_SENHA no servidor/.env}
+    # So em localhost: o banco guarda as falas dos participantes e nao tem
+    # motivo para aceitar conexao de fora da maquina. BANCO_PORTA existe para
+    # quando a 5432 ja estiver ocupada por outro Postgres.
+    ports:
+      - "127.0.0.1:${BANCO_PORTA:-5432}:5432"
+    volumes:
+      - dados_banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U assistente -d assistente"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  dados_banco:

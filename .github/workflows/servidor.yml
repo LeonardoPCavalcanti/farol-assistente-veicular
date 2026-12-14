@@ -1,0 +1,30 @@
+name: servidor
+
+on:
+  push:
+    branches: [main]
+    paths: ["servidor/**", ".github/workflows/servidor.yml"]
+  pull_request:
+    paths: ["servidor/**", ".github/workflows/servidor.yml"]
+
+concurrency:
+  group: servidor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: servidor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: servidor/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      # Os testes de banco pulam sem Postgres; o resto roda igual a maquina local.
+      - run: npm test

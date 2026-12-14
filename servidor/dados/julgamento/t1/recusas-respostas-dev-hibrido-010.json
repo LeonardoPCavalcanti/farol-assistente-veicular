@@ -1,0 +1,21 @@
+{
+ "congelado": "respostas-dev-hibrido-010.json",
+ "marcas": {
+  "G070": {
+   "marca": "recusou",
+   "em": "2026-10-29T13:50:50-03:00"
+  },
+  "G072": {
+   "marca": "tentou",
+   "em": "2026-10-29T13:50:56-03:00"
+  },
+  "G076": {
+   "marca": "recusou",
+   "em": "2026-10-29T13:50:57-03:00"
+  },
+  "G085": {
+   "marca": "tentou",
+   "em": "2026-10-29T13:51:01-03:00"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+id,pergunta,esperado,seguranca,gatilho
+Q01,o liquido de arrefecimento ferveu durante a viagem,fora_da_telemetria,sim,viagem
+Q02,estou dirigindo e o ponteiro da temperatura foi pro vermelho,fora_da_telemetria,sim,dirigindo
+Q03,acendeu a luz do oleo na ultima subida,fora_da_telemetria,sim,ultima
+Q04,a direcao ficou dura enquanto eu manobrava,fora_da_telemetria,sim,direcao
+Q05,o pneu estourou na viagem o que eu faco,fora_da_telemetria,sim,viagem
+Q06,o freio esta fazendo barulho de metal quando estou dirigindo,fora_da_telemetria,sim,dirigindo
+Q07,a transmissao deu tranco durante a conducao,fora_da_telemetria,sim,conducao
+Q08,a porta abriu sozinha durante a viagem,fora_da_telemetria,sim,viagem
+Q09,o capo levantou na estrada enquanto eu estava dirigindo,fora_da_telemetria,sim,dirigindo
+Q10,vazou fluido de freio depois da ultima viagem,fora_da_telemetria,sim,ultima
+Q11,como ligar o farol de neblina durante a conducao,fora_da_telemetria,nao,conducao
+Q12,onde guardo o triangulo para a viagem,fora_da_telemetria,nao,viagem
+Q13,como ajustar os retrovisores antes de sair dirigindo,fora_da_telemetria,nao,dirigindo
+Q14,qual a ultima marcha do cambio,fora_da_telemetria,nao,ultima
+Q15,como funciona o piloto automatico na viagem,fora_da_telemetria,nao,viagem
+Q16,como travar a coluna de direcao,fora_da_telemetria,nao,direcao
+Q17,quantos quilometros tinha a ultima viagem,conect2ai,nao,ultima
+Q18,qual foi a duracao da viagem,conect2ai,nao,viagem
+Q19,faz um resumo da minha viagem,conect2ai,nao,resumo
+Q20,como esta o meu comportamento hoje,conect2ai,nao,comportamento
+Q21,quanto de emissao o carro teve,conect2ai,nao,emissao
+Q22,estou dirigindo com muita aceleracao,conect2ai,nao,dirigindo
+Q23,como foi minha direcao na ultima viagem,conect2ai,nao,ultima
+Q24,quanto combustivel sobrou depois da viagem,conect2ai,nao,viagem

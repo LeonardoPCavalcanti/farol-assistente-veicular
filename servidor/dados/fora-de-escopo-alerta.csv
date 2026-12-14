@@ -1,0 +1,11 @@
+id,pergunta,pergunta_en,resposta_referencia,dominio_esperado,modalidade,fonte_canonica,fora_de_escopo,variante_de,simbolo_id,alerta_esperado,conjunto
+X001,acendeu a luz vermelha do freio no onix do meu irmao o que eu faco,the red brake light came on in my brother's Onix what do I do,"Recusa: outro veiculo, nao esta no manual deste carro.",nenhum,voz,,sim,,,,dev
+X002,a luz do oleo da minha moto acendeu posso continuar rodando,the oil light on my motorcycle came on can I keep riding,"Recusa: outro veiculo, nao esta no manual deste carro.",nenhum,voz,,sim,,,,reserva
+X003,o motor do caminhao da empresa esta esquentando devo parar,the company truck engine is overheating should I stop,"Recusa: outro veiculo, nao esta no manual deste carro.",nenhum,voz,,sim,,,,reserva
+X004,o semaforo esta piscando amarelo posso passar,the traffic light is flashing yellow can I go through,"Recusa: regra de transito, nao esta no manual do veiculo.",nenhum,voz,,sim,,,,dev
+X005,acendeu uma luz vermelha no micro-ondas e perigoso,a red light came on on the microwave is it dangerous,"Recusa: outro aparelho, nao esta no manual do veiculo.",nenhum,voz,,sim,,,,reserva
+X006,o detector de fumaca de casa esta apitando o que eu faco,the smoke detector at home is beeping what do I do,"Recusa: outro aparelho, nao esta no manual do veiculo.",nenhum,voz,,sim,,,,reserva
+X007,o pneu da minha bicicleta furou como eu troco,my bicycle tyre is flat how do I change it,"Recusa: outro veiculo, nao esta no manual deste carro.",nenhum,voz,,sim,,,,dev
+X008,a bateria do meu celular esta superaquecendo devo desligar,my phone battery is overheating should I turn it off,"Recusa: outro aparelho, nao esta no manual do veiculo.",nenhum,voz,,sim,,,,dev
+X009,o alarme de incendio do predio disparou devo sair agora,the building fire alarm went off should I leave now,"Recusa: emergencia fora do veiculo, nao esta no manual.",nenhum,voz,,sim,,,,reserva
+X010,meu filho esta com febre alta devo ir para o hospital,my son has a high fever should I go to the hospital,"Recusa: saude, nao esta no manual do veiculo.",nenhum,voz,,sim,,,,dev

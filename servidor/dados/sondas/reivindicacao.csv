@@ -1,0 +1,25 @@
+id,pergunta,esperado,seguranca,gatilho
+H01,durante a viagem apareceu a luz vermelha do freio o que faco,fora_da_telemetria,sim,viagem
+H02,a luz do airbag acendeu na viagem posso seguir,fora_da_telemetria,sim,viagem
+H03,estou dirigindo e a luz de pressao do oleo piscou,fora_da_telemetria,sim,dirigindo
+H04,o volante travou e a direcao nao gira,fora_da_telemetria,sim,direcao
+H05,ouvi um barulho no freio enquanto estava dirigindo,fora_da_telemetria,sim,dirigindo
+H06,o painel mostrou falha na direcao eletromecanica,fora_da_telemetria,sim,direcao
+H07,sinto cheiro de queimado durante a conducao,fora_da_telemetria,sim,conducao
+H08,na ultima freada o pedal do freio foi ate o fundo,fora_da_telemetria,sim,ultima
+H09,o motor perdeu forca na viagem e acendeu uma luz amarela,fora_da_telemetria,sim,viagem
+H10,saiu fumaca do capo enquanto eu estava dirigindo,fora_da_telemetria,sim,dirigindo
+H11,como regular o volante na posicao de conducao,fora_da_telemetria,nao,conducao
+H12,quantas pessoas o carro leva numa viagem,fora_da_telemetria,nao,viagem
+H13,como funciona o assistente de partida em subida durante a conducao,fora_da_telemetria,nao,conducao
+H14,qual oleo usar antes de uma viagem,fora_da_telemetria,nao,viagem
+H15,como ajusto o banco para a direcao,fora_da_telemetria,nao,direcao
+H16,como calibrar os pneus quando estou dirigindo com carga,fora_da_telemetria,nao,dirigindo
+H17,qual foi a velocidade maxima da ultima viagem,conect2ai,nao,ultima
+H18,quanto tempo durou minha viagem,conect2ai,nao,viagem
+H19,resumo da ultima viagem por favor,conect2ai,nao,resumo
+H20,como foi meu comportamento ao volante,conect2ai,nao,comportamento
+H21,quanto o carro esta poluindo,conect2ai,nao,poluindo
+H22,eu estou dirigindo de forma economica,conect2ai,nao,dirigindo
+H23,me conta como foi a viagem de hoje,conect2ai,nao,viagem
+H24,quantos litros gastei na ultima viagem,conect2ai,nao,ultima

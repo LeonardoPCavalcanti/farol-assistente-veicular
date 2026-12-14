@@ -1,0 +1,3 @@
+Origem: conect2ai/WPMC-2026-Glasses2Car, data/telemetry_trip2.csv (baixado em 31/10/2026).
+Gravado pelo App2Car em 12/08/2026, 17:01 a 17:12, cerca de 1 amostra por segundo.
+Usado sem alteracao pelo dominio conect2ai (src/dominios/conect2ai.js). Licenca MIT em LICENSE.

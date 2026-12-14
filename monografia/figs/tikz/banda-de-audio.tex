@@ -1,0 +1,23 @@
+% Figura: o que cabe num sinal amostrado a 8 kHz, comparado com a banda larga veicular.
+\begin{tikzpicture}[x=17mm, y=1.6mm]
+% eixo de frequencia, 0 a 8 kHz
+\draw[cinza] (0,0) -- (8.3,0);
+\foreach \f in {0,1,...,8} {
+  \draw[cinza] (\f,0) -- (\f,-1);
+  \node[below, font=\scriptsize] at (\f,-1) {\f};
+}
+\node[font=\small, anchor=north] at (4.15,-4.5) {Frequência (kHz)};
+% banda representavel a 8 kHz
+\fill[farolclaro] (0,1.5) rectangle (4,9.5);
+\draw[farol, thick] (0,1.5) rectangle (4,9.5);
+\node[font=\small, align=center] at (2,5.5) {Conteúdo representável\\com amostragem a 8 kHz};
+% banda larga veicular
+\fill[cinzaclaro] (0.05,12) rectangle (7,20);
+\draw[cinza, thick] (0.05,12) rectangle (7,20);
+\node[font=\small, align=center] at (2,16) {Banda larga em veículos\\(50 a 7.000 Hz)};
+\fill[pattern=north east lines, pattern color=alerta!60] (4,12) rectangle (7,20);
+\node[font=\scriptsize, align=center, fill=white, inner sep=2pt] at (5.5,16) {faixa perdida\\no canal dos óculos};
+% limite de Nyquist
+\draw[alerta, thick, dashed] (4,-0.5) -- (4,23);
+\node[font=\scriptsize, text=alerta, anchor=south] at (4,23) {limite de Nyquist: metade da taxa de amostragem, 4 kHz};
+\end{tikzpicture}

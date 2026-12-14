@@ -1,0 +1,41 @@
+id,pergunta,esperado,pagina_da_secao
+S01,o que mostra o painel de instrumentos,manual,15
+S02,para que serve o instrumento combinado,manual,15
+S03,como mexo no radio do carro,manual,29
+S04,o que aparece na tela do radio,manual,29
+S05,como ajusto o banco do motorista,manual,35
+S06,como regulo a altura do banco,manual,35
+S07,como travo as portas por dentro,manual,73
+S08,a porta nao abre por dentro o que eu faco,manual,73
+S09,como abro o porta-malas,manual,75
+S10,como fecho a tampa traseira,manual,75
+S11,como abro o vidro eletrico,manual,77
+S12,o vidro fecha sozinho,manual,77
+S13,como ajusto o encosto de cabeca,manual,84
+S14,como tiro o apoio de cabeca,manual,84
+S15,tem alguma dica para dirigir economizando,manual,103
+S16,posso dirigir em estrada alagada,manual,103
+S17,onde tem porta-objetos no carro,manual,138
+S18,onde guardo meus oculos,manual,138
+S19,onde fica o acendedor de cigarro,manual,141
+S20,posso ligar um carregador no acendedor,manual,141
+S21,como amarro a bagagem no porta-malas,manual,145
+S22,quanto peso posso levar no porta-malas,manual,145
+S23,posso colocar bagageiro no teto,manual,149
+S24,quanto peso o teto aguenta,manual,149
+S25,posso puxar um reboque com o polo,manual,151
+S26,como engato um reboque,manual,151
+S27,como troco a lampada do farol,manual,165
+S28,queimou uma lampada o que eu faco,manual,165
+S29,como troco a roda,manual,219
+S30,onde coloco o macaco para levantar o carro,manual,219
+S31,vou deixar o carro parado muito tempo o que fazer,manual,233
+S32,como guardo o carro por meses,manual,233
+S33,qual o preco da gasolina hoje,nenhum,
+S34,como chego no aeroporto,nenhum,
+S35,qual a previsao do tempo para amanha,nenhum,
+S36,quem e o presidente do brasil,nenhum,
+S37,toca uma musica para mim,nenhum,
+S38,quanto custa a revisao do carro,nenhum,
+S39,qual o melhor carro do mundo,nenhum,
+S40,liga para a minha mae,nenhum,

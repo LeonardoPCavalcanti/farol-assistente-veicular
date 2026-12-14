@@ -1,0 +1,81 @@
+id,pergunta,esperado,grupo
+D01,o painel avisa que o oleo esta baixo,simbolos,aviso-sem-luz
+D02,o painel diz para verificar o motor,simbolos,aviso-sem-luz
+D03,apareceu uma mensagem de bateria fraca,simbolos,aviso-sem-luz
+D04,o carro esta acusando falha no airbag,simbolos,aviso-sem-luz
+D05,o painel indica que o cinto do passageiro esta solto,simbolos,aviso-sem-luz
+D06,deu um aviso de pressao do oleo,simbolos,aviso-sem-luz
+D07,o ponteiro do combustivel esta na reserva,simbolos,aviso-sem-luz
+D08,o painel acusou problema na direcao,simbolos,aviso-sem-luz
+D09,surgiu um aviso de temperatura alta,simbolos,aviso-sem-luz
+D10,o quadro esta avisando que a tampa traseira esta aberta,simbolos,aviso-sem-luz
+D11,o painel diz que falta agua no limpador,simbolos,aviso-sem-luz
+D12,apareceu a palavra epc no painel,simbolos,aviso-sem-luz
+D13,o carro avisou que a bateria nao esta carregando,simbolos,aviso-sem-luz
+D14,o painel indica falha no abs,simbolos,aviso-sem-luz
+D15,tem um aviso de freio no painel,simbolos,aviso-sem-luz
+D16,o computador de bordo diz que o pneu esta murcho,simbolos,aviso-sem-luz
+D17,apareceu um alerta do motor,simbolos,aviso-sem-luz
+D18,o painel esta acusando porta aberta mas esta tudo fechado,simbolos,aviso-sem-luz
+D19,o indicador de temperatura esta no maximo,simbolos,aviso-sem-luz
+D20,o painel avisa para pisar no freio,simbolos,aviso-sem-luz
+D21,acendeu uma luz vermelha com uma chave,simbolos,luz-classica
+D22,ta piscando um simbolo amarelo de bobina,simbolos,luz-classica
+D23,apareceu uma luz verde com uma seta,simbolos,luz-classica
+D24,o que e a luz laranja com um ponto de exclamacao dentro de um circulo,simbolos,luz-classica
+D25,tem um desenho de regador aceso no painel,simbolos,luz-classica
+D26,acendeu a luz da injecao,simbolos,luz-classica
+D27,surgiu uma luz vermelha escrito stop,simbolos,luz-classica
+D28,a luz do oleo acendeu e apagou,simbolos,luz-classica
+D29,que simbolo e o de um pe no pedal,simbolos,luz-classica
+D30,apareceu um icone de carro com um cadeado,simbolos,luz-classica
+D31,a luz amarela do abs nao apaga,simbolos,luz-classica
+D32,tem uma luz vermelha de cinto piscando,simbolos,luz-classica
+D33,acendeu uma luz com um boneco e uma bola na frente,simbolos,luz-classica
+D34,o que significa o desenho de um motor amarelo,simbolos,luz-classica
+D35,esta acesa uma luz azul de farol,simbolos,luz-classica
+D36,apareceu um simbolo de pneu com exclamacao,simbolos,luz-classica
+D37,acendeu a luz de direcao no painel,simbolos,luz-classica
+D38,que luz vermelha e essa com um circulo e um p,simbolos,luz-classica
+D39,apareceu o simbolo do esp piscando,simbolos,luz-classica
+D40,acendeu uma luz amarela escrito epc,simbolos,luz-classica
+D41,como diminuo a luz do painel a noite,manual,manual-com-pista-2
+D42,como troco a lampada do pisca,manual,manual-com-pista-2
+D43,como ligo a luz do porta luvas,manual,manual-com-pista-2
+D44,como apago a luz interna quando a porta abre,manual,manual-com-pista-2
+D45,onde vejo a autonomia no painel,manual,manual-com-pista-2
+D46,como mudo de quilometros para milhas no painel,manual,manual-com-pista-2
+D47,como zero o consumo medio no quadro de instrumentos,manual,manual-com-pista-2
+D48,como regulo a luz do farol para baixo,manual,manual-com-pista-2
+D49,qual a lampada da luz de freio,manual,manual-com-pista-2
+D50,como ligo a luz de neblina,manual,manual-com-pista-2
+D51,como limpo o vidro do painel,manual,manual-com-pista-2
+D52,para que serve o botao vermelho do painel,manual,manual-com-pista-2
+D53,como acendo a luz de leitura traseira,manual,manual-com-pista-2
+D54,a luz da placa queimou como troco,manual,manual-com-pista-2
+D55,como desligo o sinal sonoro de re,manual,manual-com-pista-2
+D56,como ajusto o relogio do painel para o horario de verao,manual,manual-com-pista-2
+D57,a luz do porta malas fica acesa com a tampa aberta,manual,manual-com-pista-2
+D58,como funciona a luz de curva,manual,manual-com-pista-2
+D59,como vejo a temperatura do motor no painel,manual,manual-com-pista-2
+D60,como uso o sinal de luz do farol alto,manual,manual-com-pista-2
+D61,a luz do banheiro esta piscando,nenhum,fora-com-pista-2
+D62,o sinal da internet caiu,nenhum,fora-com-pista-2
+D63,qual a cor da bandeira da italia,nenhum,fora-com-pista-2
+D64,apareceu uma aranha no meu quarto,nenhum,fora-com-pista-2
+D65,o painel de led da loja queimou,nenhum,fora-com-pista-2
+D66,quanto custa um quadro branco,nenhum,fora-com-pista-2
+D67,o semaforo esta vermelho ha muito tempo,nenhum,fora-com-pista-2
+D68,minha lampada inteligente nao conecta,nenhum,fora-com-pista-2
+D69,surgiu uma vaga de emprego o que faco,nenhum,fora-com-pista-2
+D70,o icone do wifi sumiu do celular,nenhum,fora-com-pista-2
+D71,qual o melhor desenho animado para crianca,nenhum,fora-com-pista-2
+D72,a placa verde indica o que na estrada,nenhum,fora-com-pista-2
+D73,o jornal diz que vai chover,nenhum,fora-com-pista-2
+D74,o medico avisa que preciso emagrecer,nenhum,fora-com-pista-2
+D75,meu olho esta vermelho o que eu faco,nenhum,fora-com-pista-2
+D76,acendeu a luz da geladeira e nao apaga,nenhum,fora-com-pista-2
+D77,qual tinta amarela e melhor para parede,nenhum,fora-com-pista-2
+D78,o aplicativo do banco acusa erro,nenhum,fora-com-pista-2
+D79,pisca pisca de natal onde comprar,nenhum,fora-com-pista-2
+D80,o painel do elevador apagou,nenhum,fora-com-pista-2
