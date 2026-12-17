@@ -1,3 +1,31 @@
-\chapter{Exemplo}
+\chapter{Código, dados e reprodução}
+\label{ap:reproducao}
 
-Este é um exemplo de apêndice.
+O código do Farol está disponível em \url{https://github.com/LeonardoPCavalcanti/farol-assistente-veicular}, sob a licença MIT. O repositório reúne o aplicativo Android, o servidor, os gabaritos, o registro de experimentos e o código-fonte deste texto. A licença cobre o código e a documentação produzidos neste trabalho, e não o conteúdo do manual do proprietário, que pertence à Volkswagen. Por isso o repositório público não traz o índice do manual nem as imagens das luzes do painel: quem quiser repetir as medidas gera o índice a partir do próprio PDF do manual. Os trechos curtos do manual que aparecem no gabarito servem como citação para estudo. O arquivo de telemetria do segundo domínio vem do Glasses2Car \cite{freire2026}, que tem licença própria, também MIT.
+
+O \autoref{qua:ambiente} lista as versões usadas.
+
+\begin{quadro}[htb]
+\caption{\label{qua:ambiente}Ambiente de desenvolvimento e de medida}
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Componente} & \textbf{Versão} \\ \hline
+Servidor & Node.js 22 ou mais recente (medidas com 22.16) \\ \hline
+Aplicativo & Kotlin 2.2, Android Gradle Plugin 9.3, Java 17 \\ \hline
+Android & mínimo API 31 (Android 12), alvo API 36 \\ \hline
+Telefone das medidas & Xiaomi 2311DRK48G, na mesma rede Wi-Fi do servidor \\ \hline
+\end{tabular}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+Os passos para repetir as medidas, dentro da pasta \texttt{servidor}, são:
+
+\begin{enumerate}
+\item colocar o PDF do manual em \texttt{dados/manual-polo-2019.pdf} e gerar o índice com \texttt{npm run indexar};
+\item rodar os testes automatizados com \texttt{npm test};
+\item conferir cada número citado neste texto contra o registro de experimentos com \texttt{npm run conferir}, que lê a tabela de afirmações e aponta qualquer número que não bata com o registro;
+\item iniciar o servidor com \texttt{npm start} e apontar o aplicativo para o endereço exibido.
+\end{enumerate}
+
+O aplicativo se instala pelo pacote publicado na página de versões do repositório, ou é compilado com \texttt{gradlew assembleDebug} dentro da pasta \texttt{aplicativo}. O README de cada pasta detalha a instalação, e a página \texttt{/guia} do servidor mostra, com respostas reais, como conversar com ele sem o aplicativo.
