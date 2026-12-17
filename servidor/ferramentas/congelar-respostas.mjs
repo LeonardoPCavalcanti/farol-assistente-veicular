@@ -9,10 +9,10 @@
 // Responde como o console responde (src/montagem.js monta o mesmo roteador) e
 // grava cada pergunta com o texto final, a fonte, o alerta, o simbolo, os
 // trechos que o LLM leu, provedor, modelo, raciocinio, commit e hora. E esse
-// arquivo que o Leo julga no console (RESPOSTAS_CONGELADAS) e que os juizes
+// arquivo que o autor julga no console (RESPOSTAS_CONGELADAS) e que os juizes
 // de prejulgar.mjs leem: o mesmo texto para todos, ou o kappa nao mede nada.
 //
-// So o dev. A reserva so com --marco, que quem passa e o Leo; "tudo" nunca.
+// So o dev. A reserva so com --marco, que quem passa e o autor; "tudo" nunca.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

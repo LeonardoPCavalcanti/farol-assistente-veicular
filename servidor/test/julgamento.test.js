@@ -3,7 +3,7 @@
 // faria o kappa do TCC mentir sem nenhum outro teste reprovar: refazer pergunta
 // ja congelada (o texto mudaria entre o humano e o juiz), parar a rodada na
 // primeira falha, aceitar classe fora das cinco, e imprimir rotulo do juiz antes
-// de o Leo julgar.
+// de o autor julgar.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, readFile, writeFile } from "node:fs/promises";
@@ -382,7 +382,7 @@ test("relatorio com o Leo: Leo x A, Leo x B e a lista so das perguntas que ele j
   assert.match(tudo, /leo x B/);
   assert.match(tudo, /G002/);
   assert.match(tudo, /correta_sem_fundamento/);
-  // G003 e G004 o Leo nao julgou: continuam lacradas.
+  // G003 e G004 o autor nao julgou: continuam lacradas.
   assert.equal(tudo.includes("G003"), false);
   assert.equal(tudo.includes("G004"), false);
 });
@@ -587,7 +587,7 @@ test("relatorio tira da conta e conta o veredito de texto diferente do congelado
 });
 
 // O humano passa pelo mesmo filtro dos juizes: julgamento dado sobre outro
-// texto (ou sem o texto registrado) nao entra no kappa de Leo x juiz.
+// texto (ou sem o texto registrado) nao entra no kappa de autor x juiz.
 test("relatorio tira da conta o julgamento humano de texto diferente do congelado", () => {
   const humano = {
     leo: {

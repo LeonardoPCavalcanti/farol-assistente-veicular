@@ -33,18 +33,17 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 /*
- * A sessao do DAT com os oculos (06/11/2026), na ordem que a documentacao e a
- * discussao #176 pedem: initialize depois da permissao de Bluetooth; registro
- * concluido; coletores de estado e erro antes de start(); capacidade (Speech)
- * so com a sessao em STARTED; e sessao nova depois de STOPPED, que e terminal.
+ * A sessao do DAT com os oculos, na ordem que a documentacao pede: initialize
+ * depois da permissao de Bluetooth; registro concluido; coletores de estado e
+ * erro antes de start(); Speech so com a sessao em STARTED; e sessao nova
+ * depois de STOPPED, que e terminal.
  *
- * Simulados: o MockDeviceKit do proprio DAT faz o papel dos oculos (registro,
- * aparelho vestido, permissoes), e o Speech dele usa o reconhecedor do
- * telefone como se fosse o dos oculos. O caminho do codigo e o mesmo; o que
- * muda e quem transcreve. B2 do kanban: o turno inteiro sem hardware.
+ * Simulados: o MockDeviceKit do DAT faz o papel dos oculos, e o Speech dele
+ * usa o reconhecedor do telefone. O caminho do codigo e o mesmo; muda so quem
+ * transcreve.
  */
 
-/** Uma frase para o motorista, nunca o nome do enum (feedback: sempre dizer algo). */
+/** Uma frase para o motorista, nunca o nome do enum. */
 sealed interface EstadoDaSessao {
   data object Desligada : EstadoDaSessao
   data object SemRegistro : EstadoDaSessao
@@ -54,7 +53,7 @@ sealed interface EstadoDaSessao {
 }
 
 private const val TAG = "SessaoDosOculos"
-// #176: 15 s para a sessao responder ao start(); depois disso e falha.
+// 15 s para a sessao responder ao start(); depois disso e falha.
 private const val ESPERA_DA_SESSAO_MS = 15_000L
 
 class SessaoDosOculos(
@@ -79,7 +78,7 @@ class SessaoDosOculos(
   /** O Intent que abriu ou trouxe a atividade era de invocacao por voz. */
   fun lancadoPeloIntent() { if (portao.chegou()) _lancamentos.tryEmit(Unit) }
 
-  /** Liga o SDK uma vez. Nos oculos de verdade, so depois de BLUETOOTH_CONNECT concedida (#92). */
+  /** Liga o SDK uma vez. Nos oculos de verdade, so depois de BLUETOOTH_CONNECT concedida. */
   fun ligar() {
     if (ligada) return
     ligada = true
@@ -214,9 +213,9 @@ class SessaoDosOculos(
 class Problema(mensagem: String) : Exception(mensagem)
 
 /**
- * O enum da sessao nao distingue causas (#130): oculos dobrados, permissao,
- * rota de audio e falha de plataforma dao a mesma frase. A frase diz o que o
- * motorista pode conferir, sem fingir que sabe qual foi.
+ * O enum da sessao nao distingue causas: oculos dobrados, permissao, rota de
+ * audio e falha de plataforma dao a mesma frase. A frase diz o que o motorista
+ * pode conferir, sem fingir que sabe qual foi.
  */
 fun fraseDoErro(nome: String): String = when (nome) {
   "NO_ELIGIBLE_DEVICE", "DEVICE_DISCONNECTED", "SESSION_ENDED_BY_DEVICE" ->

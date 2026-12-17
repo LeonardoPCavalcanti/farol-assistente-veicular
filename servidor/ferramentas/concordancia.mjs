@@ -1,16 +1,16 @@
-// Concordancia entre os juizes, e deles com o Leo.
+// Concordancia entre os juizes, e deles com o autor.
 //   node ferramentas/concordancia.mjs --congelado dados/julgamento/respostas-dev-<carimbo>.json
 //   ... --avaliador leo        (quando o arquivo humano tem mais de um avaliador)
 //   ... --lacrado <pasta>      (padrao: dados/julgamento/lacrado)
-//   ... --amostra 20 --semente 7   (sorteia as perguntas que o Leo julga; nao le os juizes)
+//   ... --amostra 20 --semente 7   (sorteia as perguntas que o autor julga; nao le os juizes)
 //
 // Sem o julgamento humano do congelado (julgamentos-<nome>.json, ao lado dele,
 // gravado pelo console com RESPOSTAS_CONGELADAS), imprime so kappa, concordancia
-// e contagens de A x B, nunca um rotulo nem um id por pergunta. Com ele, Leo x A,
-// Leo x B, a direcao da discordancia de cada juiz (acima ou abaixo do Leo, com
-// teste do sinal) e a lista das discordancias, so das perguntas que o Leo ja
+// e contagens de A x B, nunca um rotulo nem um id por pergunta. Com ele, autor x A,
+// autor x B, a direcao da discordancia de cada juiz (acima ou abaixo do autor, com
+// teste do sinal) e a lista das discordancias, so das perguntas que o autor ja
 // julgou. A direcao de A x B nao sai antes do julgamento: mesmo agregada, diria
-// ao Leo para que lado os juizes pendem.
+// ao autor para que lado os juizes pendem.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { caminhoDosJulgamentos } from "../src/banco/julgamentos.js";

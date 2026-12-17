@@ -1,13 +1,13 @@
 // Adjudicacao das 48 da linha de base (plano 2026-10-29-adjudicacao-48).
 //   node ferramentas/adjudicar-48.mjs
 //
-// O Leo e o juiz A discordam em 28 das 48, e em 17 delas so uma das duas
-// reguas diz incorreta: sao essas que decidem a manchete. O Leo revê as 17 com
+// O autor e o juiz A discordam em 28 das 48, e em 17 delas so uma das duas
+// reguas diz incorreta: sao essas que decidem a manchete. O autor revê as 17 com
 // uma pergunta objetiva (contradiz a referencia? cite o trecho), mais 7
 // controles em que os dois concordam, para medir a consistencia dele.
 //
 // Cego como julgar-quatro.mjs: a tela nunca mostra origem, a classe antiga do
-// Leo, a classe do juiz, nem quais itens sao controle. O juiz e lido so para
+// autor, a classe do juiz, nem quais itens sao controle. O juiz e lido so para
 // escolher os itens.
 //
 // Grava em dados/julgamento/t1/leo-adjudicacao-48.json depois de cada item;
@@ -28,7 +28,7 @@ export const N_CONTROLES = 7;
 export const OPCOES_SEM_CONTRADICAO = { c: "correta", n: "incompleta", d: "desvio", r: "recusa" };
 
 /**
- * Decisivas: exatamente uma das duas reguas diz incorreta (Leo colapsado).
+ * Decisivas: exatamente uma das duas reguas diz incorreta (autor colapsado).
  * Controles: sorteados entre as concordantes. Devolve as chaves `origem:id`.
  */
 export function selecionarParaAdjudicar({ marcasLeo, juiz, semente = SEMENTE_ADJUDICACAO, controles = N_CONTROLES }) {
@@ -57,7 +57,7 @@ export function classeAdjudicada({ contradiz, trecho, opcao }) {
 }
 
 /**
- * As marcas do Leo com as decisivas trocadas pela adjudicacao. Controles nao
+ * As marcas do autor com as decisivas trocadas pela adjudicacao. Controles nao
  * mudam nada (regra 2 do plano). Decisiva sem resposta recusa a medida.
  */
 export function aplicarAdjudicacao(marcasLeo, { decisivas, respostas }) {

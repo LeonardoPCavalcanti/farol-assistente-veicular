@@ -1,5 +1,5 @@
-// O Leo marca, nas fora de escopo que chegaram a um dominio, se o texto
-// recusou ou tentou responder (plano de 28/10/2026, trilha 1).
+// O autor marca, nas fora de escopo que chegaram a um dominio, se o texto
+// recusou ou tentou responder (trilha 1 da linha de base).
 //   node ferramentas/marcar-recusa.mjs --congelado dados/julgamento/t1/respostas-dev-lexical-010.json
 //
 // Pergunta por pergunta: mostra a pergunta e o texto falado, e pede r (recusou)

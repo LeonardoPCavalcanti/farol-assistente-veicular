@@ -1,15 +1,12 @@
-// Entrada da sessao. Tudo que chega do cliente aqui e entrada nao confiavel:
-// vira chave de Map em memoria e, a partir da Task 6, coluna no banco. Por
-// isso cada campo e conferido e, quando invalido, trocado por um valor seguro
-// em vez de recusar o turno: o motorista nao deve ficar sem resposta porque o
-// cliente mandou um id malformado.
+// Entrada da sessao. Tudo que chega do cliente e nao confiavel: vira chave de
+// Map em memoria e coluna no banco. Cada campo e conferido e, quando invalido,
+// trocado por um valor seguro em vez de recusar o turno: o motorista nao fica
+// sem resposta porque o cliente mandou um id malformado.
 
 import { randomUUID } from "node:crypto";
 
-// 100 caracteres cabem um UUID (36) com folga para ids do aplicativo com
-// prefixo. Sem teto, um cliente poderia mandar megabytes como chave do Map e
-// como id no banco. O alfabeto exclui espaco, barra e aspas, que nao aparecem
-// em UUID e so serviriam para quebrar log ou CSV.
+// 100 caracteres cabem um UUID com folga. O alfabeto exclui espaco, barra e
+// aspas, que so serviriam para quebrar log ou CSV.
 const ID_VALIDO = /^[A-Za-z0-9_.:-]{1,100}$/;
 
 export function idValido(bruto) {
@@ -23,9 +20,8 @@ export function idDeSessao(bruto, gerar = randomUUID) {
   return { id: gerar(), gerado: true };
 }
 
-// Origem e uma lista fechada: qualquer outra string iria para a coluna origem
-// e misturaria teste de bancada com uso real na analise.
-// "monitor" e a pagina /monitor perguntando pelo mesmo WebSocket (migracao 004).
+// Origem e uma lista fechada: outra string misturaria teste de bancada com
+// uso real na analise. "monitor" e a pagina /monitor.
 const ORIGENS_WS = ["aplicativo", "oculos", "monitor"];
 const ORIGENS_HTTP = ["console", "http"];
 
@@ -52,10 +48,8 @@ export function textoCurto(bruto, max) {
   return t ? t.slice(0, max) : null;
 }
 
-// Teto da pergunta falada. Uma fala de motorista tem dezenas de caracteres e o
-// maior item do gabarito tem bem menos de 200; 1000 deixa folga larga e impede
-// que uma mensagem de megabytes (o ws aceita ate 100 MB) chegue ao dialogo, ao
-// indice de busca e a coluna pergunta do banco.
+// Teto da pergunta. Uma fala de motorista tem dezenas de caracteres; o teto
+// impede que uma mensagem enorme chegue ao dialogo, a busca e ao banco.
 export const TETO_PERGUNTA = 1000;
 
 // Devolve a pergunta se for string com texto e dentro do teto; senao null, e o
@@ -66,11 +60,10 @@ export function perguntaValida(bruto, max = TETO_PERGUNTA) {
   return bruto;
 }
 
-// Marcos da mensagem `telemetria`: o que so o aplicativo mede (primeira amostra
-// audivel, fim de fala), em ms do relogio dele. Vao para o jsonb do turno, entao
-// so passa objeto simples de no maximo 20 numeros finitos, com nome curto no
-// alfabeto dos ids; qualquer outra coisa devolve null e a mensagem e ignorada.
-// 20 cobre com folga os 4 a 6 marcos que o aplicativo tem.
+// Marcos da mensagem `telemetria` (primeira amostra audivel, fim de fala), em
+// ms do relogio do aplicativo. Vao para o jsonb do turno, entao so passa
+// objeto simples com ate 20 numeros finitos e nomes no alfabeto dos ids;
+// qualquer outra coisa devolve null e a mensagem e ignorada.
 const TETO_MARCOS = 20;
 const NOME_DE_MARCO = /^[A-Za-z0-9_.:-]{1,60}$/;
 
@@ -100,9 +93,7 @@ export function entregarTurno(fn, registro, log = console.error) {
 }
 
 // inicio_de_fala_ms e fim_de_fala_ms da pergunta. So numero finito e nao
-// negativo: qualquer outra coisa ("1200", -1) viraria um marco NaN ou absurdo
-// e um asr_ms ou ttfa_percebido_ms sem sentido, entao e ignorada e o turno
-// segue sem esse marco.
+// negativo; qualquer outra coisa e ignorada e o turno segue sem esse marco.
 export function duracaoDeFala(bruto) {
   return typeof bruto === "number" && Number.isFinite(bruto) && bruto >= 0 ? bruto : null;
 }

@@ -18,23 +18,20 @@ import kotlinx.coroutines.withTimeoutOrNull
  * EntradaDeVoz pelo Speech do DAT: o reconhecimento roda nos oculos e chega
  * texto, sem audio no telefone. A traducao para o Ouvinte fica no LeitorDaFala.
  *
- * Duas armadilhas do Speech, as duas de StateFlow:
+ * Tres cuidados com o Speech:
  * - `transcriptions` guarda a ultima transcricao. Quem coleta de novo recebe
- *   na hora a final do turno anterior, e reenviaria a pergunta velha. Por
- *   isso cada coleta pula o valor atual (drop(1)).
- * - o estado pode ir para STOPPED por inatividade sem erro nenhum. STOPPED
- *   depois de ter comecado encerra a escuta pelo LeitorDaFala.parou().
+ *   na hora a final do turno anterior; por isso cada coleta pula o valor atual
+ *   (drop(1)).
+ * - o estado pode ir para STOPPED por inatividade sem erro. STOPPED depois de
+ *   ter comecado encerra a escuta pelo LeitorDaFala.parou().
+ * - a final nao encerra a escuta: o estado fica em STARTED e um segundo
+ *   start() volta INVALID_STATE. Entao cada escuta para o Speech ao terminar
+ *   (o microfone nao fica aberto enquanto o assistente fala), e a proxima
+ *   espera STOPPED antes de start().
  *
- * E uma do proprio Speech, medida no emulador com o MockDeviceKit (06/11): a
- * final nao encerra a escuta. O estado fica em STARTED, os oculos continuam
- * ouvindo, e um segundo start() volta INVALID_STATE. Entao cada escuta para o
- * Speech quando termina: o microfone dos oculos nao fica aberto enquanto o
- * assistente fala (a resposta nao vira pergunta), e a proxima espera STOPPED
- * antes de start().
- *
- * Idioma: o Speech segue o idioma do Meta AI e nao tem campo de locale
- * (discussao #209, 23/10 e 29/10). Com o Meta AI em ingles, portugues nao
- * passa por aqui: vai pelo telefone (ReconhecedorAndroid) ou pela perna HFP.
+ * Idioma: o Speech segue o idioma do Meta AI e nao tem campo de locale. Com o
+ * Meta AI em ingles, portugues vai pelo telefone (ReconhecedorAndroid) ou pela
+ * perna HFP.
  */
 class FalaDosOculos(
   private val sessao: SessaoDosOculos,

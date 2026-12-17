@@ -37,7 +37,7 @@ class Cortador {
     this.maximo = maximo;
     // Janela da primeira frase, ou null para tratar todas igual. A voz do
     // servidor sintetiza a frase inteira antes do primeiro som, entao uma
-    // primeira frase longa atrasa tudo (155 caracteres, ~480 ms no Piper, 29/10).
+    // primeira frase longa atrasa tudo.
     this.primeira = primeira;
     this.saiuPrimeira = false;
     this.buf = "";
@@ -119,9 +119,8 @@ class Cortador {
     return virgula >= 0 ? virgula + 1 : -1;
   }
 
-  // Primeira virgula em [de, ate) seguida de espaco, ou -1. A regra e a do
-  // ponto ("2.5"): virgula grudada no numero e decimal ("5,6 quilometros"), e
-  // partir nela fazia a tela e a voz dizerem "5, 6" (achado em 31/10).
+  // Primeira virgula em [de, ate) seguida de espaco, ou -1. Virgula grudada no
+  // numero e decimal ("5,6 quilometros"); partir nela faria a voz dizer "5, 6".
   virgulaQueCorta(de, ate) {
     for (let i = this.buf.indexOf(",", de); i >= 0 && i < ate; i = this.buf.indexOf(",", i + 1)) {
       if (ESPACO.test(this.buf[i + 1] ?? "")) return i;

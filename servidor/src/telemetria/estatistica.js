@@ -57,10 +57,10 @@ export function motivoDaFalta(campo, { llm, voz }) {
 }
 
 /**
- * Minimos quadrados ordinarios de y contra x. Servem para testar "o ttft cresce
- * em linha reta com os tokens, sem custo fixo": a inclinacao e o custo por token
- * e o intercepto e o custo fixo (na nuvem, rede, fila e escalonamento do provedor juntos). Intervalo de 95% pela
- * aproximacao normal (1,96 erro-padrao); com n pequeno ele e estreito demais.
+ * Minimos quadrados de y contra x, para testar se o ttft cresce em linha reta
+ * com os tokens: a inclinacao e o custo por token e o intercepto o custo fixo.
+ * Intervalo de 95% pela aproximacao normal (1,96 erro-padrao); com n pequeno
+ * ele fica estreito demais.
  * @param {{x:number, y:number}[]} pontos
  * @returns {{n:number, motivo:string}|{n:number, intercepto:number, inclinacao:number,
  *   erroIntercepto:number, erroInclinacao:number, ic95Intercepto:number, ic95Inclinacao:number,
@@ -84,9 +84,7 @@ export function regressaoLinear(pontos) {
   const erroInclinacao = Math.sqrt(s2 / sxx);
   const erroIntercepto = Math.sqrt(s2 * (1 / n + (mx * mx) / sxx));
   // HC1 (White com correcao n/(n-2)): a variancia do ttft cresce com o prompt,
-  // e o erro-padrao classico supoe variancia igual em todo x, o que erra o
-  // intervalo quando a variancia muda com o prompt (na CPU, de 0,08 s sem trecho a 2 s com trechos). Cada residuo ao quadrado
-  // entra pesado pelo peso do ponto na inclinacao e no intercepto.
+  // e o erro-padrao classico supoe variancia igual em todo x.
   const ajuste = n / (n - 2);
   let varInclinacao = 0;
   let varIntercepto = 0;

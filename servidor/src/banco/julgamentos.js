@@ -4,17 +4,15 @@
 //   falhaAoGravar, falhaAoLer: o texto do 503, que diz qual loja falhou
 // classe nula ou vazia apaga o julgamento.
 //
-// Ao contrario do gravador de conversas, a loja do banco PROPAGA o erro. Turno
-// nao gravado custa uma linha de log; julgamento perdido em silencio muda o
-// kappa que o TCC reporta, e o avaliador seguiria julgando achando que gravou.
-// Por isso tambem nao ha recuo para o arquivo com o banco configurado: duas
-// lojas dividiriam os julgamentos e nenhuma das duas daria o kappa certo.
+// Ao contrario do gravador de conversas, esta loja PROPAGA o erro: um
+// julgamento perdido em silencio muda o kappa, e o avaliador seguiria achando
+// que gravou. Pelo mesmo motivo nao ha recuo para o arquivo com o banco
+// configurado: duas lojas dividiriam os julgamentos.
 import * as fsPadrao from "node:fs/promises";
 import path from "node:path";
 
-// /api/metricas compara os DOIS PRIMEIROS avaliadores. Com a ordem de chegada,
-// o par dependia do historico e da loja (o arquivo guardava avaliador vazio, o
-// banco nao); em ordem alfabetica depende so de quem julgou (ruling 14).
+// /api/metricas compara os DOIS PRIMEIROS avaliadores. Em ordem alfabetica,
+// o par depende so de quem julgou, e nao da ordem de chegada nem da loja.
 function emOrdemDeAvaliador(j) {
   return Object.fromEntries(
     Object.keys(j).sort((a, b) => a.localeCompare(b)).map((a) => [a, j[a]]),
@@ -24,34 +22,29 @@ function emOrdemDeAvaliador(j) {
 const apaga = (classe) => classe === null || classe === "";
 
 /**
- * Arquivo dos julgamentos humanos de um conjunto de respostas congeladas, ao
- * lado dele: julgamentos-<nome do congelado>.json. Separado da loja de sempre
- * para o julgamento de um conjunto nao se misturar com o de outro, nem com o
- * das respostas geradas na hora. O console e ferramentas/concordancia.mjs usam
- * este mesmo nome; com dois, a concordancia procuraria um arquivo que o
- * console nunca grava.
+ * Arquivo dos julgamentos de um conjunto congelado, ao lado dele:
+ * julgamentos-<nome do congelado>.json. Cada conjunto tem o seu, separado da
+ * loja de sempre. O console e ferramentas/concordancia.mjs usam este nome.
  */
 export function caminhoDosJulgamentos(arquivoCongelado) {
   return path.join(path.dirname(arquivoCongelado), `julgamentos-${path.basename(arquivoCongelado, ".json")}.json`);
 }
 
 /**
- * O comportamento de antes do banco, extraido de api.js.
+ * Loja em arquivo JSON, usada sem banco.
  * @param {{agora?: () => string}} [opcoes] agora: o carimbo do `em`. O modo
  *   congelado passa a hora de Natal, a mesma dos juizes; a loja de sempre
- *   segue em ISO UTC.
+ *   usa ISO UTC.
  */
 export function criarLojaEmArquivo(caminho, fs = fsPadrao, { agora = () => new Date().toISOString() } = {}) {
-  // Uma promessa so, compartilhada: com uma leitura por chamada, um listar e o
-  // primeiro gravar liam juntos, e a leitura lenta do listar chegava depois do
-  // save e punha o estado antigo no cache.
+  // Uma leitura so, compartilhada: com uma por chamada, a leitura lenta de um
+  // listar podia chegar depois de um gravar e por o estado antigo no cache.
   let carregamento = null;
 
-  // So "arquivo ainda nao existe" vale {}: ENOENT, ou ENOTDIR quando uma pasta
-  // do caminho e arquivo (o Linux diz ENOTDIR onde o Windows diz ENOENT).
-  // Qualquer outro erro (EBUSY e EPERM
-  // de trava do OneDrive, JSON corrompido) rejeita: virar {} deixaria o
-  // proximo save reescrever o arquivo com um julgamento so.
+  // So "arquivo ainda nao existe" vale {}: ENOENT, ou ENOTDIR (o Linux diz
+  // ENOTDIR quando uma pasta do caminho e arquivo). Outro erro (trava do
+  // OneDrive, JSON corrompido) rejeita: virar {} faria o proximo save
+  // reescrever o arquivo com um julgamento so.
   async function lerDoDisco() {
     let texto;
     try {

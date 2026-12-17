@@ -1,33 +1,24 @@
 // Quem pode falar com o servidor.
 //
-// O servidor escuta em todas as interfaces porque o aplicativo do telefone o
-// alcanca pela rede. Ate 29/10 nenhuma rota pedia nada: em Wi-Fi compartilhado
-// qualquer aparelho podia sobrescrever julgamentos (POST /api/julgamentos),
-// gastar a cota do LLM (/perguntar, /ws/dialogo) e ler conversas gravadas.
-//
-// A regra: o proprio computador (loopback) passa, que e o console e as
+// O servidor escuta em todas as interfaces porque o telefone o alcanca pela
+// rede. A regra: o proprio computador (loopback) passa, que e o console e as
 // ferramentas; de fora, so com `Authorization: Bearer <API_TOKEN>`. Sem
-// API_TOKEN definido, de fora nada passa: fechado por padrao.
+// API_TOKEN definido, de fora nada passa.
 //
-// Loopback sozinho nao basta, por dois caminhos que partem do navegador do
-// proprio Leo:
+// Loopback sozinho nao basta, por dois caminhos que partem do navegador local:
 //   - pagina maliciosa que manda POST para localhost:8787. O navegador poe o
 //     cabecalho Origin; origem diferente do proprio servidor e recusada.
 //   - DNS rebinding: um dominio de fora que passa a resolver para 127.0.0.1.
-//     A conexao chega pelo loopback, mas o Host e o dominio de fora; por isso
-//     o loopback so vale com Host local.
-// Atras de um proxy reverso na mesma maquina tudo chegaria pelo loopback; nao
-// ha proxy neste projeto, e quem puser um precisa rever esta regra.
+//     A conexao chega pelo loopback com o Host de fora, entao o loopback so
+//     vale com Host local.
+// Um proxy reverso na mesma maquina faria tudo chegar pelo loopback; quem
+// puser um precisa rever esta regra.
 //
-// Sessao do navegador (05/11): o navegador nao manda Bearer ao navegar, entao
-// o monitor aberto de outro computador recebia 401 mesmo com o token certo. A
+// Sessao do navegador: o navegador nao manda Bearer ao navegar, entao a
 // pagina /entrar troca o token por um cookie `farol_sessao` = validade + HMAC
 // do token sobre a validade. Nao ha estado no servidor: trocar o API_TOKEN
-// derruba todas as sessoes, e mexer na validade quebra a assinatura. HttpOnly
-// (o JS da pagina nao le) e SameSite=Strict (navegacao vinda de outro site
-// nao leva o cookie); o teste de Origin acima continua valendo para tudo.
-// So a landing (/) e a propria /entrar sao publicas, e nao mostram nada do
-// servidor.
+// derruba todas as sessoes. HttpOnly e SameSite=Strict; o teste de Origin
+// continua valendo para tudo. So a landing (/) e a /entrar sao publicas.
 
 import { timingSafeEqual, createHash, createHmac } from "node:crypto";
 
@@ -97,8 +88,8 @@ export function rotaPublica(metodo, caminho) {
   // entrada: as duas paginas precisam deles antes de haver sessao, e nenhum
   // dos dois tem nada do servidor.
   if (caminho === "/farol.css" || caminho === "/cena.js") return metodo === "GET" || metodo === "HEAD";
-  // 14/12: o guia da API e as quatro telas do app que a landing mostra. Lista
-  // fechada: outro nome em /telas/ continua pedindo credencial.
+  // O guia da API e as telas do app que a landing mostra. Lista fechada: outro
+  // nome em /telas/ continua pedindo credencial.
   if (ESTATICOS_ABERTOS.has(caminho)) return metodo === "GET" || metodo === "HEAD";
   if (caminho === "/" || caminho === "/entrar") return metodo === "GET" || metodo === "HEAD" || (caminho === "/entrar" && metodo === "POST");
   return caminho === "/sair" && metodo === "POST";

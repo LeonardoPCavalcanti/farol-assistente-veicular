@@ -10,7 +10,7 @@
 //   2. correta x correta, pareado;
 //   3. das que a linha de base acerta, quantas o juiz A marcou no sistema como
 //      correta_sem_fundamento e quantas como correta_fundamentada.
-// Tudo PROVISORIO pelo juiz A (mesma familia do gerador) ate o Leo julgar.
+// Tudo PROVISORIO pelo juiz A (mesma familia do gerador) ate o autor julgar.
 //
 // O lacre continua: sai so contagem, nunca a classe por pergunta. Pergunta sem
 // veredito valido em qualquer dos tres arquivos recusa a medida inteira, em vez
@@ -91,10 +91,10 @@ if (principal) {
     classes[nome] = Object.fromEntries(ids.map((id) => [id, j[id].classe]));
   }
 
-  // Com --avaliador leo, base e sistema saem do julgamento cego do Leo
+  // Com --avaliador leo, base e sistema saem do julgamento cego do autor
   // (julgar-quatro.mjs), incompleta colapsada em desvio como o plano define; a
   // sobreposicao (3) continua pelo juiz A de cinco classes, e sai tambem a
-  // concordancia Leo x a4 nas 48.
+  // concordancia autor x a4 nas 48.
   const avaliador = (analisados.valor("--avaliador") ?? "a4").toLowerCase();
   if (!["a4", "leo", "leo-adjudicado"].includes(avaliador)) {
     console.error(`--avaliador invalido: ${avaliador}. Aceitos: a4, leo, leo-adjudicado.`);

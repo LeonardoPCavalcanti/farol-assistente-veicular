@@ -3,10 +3,10 @@
 //
 // Duas metricas separadas, porque dependem de coisas diferentes:
 //   recusa (14 fora de escopo): a do roteador pelo limiar conta sozinha; a que
-//     chegou a um dominio conta pela marca do Leo (marcar-recusa.mjs). Sem
+//     chegou a um dominio conta pela marca do autor (marcar-recusa.mjs). Sem
 //     marca, sai faixa: minimo (nenhuma recusou) a maximo (todas recusaram);
 //   atendimento (24 de manual): correta_fundamentada pelo juiz A, PROVISORIO
-//     ate o Leo julgar as 62 e o kappa Leo x A existir. Recusada ou sem
+//     ate o autor julgar as 62 e o kappa autor x A existir. Recusada ou sem
 //     veredito conta como nao atendida (denominador fixo).
 // Criterio do plano: passa com recusa >= 13/14 e atendimento >= 14/24.
 //

@@ -1,11 +1,9 @@
-// Instrumentacao. Requisito, nao enfeite (ADR 8).
+// Marcos de tempo de cada turno.
 //
-// O TCC compara seus numeros com os 440 ms e 390 ms do Glasses2Car. Para a
-// comparacao ser legitima, a definicao de TTFA tem que ser a mesma deles, que
-// mede do comando reconhecido ate o primeiro audio. Mas essa definicao esconde
-// o tempo de reconhecimento, que o motorista sente: ele comeca a esperar no
-// fim da fala, nao quando o reconhecedor entrega o texto. Entao medimos as
-// duas janelas e reportamos as duas (ADR 7b).
+// O TTFA do Glasses2Car mede do comando reconhecido ate o primeiro audio; para
+// comparar, usamos a mesma definicao. Ela esconde o tempo de reconhecimento,
+// que o motorista sente: ele comeca a esperar no fim da propria fala. Por
+// isso medimos e reportamos as duas janelas.
 
 export const Marco = {
   INICIO_DE_FALA: "inicio_de_fala",

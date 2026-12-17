@@ -63,8 +63,7 @@ async function extrairPaginas(caminhoPdf) {
 
     // O manual e diagramado em duas colunas. Agrupar so por y intercala as
     // colunas e produz trechos sem sentido, do tipo "Pressao dos pneus e aos
-    // demais condutores". Isso envenenaria a recuperacao e, por consequencia,
-    // a medicao de acuracia do cartao A4. Entao separamos por coluna primeiro
+    // demais condutores", que estragariam a busca. Entao separamos por coluna primeiro
     // e so depois montamos as linhas dentro de cada coluna.
     const meio = largura / 2;
     const colunas = [[], []];

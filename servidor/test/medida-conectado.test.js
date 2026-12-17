@@ -1,4 +1,4 @@
-// A recusa do modo conectado soma a do limiar (automatica) com a marca do Leo
+// A recusa do modo conectado soma a do limiar (automatica) com a marca do autor
 // nas que chegaram a um dominio; sem marca, o numero honesto e uma faixa.
 import { test } from "node:test";
 import assert from "node:assert/strict";

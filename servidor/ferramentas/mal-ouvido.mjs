@@ -20,7 +20,7 @@
 // distancias de edicao de 1 e 2, que e exatamente o que o detector procura.
 // A taxa de deteccao aqui mede o gerador tanto quanto o detector. O alarme
 // falso nas perguntas limpas fora de escopo nao tem esse problema. Validacao
-// de verdade so com audio dos oculos e `confianca_asr` (ADR 12).
+// de verdade so com audio dos oculos e `confianca_asr`.
 //
 // So o dev, linha de base lexical, nenhuma chamada de LLM.
 import { readFile } from "node:fs/promises";

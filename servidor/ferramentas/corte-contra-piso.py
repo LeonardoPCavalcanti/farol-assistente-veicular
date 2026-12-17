@@ -1,4 +1,4 @@
-# Corte contra piso de atendimento, no dev, sem LLM (29/10/2026).
+# Corte contra piso de atendimento, no dev, sem LLM.
 #   python ferramentas/corte-contra-piso.py
 #
 # Em vez de derivar o limiar do custo (w), varre o limiar e mostra quantas

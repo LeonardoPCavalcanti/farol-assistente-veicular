@@ -1,12 +1,9 @@
 // Expansao de consulta: traduz o vocabulario do motorista para o do manual.
+// O motorista diz "calibragem", o manual diz "pressao", e a busca lexical so
+// casa palavra igual.
 //
-// Medido no gabarito: 10 das 11 falhas de manual eram recusa por vocabulario,
-// nao por falha de recuperacao. O motorista diz "calibragem", o manual diz
-// "pressao". A busca lexical casa palavra, e as palavras sao outras.
-//
-// A expansao entra na CONSULTA, nunca no indice. Assim o trecho recuperado
-// continua sendo o texto literal do manual, e a citacao de pagina continua
-// auditavel. Expandir o indice contaminaria a fonte.
+// A expansao entra na CONSULTA, nunca no indice: o trecho recuperado continua
+// sendo o texto literal do manual, e a citacao de pagina continua auditavel.
 
 import { tokenizar } from "./lexical.js";
 
@@ -52,20 +49,14 @@ export function criarExpansor(vocabulario) {
     },
 
     /**
-     * Cobertura por TERMO DO USUARIO, com credito de sinonimo.
+     * Cobertura por TERMO DO USUARIO, com credito de sinonimo. Calcular sobre a
+     * consulta expandida inflaria a cobertura, porque a expansao injeta o
+     * proprio vocabulario do manual. Aqui cada termo dito conta como coberto se
+     * ele ou um sinonimo aparecer no trecho: a expansao ajuda a ENCONTRAR, sem
+     * inflar a confianca.
      *
-     * Medido: calcular cobertura sobre a consulta ja expandida derrubou a
-     * recusa de 80% para 65%, porque a expansao injeta justamente o vocabulario
-     * do manual, que por construcao aparece no manual. A consulta expandida
-     * sempre parece bem coberta, inclusive quando a pergunta e fora de escopo.
-     *
-     * Aqui cada termo que o usuario realmente disse conta como coberto se ele
-     * mesmo aparecer no trecho, ou se qualquer um dos seus sinonimos aparecer.
-     * Expansao ajuda a ENCONTRAR, sem inflar a confianca.
-     *
-     * `massa: false` existe so para a ablacao (ferramentas/ablacao.mjs): tira o
-     * fator de massa abaixo e devolve a proporcao sozinha. `constanteMassa`
-     * existe so para a curva de operacao (ferramentas/curva-operacao.mjs).
+     * `massa: false` (ferramentas/ablacao.mjs) devolve a proporcao sem o fator
+     * de massa; `constanteMassa` serve a ferramentas/curva-operacao.mjs.
      */
     cobertura(pergunta, textoTrecho, idf = () => 1, { massa: comMassa = true, constanteMassa = 7 } = {}) {
       const presentes = new Set(tokenizar(textoTrecho));
@@ -82,14 +73,9 @@ export function criarExpansor(vocabulario) {
         }
       }
 
-      // Ponderada por IDF do corpus do manual.
-      //
-      // Contar termo por termo dilui: "onde fica o macaco do carro" tem um
-      // termo informativo e tres vazios, e recusava com 1 de 4 coberto mesmo
-      // tendo recuperado a pagina certa. "Onde", "fica" e "carro" aparecem em
-      // quase todo trecho de um manual de carro e nao deveriam pesar como
-      // "macaco". Com IDF, termo raro coberto vale muito e termo comum quase
-      // nada, dos dois lados da fracao.
+      // Ponderada por IDF do manual: em "onde fica o macaco do carro", "onde",
+      // "fica" e "carro" aparecem em quase todo trecho e nao devem pesar como
+      // "macaco".
       const termos = tokenizar(pergunta);
       if (termos.length === 0) return 0;
       let total = 0, cobertos = 0;
@@ -100,14 +86,9 @@ export function criarExpansor(vocabulario) {
         const sin = palavras.get(t);
         if (sin && sin.some((e) => presentes.has(tokenizar(e)[0]))) cobertos += peso;
       }
-      // Proporcao sozinha nao basta, porque pergunta curta infla.
-      //
-      // Medido: "que horas sao" passava com confianca 0.40, porque "horas"
-      // aparece no manual e era o unico termo informativo: um de um da 100% de
-      // cobertura. A proporcao mede se o trecho fala do que foi perguntado; a
-      // MASSA mede se foi perguntado o suficiente para a resposta ser
-      // confiavel. Uma pergunta vaga nao carrega informacao bastante para ser
-      // respondida de um manual de 271 paginas, e isso vale dizer.
+      // Proporcao sozinha nao basta, porque pergunta curta infla: em "que horas
+      // sao", "horas" e o unico termo informativo e um de um da 100%. A MASSA
+      // mede se foi perguntado o suficiente para a resposta ser confiavel.
       const proporcao = total > 0 ? cobertos / total : 0;
       const massa = comMassa ? cobertos / (cobertos + constanteMassa) : 1;
       return proporcao * massa;

@@ -1,14 +1,11 @@
-// Porta de voz, no mesmo molde de llm.js: trocar de provedor e trocar uma
-// variavel de ambiente.
+// Porta de voz: trocar de provedor e trocar a variavel VOZ.
 //
 //   criarVoz(nome) -> null | { nome, formato, sintetizar(frase, { sinal }), fechar() }
 //
-// `nenhum` (padrao) devolve null: o servidor nao sintetiza e o aplicativo fala
-// as `parcial` com o TTS do Android. `piper` sintetiza local, sem rede e sem
-// chave, num processo Python de longa duracao (ferramentas/voz-piper.py), que
-// carrega o modelo uma vez: carregar a cada frase custaria o carregamento do
-// modelo em todo TTFA. `voicebox` sintetiza local pelo aplicativo Voicebox
-// aberto na maquina, com o Kokoro (voz-voicebox.js).
+// `nenhum` (padrao) devolve null e o aplicativo fala com o TTS do Android.
+// `piper` sintetiza local num processo Python que carrega o modelo uma vez
+// (ferramentas/voz-piper.py). `voicebox` usa o aplicativo Voicebox aberto na
+// maquina (voz-voicebox.js).
 
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -18,8 +15,7 @@ import { config } from "../config.js";
 import { criarVozVoicebox } from "./voz-voicebox.js";
 import { criarVozSupertonic } from "./voz-supertonic.js";
 
-// Raiz do servidor/: os caminhos relativos da configuracao valem a partir
-// dela, e nao do diretorio de onde o servidor foi chamado.
+// Raiz do servidor/: os caminhos relativos da configuracao partem dela.
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 // Protocolo do processo: uma frase por linha no stdin, em JSON; no stdout,
@@ -27,9 +23,8 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 // e depois o PCM. Este tamanho reservado diz que aquela frase falhou no Python
 // e o processo segue vivo.
 export const FALHA_DE_FRASE = 0xffffffff;
-// Teto do quadro. Uma frase de 60 s a 22050 Hz, 16 bits, mono tem 2,6 MB; 16
-// MB so aparece com o stdout dessincronizado (algo escrito fora do protocolo),
-// e ai o resto do fluxo ja nao tem sentido.
+// Teto do quadro. Uma frase de 60 s tem 2,6 MB; tamanho acima disso so
+// aparece com o stdout fora do protocolo.
 export const QUADRO_MAXIMO = 16 * 1024 * 1024;
 
 export function criarVoz(nome = config.voz.provedor, opcoes = {}) {
@@ -56,7 +51,7 @@ export function criarVoz(nome = config.voz.provedor, opcoes = {}) {
   }
   if (nome === "voicebox") return criarVozVoicebox({ ...config.voz.voicebox, ...opcoes });
   if (nome === "supertonic") return criarVozSupertonic({ ...config.voz.supertonic, ...opcoes });
-  // A linha de base de nuvem da ADR 4. A porta ja preve; falta a chave.
+  // Linha de base de nuvem prevista na porta; falta a chave.
   if (nome === "elevenlabs") throw new Error("voz elevenlabs ainda nao implementada: falta a chave");
   throw new Error(`provedor de voz desconhecido: ${nome}`);
 }
@@ -107,8 +102,7 @@ function erroDeAborto() {
   return new DOMException("sintese abortada", "AbortError");
 }
 
-// O processo Python nao precisa das chaves do .env; elas ficam fora do
-// ambiente dele.
+// O processo Python nao recebe as chaves do .env.
 function ambienteSemSegredos() {
   const env = {};
   for (const [k, v] of Object.entries(process.env)) {
@@ -138,10 +132,8 @@ function ambienteSemSegredos() {
  */
 export function criarVozPiper({ python, modelo, script, taxa, limiteMs, gerar = spawn, log = console.error }) {
   const formato = { codificacao: "pcm_s16le", taxa: taxa ?? taxaDoModelo(modelo), canais: 1 };
-  // Teto por frase. Medido em 25/10 nesta CPU: uma frase de 150 caracteres
-  // sai em cerca de 600 ms aquecida e levou 3,7 s fria. 10 s so estoura com o
-  // Python travado, e sem teto um Python travado prende a fila de todos os
-  // turnos seguintes para sempre.
+  // Teto por frase. Uma frase sai em menos de 1 s aquecida e em ate 4 s
+  // fria; sem teto, um Python travado prenderia a fila de todos os turnos.
   const limite = Number.isFinite(limiteMs) && limiteMs > 0 ? limiteMs : 10000;
   const fila = [];
   let atual = null;

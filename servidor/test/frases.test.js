@@ -231,7 +231,7 @@ test("sem a opcao, a primeira frase longa sai inteira como antes", () => {
     "A luz amarela que acendeu pode indicar que um ou mais pneus estão com pouco ar, ou que o sistema que vigia a calibragem está com defeito.");
 });
 
-// Achado pelo teste de ponta a ponta do segundo dominio (31/10): "5,6
+// Achado pelo teste de ponta a ponta do segundo dominio: "5,6
 // quilometros" saia "5, 6" na tela e na voz, porque o corte da primeira frase
 // partia na virgula decimal. A mesma regra do ponto ("2.5") vale para a
 // virgula: so corta virgula seguida de espaco. Frases de teste.

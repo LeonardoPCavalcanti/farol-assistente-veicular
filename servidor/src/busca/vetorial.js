@@ -1,23 +1,11 @@
 // Busca vetorial e fusao com a lexical.
 //
-// Fala a API de embeddings da OpenAI, que e a mesma do Ollama e a mesma de um
-// llama.cpp em modo servidor. Entao "qual provedor de embeddings" e uma entrada
-// de configuracao, nao uma reescrita, pelo mesmo motivo que o provedor de LLM.
+// Fala a API de embeddings da OpenAI, que e a mesma do Ollama e do llama.cpp
+// em modo servidor: trocar de provedor e configuracao, nao reescrita.
 //
-// MEDIDO EM 22/10, nas 30 perguntas de manual do gabarito que tem pagina
-// canonica conferida, com multilingual-e5-small quantizado rodando local:
-//
-//   metodo            top-1   top-5
-//   lexical             36%     63%
-//   lexical + vocab     56%     76%
-//   vetorial            43%     73%
-//   hibrido             56%     80%
-//
-// A hipotese registrada era que o vetorial ganharia da lexical justamente na
-// lacuna de vocabulario. Ganhou da lexical crua, mas PERDEU para a lexical com
-// a camada de vocabulario escrita a mao, que nao usa modelo nenhum e roda
-// offline. O hibrido empata no top-1 e ganha no top-5, que e o numero que
-// importa de verdade, porque quem le os trechos e o LLM e ele recebe quatro.
+// Na medida, o vetorial ganhou da lexical crua, mas perdeu para a lexical com
+// o vocabulario escrito a mao. O hibrido empata no top-1 e ganha no top-5,
+// que e o que importa: o LLM recebe quatro trechos.
 
 /** Similaridade de cosseno. Os vetores ja chegam normalizados. */
 function cosseno(a, b) {
@@ -79,11 +67,9 @@ export class IndiceVetorial {
 /**
  * Fusao por rank reciproco.
  *
- * Escolhida de proposito por nao ter parametro para ajustar. Somar escores de
- * BM25 com cosseno exigiria normalizar duas escalas que nao se comparam, e cada
- * escolha de normalizacao viraria um parametro ajustado ao gabarito, que e o
- * vies que o gabarito existe para evitar. A fusao de rank so olha POSICAO, e o
- * 60 e o valor padrao da literatura, nao um numero que eu calibrei aqui.
+ * Nao tem parametro para ajustar: so olha a POSICAO em cada lista. Somar BM25
+ * com cosseno exigiria normalizar duas escalas, e cada normalizacao seria um
+ * ajuste ao gabarito. O 60 e o valor padrao da literatura.
  */
 export function fundirPorRank(listas, k = 5, constante = 60) {
   const soma = new Map();

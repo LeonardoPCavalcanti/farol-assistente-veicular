@@ -4,14 +4,12 @@ import org.json.JSONObject
 
 // Protocolo v1 do /ws/dialogo, do lado do aplicativo (README do servidor).
 //
-// O aplicativo nao conhece dominio (ADR 6): `dominio`, `rotulo` e `fonte` sao
-// texto que o servidor manda e a tela so mostra. Nenhum nome de dominio aparece aqui;
-// e isso que deixa o binario congelado rodar contra um servidor com dominio
-// novo sem recompilar.
+// O aplicativo nao conhece dominio: `dominio`, `rotulo` e `fonte` sao texto que
+// o servidor manda e a tela so mostra. Por isso um dominio novo no servidor
+// nao exige recompilar o app.
 //
 // `falado` e o que a voz do aparelho le: o `texto_falado` do servidor quando
-// vem, senao o proprio texto. A regra de pronuncia fica toda no servidor; aqui
-// nao ha nenhuma, para o aparelho e o Piper falarem igual.
+// vem, senao o proprio texto. A regra de pronuncia fica toda no servidor.
 
 /** Mensagem que chega do servidor. Tipo desconhecido vira [Desconhecida]. */
 sealed interface DoServidor {

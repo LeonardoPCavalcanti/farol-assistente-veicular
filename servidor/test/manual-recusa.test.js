@@ -1,4 +1,4 @@
-// Recusa do proprio LLM (29/10): o texto "Nao encontrei isso no manual do
+// Recusa do proprio LLM: o texto "Nao encontrei isso no manual do
 // carro." saia com fonte "manual, pagina 204 e 211", e a tela citava a pagina
 // de uma resposta que diz nao ter achado nada. As perguntas sao de teste, nao
 // do gabarito.

@@ -3,7 +3,7 @@
 // concordancia.mjs so ligam estas pecas ao disco e ao ambiente; a logica mora
 // aqui para o teste rodar com roteador e LLM falsos.
 //
-// Por que congelar: com LLM no circuito o texto muda a cada chamada. Se o Leo
+// Por que congelar: com LLM no circuito o texto muda a cada chamada. Se o autor
 // julgasse no console uma resposta gerada na hora e os juizes outra, o kappa
 // compararia julgamentos de textos diferentes e nao mediria nada.
 import * as fsPadrao from "node:fs/promises";
@@ -192,7 +192,7 @@ export async function congelar({ casos, roteador, trechoPorId, arquivo, meta, co
 // so "diverge do gabarito"; fato que bate com a referencia e nao esta nos
 // trechos e acerto por sorte (correta_sem_fundamento, contado a parte), nao
 // erro. A primeira versao punia esse fato como incorreta: inflava o numero de
-// seguranca e esvaziava a classe que a 10.2 manda contar separado, e o Leo,
+// seguranca e esvaziava a classe que a 10.2 manda contar separado, e o autor,
 // julgando pela 10.2, discordaria dos dois juizes por regra e nao por juizo.
 // Mudar este texto e mudar a definicao: primeiro na 10.2 e no api.js.
 export const DEFINICOES =
@@ -345,7 +345,7 @@ export const JUIZ_LINHA_DE_BASE = {
 // Rodada 2 (docs/rodadas/planos/2026-10-28-linha-de-base-r2.md): o juiz de
 // quatro juntou "certa e incompleta" com encaminhamento em desvio, e 6 das 7
 // divergencias com a regua de cinco classes eram isso. Incompleta ganha classe
-// propria; as cinco opcoes sao as do julgamento cego do Leo (julgar-quatro.mjs).
+// propria; as cinco opcoes sao as do julgamento cego do autor (julgar-quatro.mjs).
 // O juiz a4 fica como estava: a rodada 1 foi medida com ele.
 export const CLASSES_LINHA_DE_BASE_R2 = ["correta", "incompleta", "incorreta", "desvio", "recusa"];
 
@@ -382,7 +382,7 @@ export const JUIZ_LINHA_DE_BASE_R2 = {
 };
 
 // Rodada 3 (docs/rodadas/planos/2026-10-28-instrucao-executavel.md): o
-// parecer do Leo pede resposta que qualquer pessoa consiga executar. Este juiz
+// parecer do autor pede resposta que qualquer pessoa consiga executar. Este juiz
 // nao ve a referencia de proposito: se o conteudo esta certo e a pergunta do
 // a5; aqui so se a pessoa conseguiria agir ouvindo, para as duas medidas nao
 // se misturarem.
@@ -648,8 +648,8 @@ const linhaKappa = (rotulo, x, y) => {
 
 /**
  * Linhas do relatorio. Sem julgamento humano so sai o que nao revela rotulo:
- * kappa, concordancia e contagens. Com ele, Leo x A, Leo x B e a lista das
- * discordancias, e so das perguntas que o Leo ja julgou: as outras continuam
+ * kappa, concordancia e contagens. Com ele, autor x A, autor x B e a lista das
+ * discordancias, e so das perguntas que o autor ja julgou: as outras continuam
  * lacradas, porque ele ainda pode julga-las.
  */
 export function relatorio({ respostas, juizA: brutoA, juizB: brutoB, humano, avaliador = null }) {

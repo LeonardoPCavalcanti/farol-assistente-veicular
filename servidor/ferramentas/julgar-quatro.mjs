@@ -1,4 +1,4 @@
-// O Leo julga as 48 respostas da linha de base (plano de 28/10/2026): as 24
+// O autor julga as 48 respostas da linha de base: as 24
 // sem recuperacao e as mesmas 24 do sistema, misturadas.
 //   node ferramentas/julgar-quatro.mjs
 //

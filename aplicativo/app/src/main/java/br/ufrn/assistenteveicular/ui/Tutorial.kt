@@ -63,18 +63,18 @@ import br.ufrn.assistenteveicular.turno.Assistente
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /*
- * Passo a passo da primeira vez (06/11/2026): do telefone de fabrica ate a
- * primeira resposta saindo pelos oculos. A ordem importa: sem o modo
- * desenvolvedor nao ha depuracao USB, sem ela o computador nao instala o app,
- * e o canal de teste do Meta AI pede os oculos ja pareados.
+ * Passo a passo da primeira vez: do telefone de fabrica ate a primeira
+ * resposta. A ordem importa: sem o modo desenvolvedor nao ha depuracao USB, sem
+ * ela o computador nao instala o app, e o canal de teste do Meta AI pede os
+ * oculos ja pareados.
  *
- * Desde 06/11 a conversa vai pela rede Wi-Fi; o cabo instala o app e, sem
- * Wi-Fi, e a alternativa (adb reverse). E o canal Beta do Developer Center
- * substitui o modo desenvolvedor do Meta AI, que precisa ficar desligado.
+ * A conversa vai pela rede Wi-Fi; o cabo instala o app e, sem Wi-Fi, e a
+ * alternativa (adb reverse). O canal Beta do Developer Center substitui o
+ * modo desenvolvedor do Meta AI, que precisa ficar desligado.
  *
  * Onde o telefone sabe responder, o passo confere sozinho (Settings.Global,
  * rotas de audio, conexao com o servidor). As chaves do Meta AI ficam dentro do
- * app da Meta e nao sao visiveis daqui: esse passo so pede para conferir.
+ * app da Meta: esse passo so pede para conferir.
  */
 
 private enum class Conferencia { MODO_DESENVOLVEDOR, DEPURACAO_USB, META_AI, OCULOS, SERVIDOR }

@@ -1,19 +1,16 @@
 // Folha de conferencia dos 35 textos de orientacao ("o que fazer").
 //
-// Existe porque a orientacao e o unico texto do projeto que pode machucar
-// alguem: aparencia errada vira luz identificada errada, orientacao errada sobre
-// luz de advertencia vira conselho errado para quem esta dirigindo. Os textos
-// foram escritos a mao como parafrase do manual e precisam do Leo conferindo
-// cada um contra a pagina citada e contra o painel do carro.
+// A orientacao e o texto do projeto que pode machucar alguem: orientacao
+// errada sobre luz de advertencia vira conselho errado para quem dirige. Os
+// textos sao parafrase do manual escrita a mao, e cada um precisa ser
+// conferido contra a pagina citada e contra o painel do carro.
 //
-// A conferencia fica em arquivo proprio (dados/conferencia-orientacao.json) e
-// nao no campo `conferido` de orientacao.json, por dois motivos:
-//   1. orientacao.json e dado do dominio; a ferramenta de conferencia nao
-//      reescreve dado do dominio.
-//   2. Cada marcacao guarda a impressao digital do que foi conferido (fala,
-//      urgencia, paginas e alerta). Se o texto mudar depois, a marcacao deixa de
-//      valer sozinha. Um `conferido: true` solto continuaria afirmando uma
-//      conferencia que nao cobre mais o texto atual.
+// A conferencia fica em dados/conferencia-orientacao.json, e nao num campo de
+// orientacao.json, por dois motivos:
+//   1. a ferramenta de conferencia nao reescreve dado do dominio;
+//   2. cada marcacao guarda a impressao digital do que foi conferido (fala,
+//      urgencia, paginas e alerta). Se o texto mudar, a marcacao deixa de
+//      valer sozinha.
 import { createHash } from "node:crypto";
 import * as fsPadrao from "node:fs/promises";
 import path from "node:path";
@@ -21,8 +18,8 @@ import { falaDaLuz, limpo, ALERTA_NAO_PROSSEGUIR } from "./dominios/simbolos.js"
 
 export const ESTADOS = ["ok", "corrigir"];
 
-// As luzes de parar primeiro: se o Leo conferir so uma parte numa sentada, que
-// seja a parte em que o erro custa mais.
+// As luzes de parar primeiro: quem conferir so uma parte numa sentada confere
+// a parte em que o erro custa mais.
 const ORDEM_URGENCIA = { parar: 0, oficina: 1, conferir: 2, informativa: 3 };
 
 const TETO_NOTA = 2000;
@@ -56,7 +53,7 @@ export function montarFolha({ catalogo, aparencias, orientacoes, indice }, confe
       aparencia: aparencias.simbolos?.[String(s.id)]?.aparencia ?? "",
       urgencia: o?.urgencia ?? null,
       nota_do_dado: o?.nota ?? null,
-      // O alerta sai antes da fala; o Leo confere os dois juntos porque e assim
+      // O alerta sai antes da fala; os dois se conferem juntos porque e assim
       // que o motorista ouve.
       alerta: s.nao_prosseguir ? ALERTA_NAO_PROSSEGUIR : null,
       fala: falaDaLuz(s, o),

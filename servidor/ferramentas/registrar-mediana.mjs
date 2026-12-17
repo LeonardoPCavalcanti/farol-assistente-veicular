@@ -3,7 +3,7 @@
 //
 //   node ferramentas/registrar-mediana.mjs <csv> <coluna> [<dominio>]
 //
-// Para rodadas do medir-latencia anteriores ao registro (28/10), como a de
+// Para rodadas do medir-latencia anteriores ao registro, como a de
 // 26/10 que deu os 153 ms do manual sem LLM citados na ADR 4b.
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";

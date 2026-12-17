@@ -1,4 +1,4 @@
-// Segundo dominio (31/10): telemetria gravada do App2Car. As frases sao de
+// Segundo dominio: telemetria gravada do App2Car. As frases sao de
 // teste, nao do gabarito; o CSV pequeno abaixo e inventado para o teste e so
 // serve para conferir a conta, a viagem real fica em dados/telemetria.
 import { test } from "node:test";

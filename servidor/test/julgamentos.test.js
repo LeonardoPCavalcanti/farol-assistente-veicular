@@ -82,7 +82,7 @@ for (const [nome, l] of Object.entries(lojas)) {
   });
 
   // /api/metricas compara os dois PRIMEIROS avaliadores; a ordem tem que ser a
-  // mesma nas duas lojas e nao depender de quem julgou antes (ruling 14).
+  // mesma nas duas lojas e nao depender de quem julgou antes.
   caso("avaliadores em ordem alfabetica, sem o que ficou vazio", async (loja) => {
     const g = (avaliador, id, classe) => loja.gravar({ avaliador, id, classe, nota: "", commit: "abc" });
     await g("zeca", "G001", "incorreta");
@@ -311,7 +311,7 @@ test("arquivo: listar e o primeiro gravar juntos nao perdem o julgamento", async
 });
 
 // Com RESPOSTAS_CONGELADAS o console julga o arquivo, nao o sistema de agora:
-// o texto que o Leo le tem que ser o mesmo que os juizes leram. O roteador que
+// o texto que o autor le tem que ser o mesmo que os juizes leram. O roteador que
 // conta chamadas prova que nada e gerado; a loja do banco que lanca prova que o
 // julgamento nao vai para a loja de sempre, nem com o banco ligado.
 test("respostas congeladas: o console serve o arquivo, nao chama o roteador e grava ao lado dele", async () => {

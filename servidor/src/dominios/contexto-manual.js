@@ -1,38 +1,22 @@
 // Montagem do prompt do dominio do manual, separada para que a ferramenta de
-// medicao use exatamente o mesmo codigo que o servidor. As estrategias existem
-// para medir quanto contexto o modelo precisa: o padrao de producao e
-// trechos-4 e o resto so entra pela medicao.
+// medicao use o mesmo codigo que o servidor. O padrao e trechos-4; as outras
+// estrategias existem para medir quanto contexto o modelo precisa.
 
 import { tokenizar } from "../busca/lexical.js";
 import { frasesDoTexto } from "../conversa/frases.js";
 
-// Prompt medido, nao escrito de primeira.
+// A ordem das regras foi ajustada por teste com um modelo pequeno (1,5B), que
+// segue a primeira instrucao que ve:
+//   1. mandar RESPONDER primeiro, e so depois falar em recusar;
+//   2. recusar so quando "o trecho nao tem a informacao";
+//   3. proibir primeira pessoa: o modelo respondia "nao posso continuar
+//      dirigindo" quando o motorista perguntava se ELE podia seguir.
+// O veiculo vai com motorizacao e cambio (1.0 TSI automatico) para o modelo
+// nao misturar outras versoes do Polo.
 //
-// A primeira versao abria falando em recusar, e um modelo de 1,5B seguia a
-// primeira instrucao que via. Medido em 22/10 com Qwen2.5-1.5B rodando local:
-// ele recusava "onde fica o macaco do carro" mesmo com o trecho da pagina 163
-// na frente, dizendo exatamente onde fica. Tres mudancas consertaram 5 dos 6
-// casos da bateria, sem treinar nada:
-//
-//   1. mandar RESPONDER primeiro, e so depois falar em recusar
-//   2. definir recusa pelo criterio certo, "o trecho nao tem a informacao", e
-//      nao "a pergunta parece dificil"
-//   3. proibir primeira pessoa, porque o modelo respondia "nao posso continuar
-//      dirigindo" quando o motorista perguntava se ELE podia seguir
-//
-// O veiculo vai com motorizacao e cambio desde 28/10: o manual indexado e o do
-// 1.0 TSI automatico, e "Polo 2019" deixava o modelo misturar outras versoes
-// com os trechos (plano da linha de base, rodada 2).
-//
-// A regra 4 tem duas variantes. "duas-frases" e a de producao. "essencial"
-// existe so para a medida da rodada 2: na rodada 1, 6 das 24 respostas do
-// sistema sairam certas e incompletas, e o limite de duas frases e o suspeito.
-// So vira padrao se a medida disser que nao troca incompletude por erro.
-// Medido na rodada 2: nao reduziu (incompleta 5 para 8); fica so para registro.
-//
-// "instrucao" e a rodada 3 (plano 2026-10-28-instrucao-executavel): o parecer
-// do Leo pediu resposta que qualquer pessoa consiga executar, e notou figura
-// citada para quem so ouve. Acrescenta as regras 6 a 8.
+// Variantes da regra 4: "duas-frases" e a de producao; "essencial" ficou so
+// para registro (aumentou as respostas incompletas). "instrucao" acrescenta as
+// regras 6 a 8: resposta executavel por qualquer pessoa, sem citar figura.
 const REGRA_4 = {
   "duas-frases": "4. No maximo duas frases curtas, em linguagem falada, sem listas e sem marcadores, ",
   essencial: "4. Diga o essencial da resposta completo, no menor numero de frases curtas que o cubra, " +
@@ -117,9 +101,9 @@ export function montarMensagens(achados, pergunta, opcoes = {}) {
   // A marca existe so para a medicao derrotar o cache de prefixo do provedor;
   // o servidor nunca passa marca.
   const prefixo = opcoes.marca ? `[${opcoes.marca}] ` : "";
-  // Continuacao (rodada 3): o motorista disse sim a "Quer que eu continue?".
-  // A pergunta e a mesma e o que ja foi falado vai junto, para o modelo seguir
-  // do passo seguinte em vez de recomecar.
+  // Continuacao: o motorista disse sim a "Quer que eu continue?". A pergunta e
+  // a mesma e o que ja foi falado vai junto, para o modelo seguir do passo
+  // seguinte em vez de recomecar.
   const continuar = opcoes.continuar
     ? `\n\nVoce ja disse ao motorista: ${JSON.stringify(opcoes.continuar)}\n` +
       "Ele pediu para continuar. Diga os passos seguintes, sem repetir os que ja foram ditos, " +

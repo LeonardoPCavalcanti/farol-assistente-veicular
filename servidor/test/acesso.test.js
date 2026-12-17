@@ -85,7 +85,7 @@ test("servidor.js passa toda requisicao HTTP e todo handshake pela regra", async
   for (const i of usos) assert.match(fonte.slice(i - 30, i), /try \{\s*\S*\s*=?\s*$/, `new URL(req.url) fora de try na posicao ${i}`);
 });
 
-// Sessao do navegador (05/11): o cookie da /entrar vale como o Bearer.
+// Sessao do navegador: o cookie da /entrar vale como o Bearer.
 const fora = { host: "192.168.0.10:8787" };
 const AGORA = 1_800_000_000_000;
 

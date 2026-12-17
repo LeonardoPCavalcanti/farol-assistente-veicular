@@ -98,7 +98,7 @@ html[data-anim="on"] .estado:not([data-estado="ligado"]) .ponto-vivo.pulsa{anima
 .painel > .cartao{padding:18px; min-width:0}
 .cartao h2{margin:0 0 12px; font-size:13.5px; font-weight:600; color:var(--tinta-2)}
 
-/* Instrumento: o TTFA mediano contra o orcamento de 2 s (ADR 7). */
+/* Instrumento: o TTFA mediano contra o orcamento de 2 s. */
 .mostrador{position:relative}
 .mostrador svg{display:block; width:100%; max-width:280px; height:auto; margin:0 auto; overflow:visible}
 .mostrador svg text{font-family:var(--f); font-variant-numeric:tabular-nums}
@@ -424,7 +424,7 @@ html[data-anim="on"] .procurando{animation:respira 1.6s ease-in-out infinite}
 
 <script>
 // crypto.randomUUID so existe em contexto seguro (https ou localhost): pela
-// rede, em http, o monitor quebrava ao abrir (conferido em 05/11). O
+// rede, em http, o monitor quebrava ao abrir. O
 // getRandomValues existe em qualquer contexto.
 function novoId() {
   if (crypto.randomUUID) return crypto.randomUUID();

@@ -463,7 +463,7 @@ test("fluxo que quebra com voz: erro e a ultima mensagem, nenhum audio depois de
   assert.equal(msgs.filter((m) => m.tipo === "erro").length, 1);
 });
 
-// Plano de latencia com voz (29/10): a primeira frase longa parte na virgula,
+// Plano de latencia com voz: a primeira frase longa parte na virgula,
 // no texto pronto e no fluxo, e a resposta continua sendo as parciais unidas.
 const LONGA =
   "A luz amarela que acendeu pode indicar que um ou mais pneus estão com pouco ar, " +

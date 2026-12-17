@@ -11,7 +11,7 @@ import { versaoDoCodigo } from "../src/banco/versao.js";
  * A recusa do conjunto, uma so para quem mede o dev (ablacao, robustez,
  * congelador). "dev" escrito e aceito e sai dos argumentos; "reserva" e
  * recusada (com aceitaMarco, so passa junto de --marco, que quem passa e o
- * Leo); "tudo" sempre, porque contem a reserva. Cada ferramenta da a propria
+ * autor); "tudo" sempre, porque contem a reserva. Cada ferramenta da a propria
  * mensagem.
  * @param {string[]} args
  * @param {{reserva:string, tudo?:string, aceitaMarco?:boolean}} opcoes

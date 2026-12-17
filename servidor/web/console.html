@@ -296,7 +296,7 @@ textarea.nota{min-height:72px; font-size:14.5px}
 
 <script>
 // crypto.randomUUID so existe em contexto seguro (https ou localhost): pela
-// rede, em http, o monitor quebrava ao abrir (conferido em 05/11). O
+// rede, em http, o monitor quebrava ao abrir. O
 // getRandomValues existe em qualquer contexto.
 function novoId() {
   if (crypto.randomUUID) return crypto.randomUUID();
@@ -307,7 +307,7 @@ function novoId() {
 }
 
 // A definicao fica no botao porque so o nome nao basta: no primeiro julgamento
-// das 62 (28/10), "recusa correta" foi lida como "precisa de correcao" e uma
+// das 62, "recusa correta" foi lida como "precisa de correcao" e uma
 // recusa certa virou "correta e fundamentada", e o kappa com os juizes deu 0,04.
 // O texto e a regua dos juizes (julgamento.mjs, R1 a R4) em uma linha.
 const CLASSES = [

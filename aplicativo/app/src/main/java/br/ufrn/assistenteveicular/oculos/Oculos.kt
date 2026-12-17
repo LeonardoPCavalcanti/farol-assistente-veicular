@@ -17,12 +17,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /*
- * Os oculos vistos pelo telefone, sem o DAT (06/11/2026). O que da para saber
- * sem permissao nova: se o Bluetooth esta ligado e quais aparelhos Bluetooth o
- * Android oferece como rota de audio. Os Ray-Ban Meta aparecem como fone (A2DP,
- * a resposta sai por eles) e como headset de chamada (HFP/SCO, o microfone
- * deles). Isso prova a conexao Bluetooth, nao uma sessao do DAT: a tela diz
- * exatamente isso e nada alem.
+ * Os oculos vistos pelo telefone, sem o DAT. Sem permissao nova da para saber
+ * se o Bluetooth esta ligado e quais aparelhos o Android oferece como rota de
+ * audio. Os Ray-Ban Meta aparecem como fone (A2DP, a resposta sai por eles) e
+ * como headset de chamada (HFP/SCO, o microfone deles). Isso prova a conexao
+ * Bluetooth, nao uma sessao do DAT, e a tela diz so isso.
  */
 
 const val PACOTE_META_AI = "com.facebook.stella"

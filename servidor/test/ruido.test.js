@@ -133,7 +133,7 @@ test("as alteracoes do nivel anterior continuam no seguinte", () => {
   assert.ok(conferidas > 0, "nenhuma alteracao leve em 120 frases");
 });
 
-// Achado depois da primeira medida (26/10): o sorteio nao levava o texto na
+// Achado depois da primeira medida: o sorteio nao levava o texto na
 // chave, entao todas as perguntas de uma semente recebiam a mesma muleta na
 // mesma fracao de posicao, e a palavra de mesmo indice o mesmo sorteio. Com
 // 62 perguntas, cada semente media uma muleta so. O sorteio tem de ser

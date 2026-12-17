@@ -1,4 +1,4 @@
-// Metricas sem juiz da Emenda 3 (31/10). As respostas e trechos daqui sao de
+// Metricas sem juiz da Emenda 3. As respostas e trechos daqui sao de
 // teste; os casos de G041 e do "2019" repetem o que a primeira rodada contra o
 // braco N mostrou: o primeiro e invencao, o segundo e o carro do prompt.
 import { test } from "node:test";

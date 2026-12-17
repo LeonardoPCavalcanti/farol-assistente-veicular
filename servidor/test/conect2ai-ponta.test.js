@@ -1,4 +1,4 @@
-// P5 do plano do segundo dominio (31/10): um turno de ponta a ponta pelo
+// P5 do plano do segundo dominio: um turno de ponta a ponta pelo
 // WebSocket /ws/dialogo, com a mensagem `pergunta` exatamente como o
 // aplicativo monta (Protocolo.kt, protocolo v1), responde do dominio
 // conect2ai. Servidor de verdade em processo filho, sem LLM, voz nem banco.

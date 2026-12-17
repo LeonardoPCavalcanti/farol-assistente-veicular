@@ -4,7 +4,7 @@
 // Le o juiz a5 (cinco desfechos, lacrado) sobre os quatro bracos: B linha de
 // base, S0 sistema da rodada 1, S1 com o veiculo nomeado, S2 com o essencial
 // completo. As tres comparacoes do plano, pareadas por pergunta, com o teste do
-// sinal exato sobre os discordantes. PROVISORIO pelo juiz A ate o Leo julgar.
+// sinal exato sobre os discordantes. PROVISORIO pelo juiz A ate o autor julgar.
 // Do juiz sai so contagem; braco sem veredito valido em alguma das 24 recusa a
 // medida inteira.
 import { readFile } from "node:fs/promises";

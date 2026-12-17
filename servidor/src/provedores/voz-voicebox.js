@@ -1,14 +1,12 @@
-// Voz pelo Voicebox (jamiepine/voicebox), o estudio local da ADR 4: Kokoro em
-// CPU, sem rede para fora e sem chave, atras da mesma porta do Piper.
+// Voz pelo Voicebox (jamiepine/voicebox): Kokoro em CPU, sem rede para fora e
+// sem chave, atras da mesma porta do Piper.
 //
-// O /generate/stream do Voicebox (API 0.5.0) nao e incremental: medido em
-// 28/10, o primeiro byte sai junto com o ultimo (1,3 s para uma frase curta e
-// 9 s para quatro passos, em CPU e aquecido). Por isso a unidade aqui e a
-// frase, como no Piper: o turno ja corta o texto do LLM em frases, e o primeiro
-// som espera so a sintese da primeira.
+// O /generate/stream do Voicebox nao e incremental: o primeiro byte sai junto
+// com o ultimo. Por isso a unidade aqui e a frase, como no Piper: o turno ja
+// corta o texto do LLM em frases, e o primeiro som espera so a primeira.
 //
-// O Voicebox fala por perfil de voz. O perfil deste servidor e criado uma vez,
-// com nome fixo, e reaproveitado; o Voicebox fica com ele entre execucoes.
+// O perfil de voz deste servidor e criado uma vez, com nome fixo, e
+// reaproveitado entre execucoes.
 
 export const PREFIXO_DO_PERFIL = "assistente-veicular-";
 
@@ -112,10 +110,9 @@ export function criarVozVoicebox({ base, voz, taxa = 24000, limiteMs = 20000, bu
     }
   }
 
-  // A primeira sintese do Kokoro carrega o modelo (6,5 s medidos); aquecer na
-  // criacao tira esse custo do primeiro turno. Quem nao espera `pronta` nao
-  // pode derrubar o processo com rejeicao sem tratamento quando o Voicebox
-  // esta fechado: a falha volta em cada frase, com o motivo.
+  // A primeira sintese carrega o modelo (alguns segundos); aquecer na criacao
+  // tira esse custo do primeiro turno. Com o Voicebox fechado, a falha volta
+  // em cada frase, com o motivo, sem derrubar o processo.
   const pronta = sintetizarUma("Pronto.").then(() => undefined);
   pronta.catch(() => {});
 

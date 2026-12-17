@@ -1,45 +1,33 @@
-// Roteador. Escolhe qual dominio responde.
+// Roteador: escolhe qual dominio responde.
 //
-// E o unico componente que o aplicativo conhece. Acrescentar um dominio novo e
-// registrar aqui, e nada no Android muda. O cartao C1 mede exatamente isso.
+// E o unico componente que o aplicativo conhece. Um dominio novo se registra
+// aqui, sem mudar nada no Android.
 //
-// A decisao e por tentativa ordenada e nao por classificador treinado: cada
-// dominio ja sabe dizer se a pergunta e sua, devolvendo suportada: false. Isso
-// mantem o conhecimento de dominio dentro do dominio, que e a regra da ADR 6.
+// A escolha e por tentativa ordenada, nao por classificador: cada dominio diz
+// se a pergunta e sua (suportada: false quando nao e). Assim o conhecimento
+// de cada dominio fica dentro dele.
 
 import { recusa } from "./base.js";
 import { config } from "../config.js";
 
-// Duas estrategias de decisao, para comparar em vez de assumir.
-//
-//   "especificidade"  responde o primeiro dominio que declara a pergunta como
-//                     sua e passa do limiar, na ordem de registro, do mais
-//                     especifico para o mais geral.
+// Estrategias:
+//   "especificidade"  responde o primeiro dominio, na ordem de registro, que
+//                     aceita a pergunta e passa do limiar.
 //   "confianca"       responde o dominio de maior confianca.
 //
-// Medido no gabarito: "acendeu a luz amarela do ABS" ia para o manual na
-// estrategia por confianca, porque o manual recupera varias paginas falando de
-// ABS com escore alto, enquanto o dominio de simbolos dava a resposta certa com
-// confianca menor. Confianca entre dominios diferentes nao e comparavel: cada
-// um calcula a sua de um jeito proprio. Especificidade nao tem esse problema.
+// Especificidade e o padrao porque confiancas de dominios diferentes nao se
+// comparam. Por confianca, "acendeu a luz amarela do ABS" ia para o manual
+// (muitas paginas sobre ABS com escore alto), mas quem acerta e o de simbolos.
 //
-// `alertaNaRecusa` (plano 2026-11-05-alerta-de-parada): um dominio que
-// suporta a pergunta com alerta de parada, mesmo abaixo do limiar, encerra a
-// busca. O turno vira recusa com o alerta, e o dominio seguinte nao recebe a
-// pergunta. Desligado ate a medida.
-//
-// `reivindicacao` (plano 2026-11-05-reivindicacao-por-cobertura): o dominio
-// que suporta a pergunta abaixo do limiar deixa a `cobertura_termos` dele
-// como reivindicacao. Um dominio seguinte so leva a pergunta se explicar pelo
-// menos a mesma fracao dos termos; senao o turno vira recusa. As confiancas
-// continuam incomparaveis; a cobertura e comparavel porque todos contam os
-// mesmos termos. Dominio que nao declara cobertura nao reivindica nada.
-//
-// `guardaDeSeguranca` (plano 2026-11-05-guarda-de-seguranca): o dominio que
-// suporta a pergunta abaixo do limiar e marca `reivindica` (no manual: a
-// pergunta cita um componente de caso de "Nao prosseguir") encerra a busca, e
-// o turno vira recusa. Quem decide o que reivindicar e o dominio; o roteador
-// so le o campo.
+// Opcoes (config.js diz quais ficam ligadas):
+//   alertaNaRecusa     dominio que aceita a pergunta com alerta de parada,
+//                      mesmo abaixo do limiar, encerra a busca: o turno vira
+//                      recusa com o alerta.
+//   reivindicacao      dominio abaixo do limiar deixa a sua cobertura_termos;
+//                      um dominio seguinte so leva a pergunta se cobrir pelo
+//                      menos a mesma fracao dos termos.
+//   guardaDeSeguranca  dominio abaixo do limiar que marca `reivindica`
+//                      encerra a busca, e o turno vira recusa.
 export function criarRoteador(dominios, estrategia = "especificidade",
   { alertaNaRecusa = false, reivindicacao = false, guardaDeSeguranca = false } = {}) {
   return {
@@ -117,10 +105,8 @@ export function criarRoteador(dominios, estrategia = "especificidade",
             : barrado ? `reivindicada: ${barrado} explicava menos termos da pergunta`
             : melhor?.resposta.vetado ? "fora de escopo pelo porteiro"
             : melhor ? "confianca abaixo do limiar" : "nenhum dominio suportou",
-          // A confianca da recusa e sempre 1 (base.js). Sem esta, o congelado
-          // nao dizia o quanto o melhor dominio ficou abaixo do limiar, e em
-          // 28/10 isso fez a confianca de uma recusa passar por confianca da
-          // busca.
+          // A confianca da recusa e sempre 1 (base.js); esta guarda quanto o melhor
+          // dominio ficou abaixo do limiar.
           confiancaDominio: melhor ? melhor.resposta.confianca : null,
         };
       }

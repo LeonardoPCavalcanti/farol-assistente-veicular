@@ -1,5 +1,5 @@
 // As tres ferramentas do julgamento pela linha de comando. O que importa aqui e
-// o que sai no terminal: a concordancia sem o julgamento do Leo nao pode
+// o que sai no terminal: a concordancia sem o julgamento do autor nao pode
 // imprimir rotulo nem id por pergunta, e o congelador recusa a reserva antes de
 // carregar qualquer coisa. Nenhum teste chama rede: o congelador e o
 // prejulgador param na validacao dos argumentos.

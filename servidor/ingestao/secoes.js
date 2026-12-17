@@ -4,8 +4,7 @@
 // N e a pagina onde o capitulo comeca: as paginas 221 a 223 apontam para 219,
 // o inicio da troca de roda. Procedimento longo atravessa paginas, e a busca
 // acha a pagina onde estao as palavras da pergunta, nao a sequencia toda; a
-// secao e o que liga as paginas (plano 2026-10-29-recuperacao-por-secao, regras
-// fixadas antes do codigo).
+// secao e o que liga as paginas (docs/rodadas/planos/2026-10-29-recuperacao-por-secao.md).
 //
 //   node ingestao/secoes.js            (acrescenta `secao` em dados/indice.json)
 //

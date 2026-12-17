@@ -151,7 +151,7 @@ test("medida da rodada 3: citacao de figura, palavras e mediana", async () => {
   assert.equal(mediana([]), null);
 });
 
-// Adjudicacao das 48 (plano 2026-10-29-adjudicacao-48).
+// Adjudicacao das 48.
 test("adjudicacao: decisiva e so onde exatamente uma regua diz incorreta", async () => {
   const { selecionarParaAdjudicar } = await import("../ferramentas/adjudicar-48.mjs");
   const marcasLeo = {

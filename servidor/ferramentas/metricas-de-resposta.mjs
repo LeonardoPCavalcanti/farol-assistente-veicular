@@ -42,7 +42,7 @@ export function especificosDe(texto) {
  * Os especificos que nao aparecem em nenhum trecho nem no prompt de sistema,
  * como palavra inteira. O prompt entra porque diz o carro ("Polo 1.0 TSI
  * 2019"): na primeira rodada contra o braco N, 3 dos 6 acusados eram o "2019"
- * dele, artefato do medidor e nao invencao (31/10).
+ * dele, artefato do medidor e nao invencao.
  */
 export function inventados(texto, trechos, permitido = SISTEMA) {
   const fonte = [...trechos.map((t) => t.texto ?? t), permitido].join("\n");

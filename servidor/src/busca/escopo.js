@@ -1,11 +1,10 @@
-// Porteiro de escopo (docs/rodadas/planos/2026-11-27-porteiro-de-escopo.md).
+// Porteiro de escopo.
 //
-// A recusa do manual dependia so de casamento de palavras: BM25 e cobertura.
-// Com o texto do manual limpo (indice v2), "que horas sao" passou a casar com
-// uma frase sobre tempo de viagem e nenhum limiar separava as duas coisas. O
-// porteiro olha o assunto: compara a pergunta com exemplos de pergunta deste
-// carro e com exemplos de pedido que nada tem a ver com carro, pelo embedding
-// de frase, e veta quando o exemplo mais parecido e de fora.
+// So com casamento de palavras, "que horas sao" casava com uma frase do manual
+// sobre tempo de viagem, e nenhum limiar separava as duas coisas. O porteiro
+// olha o assunto: compara a pergunta, pelo embedding de frase, com exemplos de
+// pergunta deste carro e com exemplos de pedido sem relacao com carro, e veta
+// quando o exemplo mais parecido e de fora.
 //
 // So veta. Quem responde continua sendo o dominio, com o limiar dele.
 

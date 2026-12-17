@@ -1,10 +1,8 @@
 package br.ufrn.assistenteveicular.turno
 
 // A entrada no Farol: endereco do servidor e chave de acesso, conferidos no
-// /saude antes de salvar. Ate 05/11 o aplicativo abria direto na conversa,
-// ligado a ws://localhost:8787, e quem usava pela rede descobria o erro so
-// quando a primeira pergunta falhava. Agora a primeira tela pergunta onde esta
-// o servidor e so deixa seguir quando ele respondeu.
+// /saude antes de salvar. Assim quem usa pela rede descobre um endereco errado
+// na primeira tela, e nao quando a primeira pergunta falha.
 
 /** O que a tela de entrada mostra enquanto confere. */
 sealed interface EstadoDaEntrada {
@@ -25,9 +23,8 @@ fun problemaNoEndereco(endereco: String): String? {
 }
 
 /**
- * O que a entrada vira quando o usuario mexe num campo. Ate 06/11 a recusa
- * ficava na tela depois de corrigir o endereco ou a chave, e parecia que a
- * correcao tambem tinha sido recusada.
+ * O que a entrada vira quando o usuario mexe num campo: a recusa anterior sai
+ * da tela, para nao parecer que a correcao tambem foi recusada.
  */
 fun aoEditarCampo(estado: EstadoDaEntrada): EstadoDaEntrada =
   if (estado is EstadoDaEntrada.Recusada) EstadoDaEntrada.Parada else estado

@@ -1,5 +1,5 @@
 // Resposta extrativa: sem LLM, fala uma ou duas frases inteiras do manual em
-// vez de so a pagina (docs/rodadas/planos/2026-11-27-resposta-extrativa.md).
+// vez de so a pagina.
 //
 // Nada aqui gera texto. Toda frase devolvida e literal do trecho, depois de
 // limpo: o que o motorista ouve esta escrito no manual, na pagina citada.

@@ -13,7 +13,7 @@ const INSERIR_TURNO = `insert into turno (${COLUNAS_TURNO.join(", ")})
   values (${COLUNAS_TURNO.map((_, i) => `$${i + 1}`).join(", ")})`;
 
 // Reabrir zera encerrada_em e mantem o resto da primeira abertura: o app
-// reconecta com o mesmo id, e a sessao continua sendo a mesma (ruling 7).
+// reconecta com o mesmo id, e a sessao continua a mesma.
 const ABRIR_SESSAO = `insert into sessao (id, origem, commit_git, config, id_bateria, observacao)
   values ($1, $2, $3, $4, $5, $6)
   on conflict (id) do update set encerrada_em = null`;

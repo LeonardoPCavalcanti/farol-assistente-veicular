@@ -6,7 +6,7 @@ import { criarDialogo } from "../src/conversa/dialogo.js";
 
 // Dominio falso que pergunta a cor, e depois, com a pergunta juntada,
 // estreita para duas luzes com alerta. A fala da cor sozinha so rende o
-// pedido generico de desenho (plano 2026-11-05-alerta-em-dois-turnos).
+// pedido generico de desenho.
 const PEND = { dominio: "luzes", pergunta: "o fluido de freio esta baixo", pediuCor: true };
 const luzes = {
   nome: "luzes",

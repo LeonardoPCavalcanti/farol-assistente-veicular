@@ -1,20 +1,18 @@
-// Dominio de telemetria: responde sobre a viagem a partir do que o App2Car
-// gravou. E o segundo dominio do trabalho, na versao minima do cartao C1
-// (docs/rodadas/planos/2026-10-31-segundo-dominio.md).
+// Dominio de telemetria: responde sobre a viagem a partir de uma gravacao do
+// App2Car. E o segundo dominio do trabalho.
 //
-// Existe para provar que a camada e camada: a natureza e outra (numero de
-// sensor, sem recuperacao de texto e sem LLM), e plugar este arquivo nao muda
+// Existe para provar que a camada e reutilizavel: a natureza e outra (numero
+// de sensor, sem busca de texto e sem LLM), e plugar este arquivo nao muda
 // nenhuma linha do aplicativo Android.
 //
-// A fonte e dado real: as viagens de 12/08/2026 publicadas pelo laboratorio em
+// A fonte sao as viagens publicadas pelo laboratorio em
 // conect2ai/WPMC-2026-Glasses2Car (licenca em dados/telemetria/LICENSE),
-// copiadas uma vez para dados/telemetria e lidas do disco. O Farol e um
-// projeto isolado: nao se conecta ao App2Car nem a nenhuma API do
-// laboratorio. O nome "conect2ai" ficou por ser o id do dominio no registro.
+// copiadas para dados/telemetria e lidas do disco. O Farol nao se conecta ao
+// App2Car nem a nenhuma API do laboratorio; "conect2ai" e so o id do dominio.
 //
-// Regra do plano: so se diz o que a gravacao mede. Emissao nao esta nela, e o
-// comportamento vem como codigo numerico sem legenda, entao nos dois casos a
-// resposta diz que nao foi registrado em vez de traduzir ou estimar.
+// So se diz o que a gravacao mede. Emissao nao esta nela, e o comportamento
+// vem como codigo sem legenda: nos dois casos a resposta diz que nao foi
+// registrado, em vez de traduzir ou estimar.
 
 import { readFileSync } from "node:fs";
 import { naoSuportada } from "./base.js";
@@ -22,7 +20,7 @@ import { tokenizar } from "../busca/lexical.js";
 
 // Vocabulario portado sem acrescimo de VoiceIntent.swift do Glasses2Car, na
 // mesma ordem de prioridade e com o mesmo casamento por substring do texto em
-// minusculas e sem acento. Nao foi escrito olhando o gabarito (regra 2).
+// minusculas e sem acento. Nao foi escrito olhando o gabarito.
 const INTENCOES = [
   ["comportamento", ["dirigindo", "direcao", "conducao", "comportamento",
     "driving", "drive", "behavior"]],
@@ -32,8 +30,8 @@ const INTENCOES = [
 ];
 
 // casamento "substring" e o do Glasses2Car; "palavra" exige a palavra
-// inteira (plano 2026-11-05-interferencia-entre-dominios.md): por substring,
-// "last" casa "plastico" e "direcao" casa "direcao eletrica".
+// inteira: por substring, "last" casa "plastico" e "direcao" casa "direcao
+// eletrica".
 export function intencaoDe(pergunta, casamento = "substring") {
   const t = String(pergunta ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const palavrasDoTexto = new Set(t.split(/[^a-z0-9]+/).filter(Boolean));
@@ -46,8 +44,8 @@ export function intencaoDe(pergunta, casamento = "substring") {
 
 /**
  * Fracao dos termos da pergunta (tokenizar, o mesmo de todos os dominios) que
- * o vocabulario da intencao explica. E o lado do conect2ai no contrato de
- * reivindicacao (plano 2026-11-05-reivindicacao-por-cobertura.md).
+ * o vocabulario da intencao explica. E o lado deste dominio na reivindicacao
+ * por cobertura (roteador.js).
  */
 export function coberturaDaIntencao(pergunta, intencao, casamento = "substring") {
   const palavras = INTENCOES.find(([nome]) => nome === intencao)?.[1] ?? [];

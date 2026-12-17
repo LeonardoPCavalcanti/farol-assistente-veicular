@@ -1,10 +1,10 @@
-// Saida do banco para a planilha do plano de validacao. Funcoes puras, para
-// serem testadas sem Postgres.
+// Saida do banco para a planilha de validacao. Funcoes puras, testaveis sem
+// Postgres.
 
 /**
- * Colunas do turnos.csv do plano de validacao, na ordem dele, seguidas das que
- * so o banco tem. A planilha e o formato que o TCC consome; manter as colunas
- * dela primeiro deixa colar a exportacao por cima sem remapear nada.
+ * Colunas do turnos.csv da planilha de validacao, na ordem dela, seguidas das
+ * que so o banco tem. Com as da planilha primeiro, a exportacao cola por cima
+ * sem remapear nada.
  */
 export const COLUNAS_TURNOS = [
   "id_bateria", "id_turno", "config", "pergunta", "t_fim_fala_ms", "t_texto_final_ms",
@@ -17,9 +17,8 @@ export const COLUNAS_TURNOS = [
 function celula(v) {
   if (v === null || v === undefined) return "";
   let s;
-  // Data em ISO 8601 UTC (2026-10-22T13:05:00.000Z): o pg devolve timestamptz
-  // como Date, e String(date) sairia no fuso e no idioma da maquina que
-  // exportou, o que a planilha nao ordena nem compara entre maquinas.
+  // Data em ISO 8601 UTC: o pg devolve timestamptz como Date, e String(date)
+  // sairia no fuso e no idioma da maquina, que a planilha nao ordena.
   if (v instanceof Date) s = v.toISOString();
   // jsonb chega do pg como objeto; String() daria "[object Object]".
   else if (typeof v === "object") s = JSON.stringify(v);
@@ -41,9 +40,8 @@ export function linhaDaExportacao(r) {
   return {
     id_bateria: r.id_bateria,
     // Turno sem id do app (console, gabarito, HTTP) ainda precisa de chave
-    // unica na planilha. `||` e nao `??`: id vazio do app tambem nao e chave.
-    // O recuo usa o id bigserial do turno, e nao o seq: o seq recomeca quando o
-    // servidor reinicia ou a sessao ociosa expira (ruling 9), e repetiria a chave.
+    // unica. `||` e nao `??`: id vazio tambem nao e chave. O recuo usa o id do
+    // turno, e nao o seq, que recomeca quando o servidor reinicia.
     id_turno: r.id_turno_app || `${r.id_sessao}:${r.id ?? ""}`,
     config: r.config,
     pergunta: r.pergunta,
@@ -55,8 +53,7 @@ export function linhaDaExportacao(r) {
     id_sessao: r.id_sessao,
     origem: r.origem,
     // O do turno primeiro: a sessao atravessa reinicios do servidor e guarda
-    // so o commit da abertura (ruling 12). Turnos anteriores a migracao 002
-    // nao tem o seu, e o da sessao e o melhor que existe para eles.
+    // so o commit da abertura. Turnos anteriores a migracao 002 nao tem o seu.
     commit_git: r.commit_git ?? r.commit_sessao,
     seq: r.seq,
     dominio: r.dominio,

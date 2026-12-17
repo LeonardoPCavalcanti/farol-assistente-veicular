@@ -40,12 +40,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import br.ufrn.assistenteveicular.turno.Voz
 
-// Perguntas de exemplo no jeito de falar do motorista. Sao so sugestao de
-// fala: nada aqui decide para onde a pergunta vai (o servidor decide).
-// Conferidas em 29/10 na configuracao da bancada (lexical, limiar 0,275): a
-// pressao do pneu e o farol de neblina eram recusados, e "a luz da bateria",
-// sem cor, respondia sobre a bateria do celular. Sugestao que falha ensina o
-// motorista a desistir; as falhas continuam medidas no gabarito, nao aqui.
+// Perguntas de exemplo no jeito de falar do motorista. Sao so sugestao: quem
+// decide para onde a pergunta vai e o servidor. Ficam so as que o sistema
+// responde bem, porque sugestao que falha ensina o motorista a desistir.
 private val EXEMPLOS = listOf(
   "Acendeu uma luz amarela de pneu",
   "Onde fica o estepe?",

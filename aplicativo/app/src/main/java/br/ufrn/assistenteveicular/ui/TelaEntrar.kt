@@ -77,17 +77,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 
 /*
- * Tela de entrada (05/11/2026). Antes o aplicativo abria na conversa, ligado
- * a ws://localhost:8787, e quem usava pela rede so descobria o endereco errado
- * quando a primeira pergunta falhava, ja com o carro andando. Agora a primeira
- * tela pede o endereco e a chave, confere no /saude e so deixa seguir quando o
- * servidor respondeu.
+ * Tela de entrada: pede o endereco e a chave, confere no /saude e so deixa
+ * seguir quando o servidor respondeu.
  *
  * O desenho e o mesmo da entrada do servidor: a pista vista do banco do
- * motorista, com o farol aceso (ui/PistaNoturna.kt), e o painel de vidro por cima. O vidro e de verdade: atras do painel
- * se desenha a mesma pista, deslocada para a posicao dele e borrada, entao o
- * que se ve pelo vidro e o que esta atras. A cena so anda quando o Android
- * nao pede animacoes desligadas, e nenhuma informacao depende dela.
+ * motorista, com o farol aceso (ui/PistaNoturna.kt), e um painel de vidro por
+ * cima. Atras do painel se desenha a mesma pista, deslocada e borrada, entao o
+ * que se ve pelo vidro e o que esta atras. A cena para quando o Android pede
+ * animacoes desligadas, e nenhuma informacao depende dela.
  */
 
 private val VidroFundo = Color(0x99151A20)

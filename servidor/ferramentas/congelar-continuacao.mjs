@@ -95,7 +95,7 @@ if (principal) {
     formato: 1, conjunto: "dev", criado_em: isoNatal(),
     llm: { provedor: llm.nome, modelo: llm.modelo, raciocinio: llm.raciocinio, limiar: config.limiarConfianca,
       prompt: VARIANTE_PROMPT, continuacoes: MAX_CONTINUACOES, secao: config.buscaSecao, commit: versaoDoCodigo(),
-      // Os bracos S3C e S5 (29/10) sairam sem estes campos: a temperatura e a
+      // Os bracos S3C e S5 sairam sem estes campos: a temperatura e a
       // busca dependiam do ambiente e ninguem as gravou (auditoria de 05/11).
       temperatura: AMOSTRAGEM_RESPOSTA.temperatura, max_tokens: AMOSTRAGEM_RESPOSTA.maxTokens,
       busca: vetorial && roteador.obter("manual")?.hibrido ? `hibrido (${vetorial.dados.modelo})` : "lexical",

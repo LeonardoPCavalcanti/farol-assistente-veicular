@@ -3,7 +3,7 @@
 //
 //   node ferramentas/registrar-ajuste.mjs dados/latencia/contexto-<...>.csv
 //
-// O medir-contexto e de 25/10, anterior ao registro (28/10): os 22 ms por token
+// O medir-contexto e de 25/10, anterior ao registro: os 22 ms por token
 // na CPU e os 0,15 ms na nuvem da ADR 11b ficaram so no texto. O CSV e o dado;
 // esta conta e a mesma de ajusteDe em contexto-nucleo.mjs.
 import { createHash } from "node:crypto";

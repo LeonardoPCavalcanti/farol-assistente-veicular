@@ -48,7 +48,7 @@ if (!url) {
 }
 
 // Ordem canonica (em, id), e nao seq: o seq recomeca quando o servidor
-// reinicia com a sessao viva no app (ruling 9).
+// reinicia com a sessao viva no app.
 const CONSULTA = `
   select t.*, s.origem, s.config, s.id_bateria, s.commit_git as commit_sessao
   from turno t join sessao s on s.id = t.id_sessao

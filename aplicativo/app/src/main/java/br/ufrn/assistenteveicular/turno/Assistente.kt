@@ -40,8 +40,8 @@ sealed interface Voz {
 data class Ajustes(
   /**
    * Comeca vazio: o caminho principal e o Wi-Fi, e o endereco da rede so o
-   * servidor sabe (ele o imprime ao subir). Ate 06/11 vinha ws://localhost:8787,
-   * que so serve pelo cabo, com `adb reverse tcp:8787 tcp:8787`.
+   * servidor sabe (ele o imprime ao subir). Pelo cabo vale ws://localhost:8787
+   * com `adb reverse tcp:8787 tcp:8787`.
    */
   val endereco: String = "",
   val token: String = "",
@@ -54,14 +54,13 @@ data class Ajustes(
 
 /**
  * Marcos do relogio do aplicativo, em ms desde a base do turno (inicio da
- * fala, ou o envio quando digitada). O TTFA tem tres origens (ADR 7b), todas
- * ate o primeiro som, e cada uma serve a uma coisa.
+ * fala, ou o envio quando digitada). O TTFA tem tres origens, todas ate o
+ * primeiro som, e cada uma serve a uma coisa.
  */
 /**
  * A telemetria de um turno so sai quando ele acabou e a fala pedida para ele
- * ja silenciou. Sem LLM a resposta termina em poucos ms, antes de o TTS
- * comecar: quem olhasse so "esta falando agora" mandaria os marcos sem o
- * primeiro som (achado no aparelho em 26/11).
+ * ja silenciou. Sem LLM a resposta termina antes de o TTS comecar, e mandar
+ * antes deixaria os marcos sem o primeiro som.
  */
 fun telemetriaPronta(vivo: Boolean, enviada: Boolean, falaPedida: Boolean, marcos: Map<String, Long>): Boolean =
   !vivo && !enviada && (!falaPedida || "silencio_ms" in marcos)

@@ -1,20 +1,12 @@
 // "Nao entendi" contra "nao esta no manual": metade lexical, sem ASR.
 //
-// Medido na madrugada de 26/10: com ruido pesado o roteamento do manual cai de
-// 71% para 23%, e a recusa "sobe" de 79% para 87%. As duas coisas sao a mesma:
-// a pergunta mal ouvida perde cobertura e o sistema responde "nao esta no
-// manual", que para o motorista e mentira. O certo seria pedir para repetir.
+// Com ruido, a pergunta mal ouvida perde cobertura e o sistema responde "nao
+// esta no manual", que para o motorista e mentira; o certo seria pedir para
+// repetir. A assinatura de palavra mal ouvida e estar PERTO de um termo
+// conhecido sem ser ele: "calibrage" fica a uma edicao de "calibragem".
 //
-// A assinatura de palavra mal ouvida e estar PERTO de um termo que o sistema
-// conhece sem ser ele: "calibrage" fica a uma edicao de "calibragem", "peneu" a
-// uma de "pneu". Pergunta fora de escopo tende a ter palavra longe de tudo, ou
-// palavra conhecida. Esta funcao so marca; quem decide o que falar e o
-// roteador, e o ramo fica desligado (ADR 12).
-//
-// Regras fixadas antes da primeira medida (ferramentas/mal-ouvido.mjs), como
-// as do ruido sintetico. O ruido foi gerado por regras que produzem justamente
-// distancias de 1 e 2, entao medir este detector naquele ruido mede tambem o
-// gerador: e prova de conceito, nao validacao com ASR real.
+// Esta funcao so marca; quem decide e o roteador, e o ramo fica desligado: o
+// detector so foi medido em ruido sintetico, nao com ASR real.
 
 import { tokenizar } from "./lexical.js";
 

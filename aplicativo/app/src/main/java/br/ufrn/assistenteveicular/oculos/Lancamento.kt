@@ -3,14 +3,13 @@ package br.ufrn.assistenteveicular.oculos
 /*
  * "Hey Meta, open the Car Mentor app" chega ao app por dois caminhos: o Intent
  * que abre a atividade (onCreate a frio, onNewIntent a quente) e o LaunchApp
- * da VoiceInvocationsStream. No relato de 23/10 da discussao #209 um lancamento
- * falado chegou pelos dois, com cerca de 50 ms entre um e outro. Sem portao, o
- * assistente comecaria a ouvir duas vezes e a segunda escuta cancelaria a
+ * da VoiceInvocationsStream. Um mesmo lancamento falado pode chegar pelos
+ * dois, a uns 50 ms um do outro. Sem portao, a segunda escuta cancelaria a
  * primeira.
  *
- * O portao so decide se a experiencia comeca. A resposta ao LaunchApp e outra
- * coisa: toda invocacao entregue e respondida exatamente uma vez, mesmo a
- * duplicada (documentacao das Voice Invocations).
+ * O portao so decide se a experiencia comeca. Toda invocacao entregue continua
+ * sendo respondida uma vez, mesmo a duplicada (documentacao das Voice
+ * Invocations).
  */
 class PortaoDoLancamento(
   private val relogio: () -> Long,
@@ -27,8 +26,8 @@ class PortaoDoLancamento(
   }
 
   companion object {
-    // 50 ms medidos na #209; 1,5 s cobre um telefone lento sem engolir um
-    // segundo pedido de verdade, que leva mais que isso para ser falado.
+    // 1,5 s cobre um telefone lento sem engolir um segundo pedido de verdade,
+    // que leva mais que isso para ser falado.
     const val JANELA_MS = 1_500L
   }
 }

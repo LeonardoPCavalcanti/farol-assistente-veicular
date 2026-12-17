@@ -23,7 +23,7 @@ const manual = dev.filter((c) => c.dominio_esperado === "manual");
 async function braco(nome) {
   const porId = new Map((await ler(path.join(t1, nome))).respostas.map((r) => [r.id, r]));
   const marcas = (await ler(path.join(t1, `recusas-${nome}`))).marcas ?? {};
-  // Recusou = o limiar recusou, ou chegou ao LLM e o Leo marcou que o texto recusou.
+  // Recusou = o limiar recusou, ou chegou ao LLM e o autor marcou que o texto recusou.
   const recusou = fora.map((c) => porId.get(c.id).obtido === "nenhum" || marcas[c.id]?.marca === "recusou");
   const semMarca = fora.filter((c) => porId.get(c.id).obtido !== "nenhum" && !marcas[c.id]).length;
   if (semMarca) throw new Error(`recusado: ${semMarca} fora de escopo sem marca em ${nome}; o pareado precisa de todas`);

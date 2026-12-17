@@ -1,4 +1,4 @@
-// Luz descrita sem cor (29/10): "O que significa a luz da bateria?" respondia
+// Luz descrita sem cor: "O que significa a luz da bateria?" respondia
 // sobre a luz branca da bateria do celular, e "a luz do oleo" sobre a amarela
 // do nivel, quando a vermelha (carga da bateria, pressao do oleo) e a que
 // manda parar. Quando a descricao serve a luzes de cores diferentes, o

@@ -20,23 +20,16 @@ function git(args, { aparar = true } = {}) {
   return aparar ? saida.trim() : saida;
 }
 
-// Arquivos versionados que as proprias ferramentas reescrevem a cada rodada:
-// `npm run avaliar` regrava resultado-gabarito.csv (a coluna ms e medida de
-// novo) e `npm run varrer` regrava curva-limiar.txt. Contados como mudanca, a
-// primeira rodada do avaliador sujaria a arvore e toda sessao seguinte sairia
-// `abc1234+mod` com o codigo identico, partindo a metrica por commit em dois.
-// O registro de experimentos e o mesmo caso: toda ferramenta que mede
-// acrescenta nele, e a segunda rodada da noite sairia `+mod` por causa da
-// primeira.
+// Arquivos versionados que as proprias ferramentas reescrevem a cada medida
+// (resultado-gabarito.csv, curva-limiar.txt, o registro de experimentos).
+// Contados como mudanca, toda sessao seguinte sairia `abc1234+mod` com o
+// codigo identico.
 const ARQUIVOS_GERADOS = [
   "servidor/dados/resultado-gabarito.csv",
   "servidor/dados/curva-limiar.txt",
   "servidor/dados/registro/experimentos.jsonl",
-  // Saida do gerar-treino, deixada fora do commit de proposito (o professor
-  // acrescenta nela). Ate 05/11 ela modificada fazia toda medida sair +mod,
-  // e o marcador deixou de distinguir codigo mudado. Quem a le como entrada
-  // (metricas-de-resposta --treino) e conferido pelo hash da entrada, nao
-  // pelo commit.
+  // Saida do gerar-treino, fora do commit de proposito. Quem a le como entrada
+  // (metricas-de-resposta --treino) e conferido pelo hash da entrada.
   "servidor/dados/treino/bruto.jsonl",
 ];
 
@@ -50,10 +43,8 @@ export function temMudancaRelevante(porcelain) {
     .filter((linha) => linha.trim() !== "")
     .some((linha) => {
       // "XY caminho"; renomeacao vem como "XY antigo -> novo". O status nao e
-      // cortado por posicao: ate 28/10 a saida chegava aparada, a primeira
-      // linha " M servidor/..." virava "M servidor/...", slice(3) comia o "s"
-      // e o arquivo gerado contava como mudanca. Toda medida daquela noite
-      // saiu +mod por isso.
+      // cortado por posicao: com a saida aparada, slice(3) comeria a primeira
+      // letra do caminho.
       const caminhos = linha.replace(/^\s*\S{1,2}\s+/, "").split(" -> ").map((c) => c.trim().replace(/^"|"$/g, ""));
       return !caminhos.every((c) => ARQUIVOS_GERADOS.includes(c));
     });

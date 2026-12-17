@@ -1,8 +1,7 @@
-// Montagem do roteador como o servidor monta, num lugar so. Existe para o
-// congelador de respostas (ferramentas/congelar-respostas.mjs) responder com o
-// mesmo LLM, os mesmos dominios na mesma ordem e a mesma busca do console: com
-// duas copias, uma mudanca no servidor deixaria o arquivo congelado medindo um
-// sistema que ja nao existe.
+// Montagem do roteador como o servidor monta, num lugar so. O congelador de
+// respostas (ferramentas/congelar-respostas.mjs) usa esta mesma montagem; com
+// duas copias, uma mudanca no servidor deixaria o congelado medindo um sistema
+// que ja nao existe.
 
 import { config, carregarJson } from "./config.js";
 import { criarDominioManual } from "./dominios/manual.js";
@@ -59,9 +58,7 @@ export async function carregarPorteiro(log = console, { carregar = carregarJson,
 
 // Vetores sao opcionais: sem eles o sistema roda em busca lexical, que e a
 // linha de base e nao depende de servico nenhum. O log so diz "embeddings"
-// depois de o provedor ser criado: antes, um provedor que falhava saia como
-// ligado e logo em seguida como desligado. `carregar` e `criarProvedor` so
-// mudam no teste.
+// depois de o provedor ser criado.
 export async function carregarVetorial(log = console, { carregar = carregarJson, criarProvedor = criarProvedorEmbeddings } = {}) {
   if (config.embeddings.provedor === "nenhum") return null;
   try {
@@ -77,10 +74,8 @@ export async function carregarVetorial(log = console, { carregar = carregarJson,
 }
 
 // "nenhum" e escolha, nao falha: sem LLM a pergunta do manual responde com a
-// pagina. Qualquer caixa vale, para NENHUM no .env nao virar erro.
-// O padrao tambem e nenhum, mas padrao nao e escolha: quem pos groq no .env e
-// rodou npm start nao sabe que o servidor nao le o .env (README), e o log
-// precisa dizer isso em vez de afirmar uma escolha que ninguem fez.
+// pagina. Sem LLM no ambiente, o log avisa que o servidor nao le o .env
+// sozinho (README), em vez de afirmar uma escolha que ninguem fez.
 export function ligarLLM(log = console) {
   if (process.env.LLM_PROVEDOR === undefined) {
     log.log("LLM desligado: LLM_PROVEDOR nao definido, padrao nenhum. O servidor nao le o .env; " +
@@ -104,9 +99,7 @@ export function ligarLLM(log = console) {
 
 // Ordem importa: simbolos antes do manual, porque "acendeu uma luz amarela"
 // recupera trechos do manual com escore alto mas resposta inutil.
-//
-// `opcoes` existe para o plano 2026-11-05-interferencia-entre-dominios.md
-// comparar bracos com a montagem real; o padrao e o que o servidor monta.
+// `opcoes` serve para comparar variantes; o padrao e o que o servidor monta.
 export function montarRoteador({ indice, catalogo, aparencias, orientacoes, vocabulario, porteiro = null }, llm, vetorial,
   { casamentoConect2ai = config.casamentoConect2ai, manualAntesDoConect2ai = config.manualAntesDoConect2ai,
     alertaEmTodos = config.alertaEmTodos, alertaNaRecusa = config.alertaNaRecusa,
@@ -124,8 +117,8 @@ export function montarRoteador({ indice, catalogo, aparencias, orientacoes, voca
     "especificidade", { alertaNaRecusa, reivindicacao, guardaDeSeguranca });
 }
 
-// Corretor de palavra mal ouvida (src/busca/correcaoAsr.js). O lexico e o
-// mesmo do detector do ADR 12: o manual e os quatro arquivos de dados, inteiros.
+// Corretor de palavra mal ouvida (src/busca/correcaoAsr.js). O lexico vem do
+// manual e dos quatro arquivos de dados, inteiros.
 export async function montarCorretorAsr({ indice, catalogo, aparencias, orientacoes, vocabulario }) {
   const lexico = lexicoDe([
     ...indice.trechos.map((t) => t.texto),

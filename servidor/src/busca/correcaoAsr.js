@@ -1,21 +1,14 @@
 // Correcao de palavra mal ouvida pelo reconhecedor, antes de qualquer dominio.
 //
-// Teste de voz de 29/10: o Android transcreveu "pneu" como "pleu", "eu" e
-// "tunel", e "luz de pneu" virou a luz do cambio. Erro de ASR e a mesma
-// incompatibilidade de palavras que o vocabulario resolve, com outra origem;
-// mas o vocabulario e escrito como portugues automotivo geral e nao a partir
-// de falhas, entao a correcao fica numa camada propria, com regra fixa.
-//
-// A regra e a "variante com dicionario" que o ADR 12 deixou sem testar: o
-// detector de mal ouvida reprovou com 73% de alarme falso porque palavra
-// comum ("posso", "troco") fica a uma edicao de alguma palavra do manual. Aqui
-// so se corrige o que NAO e palavra do portugues. Fixada antes da medida:
+// O Android ja transcreveu "pneu" como "pleu", e "luz de pneu" virou a luz do
+// cambio. So se corrige o que NAO e palavra do portugues, porque palavra comum
+// ("posso", "troco") fica a uma edicao de alguma palavra do manual:
 //   - palavra de 4 letras ou mais, sem digito;
 //   - fora do lexico do sistema e fora do dicionario geral (dicionario-pt);
 //   - corrigida para o termo do lexico mais perto, a 1 edicao ate 6 letras e
 //     a 2 a partir de 7, e so se esse termo for o UNICO a essa distancia.
-// "eu" e "tunel" sao palavras e ficam de fora por construcao: troca-las sem
-// contexto estragaria "eu vi" e "o tunel". Empate tambem fica como esta.
+// Palavra real mal ouvida ("eu" no lugar de "pneu") fica como esta: troca-la
+// sem contexto estragaria "eu vi". Empate tambem fica como esta.
 
 import { distancia, limiteDe, TAMANHO_MINIMO } from "./malOuvido.js";
 

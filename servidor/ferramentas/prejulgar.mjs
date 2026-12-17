@@ -19,8 +19,8 @@
 // refeita uma vez e depois marcada invalida.
 //
 // LACRADO: o terminal nunca mostra a classe, e o arquivo fica numa pasta que o
-// Leo so abre depois de julgar. Um rotulo visto antes contamina o julgamento
-// humano, e o kappa Leo x juiz passaria a medir o quanto ele concordou com o
+// O autor so abre depois de julgar. Um rotulo visto antes contamina o julgamento
+// humano, e o kappa autor x juiz passaria a medir o quanto ele concordou com o
 // que leu.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
