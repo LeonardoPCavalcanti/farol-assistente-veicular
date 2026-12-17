@@ -4,7 +4,7 @@
 \chapter[O sistema Farol]{O sistema Farol}
 \label{cap:sistema}
 
-Este capítulo descreve a arquitetura e a implementação do Farol. A descrição parte da visão geral, detalha o aplicativo Android e o protocolo que o liga ao servidor, e termina no servidor, onde ficam os domínios, a recuperação de trechos do manual e os mecanismos de recusa e de alerta. Todas as afirmações deste capítulo referem-se ao código do repositório do trabalho no estado medido no Capítulo~\ref{cap:resultados}. O endereço do repositório, a licença e os passos para repetir as medidas estão no \autoref{ap:reproducao}.
+Este capítulo descreve o Farol na ordem do caminho de uma pergunta: o aplicativo Android, o protocolo que o liga ao servidor e o servidor, onde ficam os domínios, a busca no manual e os mecanismos de recusa e de alerta. A descrição vale para o código no estado medido no Capítulo~\ref{cap:resultados}; o repositório e os passos para repetir as medidas estão no \autoref{ap:reproducao}.
 
 \section{Visão geral}
 
@@ -17,7 +17,7 @@ O Farol é composto por dois processos. O primeiro é um aplicativo Android, esc
 \fonte{Elaborado pelo autor (2026), no formato da visão geral de \citeonline{freire2026}.}
 \end{figure}
 
-A decisão que organiza o projeto é a de que o aplicativo não conhece nenhum domínio. Ele envia a pergunta transcrita e recebe frases para falar; o nome do domínio, o rótulo e a fonte da resposta chegam como texto, que a tela apenas exibe. Todo o conhecimento sobre o veículo fica no servidor, atrás de um contrato único de domínio. Essa separação é a que permite afirmar, e medir, que a camada de voz é reutilizável: acrescentar um domínio não deve exigir nenhuma alteração no aplicativo.
+A decisão que organiza o projeto é a de que o aplicativo não conhece nenhum domínio. Ele envia a pergunta transcrita e recebe frases para falar; o nome do domínio, o rótulo e a fonte da resposta chegam como texto, que a tela apenas exibe. Todo o conhecimento sobre o veículo fica no servidor, atrás de um contrato único de domínio. É essa separação que torna a camada de voz reutilizável, e mensurável como tal: acrescentar um domínio não deve exigir alteração no aplicativo.
 
 \section{Aplicativo Android}
 
@@ -25,11 +25,9 @@ O aplicativo tem como alvo o Android~16 (API~36), com versão mínima Android~12
 
 \subsection{Portas de entrada e de saída de voz}
 
-A organização interna segue a arquitetura de portas e adaptadores \cite{cockburn2005}: a lógica do turno depende de duas interfaces, e cada tecnologia de voz é um adaptador que as implementa, em linha com o padrão \textit{Adapter} \cite{gamma2000}. A porta de entrada de voz expõe as operações de ouvir, parar e cancelar, e notifica o início da fala, o nível do sinal, as transcrições parciais, o fim da fala e o texto reconhecido com sua confiança. Há dois adaptadores para ela. O primeiro usa o reconhecedor de fala do próprio Android, configurado para o português do Brasil. O segundo usa a capacidade \textit{Speech} do toolkit, na qual o reconhecimento roda nos óculos e o aplicativo recebe apenas o texto. Um terceiro modo, de teste, usa o simulador de dispositivo do toolkit com o reconhecedor do telefone, o que permite exercitar todo o caminho dos óculos sem o equipamento.
+A organização interna segue a arquitetura de portas e adaptadores \cite{cockburn2005}: a lógica do turno depende de duas interfaces, e cada tecnologia de voz é um adaptador que as implementa, em linha com o padrão \textit{Adapter} \cite{gamma2000}. A porta de entrada de voz expõe as operações de ouvir, parar e cancelar, e notifica o início da fala, o nível do sinal, as transcrições parciais, o fim da fala e o texto reconhecido com sua confiança. Há dois adaptadores para ela. O primeiro usa o reconhecedor de fala do próprio Android, configurado para o português do Brasil. O segundo usa a capacidade \textit{Speech} do toolkit, na qual o reconhecimento roda nos óculos e o aplicativo recebe apenas o texto; essa capacidade segue o idioma configurado no assistente dos óculos, e o suporte ao português não é documentado. Um terceiro modo, de teste, usa o simulador de dispositivo do toolkit com o reconhecedor do telefone, o que permite exercitar todo o caminho dos óculos sem o equipamento. A captura do microfone dos óculos pelo perfil \textit{Hands-Free}, com reconhecimento próprio, foi prevista no projeto mas não implementada; o efeito desse canal de banda estreita é avaliado em bancada (Capítulo~\ref{cap:metodologia}).
 
 A porta de saída de voz expõe as operações de falar um texto, tocar um trecho de áudio já sintetizado e calar, e notifica quando o som começa e quando termina. Seu único adaptador mantém uma fila ordenada que aceita tanto o sintetizador de voz do aparelho quanto o áudio sintetizado pelo servidor. No servidor, a síntese é opcional e dispõe de um catálogo de seis vozes em português do Brasil, todas executadas localmente e sem rede: três do sistema Piper \cite{piper} e três do Kokoro \cite{kokoro}, selecionadas por uma única variável de configuração. Como a saída é reproduzida pelo sistema de áudio do telefone, ela segue para os alto-falantes dos óculos quando eles estão conectados por Bluetooth.
-
-Uma consequência dessa organização merece registro. A alternativa de capturar o microfone dos óculos pelo perfil \textit{Hands-Free} e reconhecer a fala com um modelo próprio, prevista no projeto, não chegou a ser implementada como adaptador do aplicativo. O efeito do canal de banda estreita sobre o reconhecimento é avaliado em bancada, com o procedimento descrito no Capítulo~\ref{cap:metodologia}.
 
 \subsection{Estados do turno}
 
@@ -52,7 +50,7 @@ A partir da versão 1.0 do toolkit, o aplicativo pode ser aberto pelo comando de
 
 \subsection{Instrumentação}
 
-O aplicativo registra, para cada turno, marcos de tempo em um relógio monotônico: o fim da fala, o instante em que o texto foi reconhecido, o envio da pergunta, a chegada da primeira frase da resposta, o primeiro som e o silêncio final. A partir deles calculam-se três tempos até o primeiro som, cada um com uma finalidade: a partir do fim da fala, que é o que o motorista percebe; a partir do comando reconhecido, que deixa de fora a espera pelo fim da fala e é usado nas medidas de bancada; e a partir do envio, que isola a rede, o servidor e a síntese, e é o único disponível quando a pergunta é digitada. O marco do primeiro som é tomado quando o áudio começa efetivamente a tocar, e não quando a síntese é solicitada. Os marcos são enviados ao servidor ao fim do turno, depois de a fala silenciar.
+O aplicativo registra, para cada turno, marcos de tempo em um relógio monotônico: o fim da fala, o instante em que o texto foi reconhecido, o envio da pergunta, a chegada da primeira frase da resposta, o primeiro som e o silêncio final. Deles saem três tempos até o primeiro som: a partir do fim da fala, que é o que o motorista percebe; a partir do comando reconhecido, usado nas medidas de bancada; e a partir do envio, que isola rede, servidor e síntese e é o único disponível quando a pergunta é digitada. O primeiro som é marcado quando o áudio começa a tocar, não quando a síntese é pedida. Os marcos vão ao servidor depois que a fala termina.
 
 \section{Protocolo entre o aplicativo e o servidor}
 
@@ -118,14 +116,10 @@ Dois mecanismos tratam das situações de risco, e nenhum deles depende do model
 
 \subsection{Segundo domínio: telemetria}
 
-O segundo domínio responde a perguntas sobre a viagem a partir de um arquivo de telemetria, uma viagem de 12 de agosto de 2026 com cerca de uma amostra por segundo, que o grupo de pesquisa publicou com o Glasses2Car \cite{freire2026} sob licença MIT. O arquivo foi copiado uma vez para o servidor e é lido do disco: o Farol não se conecta ao aplicativo de coleta nem a nenhum serviço do laboratório, e todo o sistema, do aplicativo ao servidor e à sua interface de programação, foi desenvolvido neste trabalho. O domínio reconhece por vocabulário três intenções (comportamento de direção, emissões e resumo da viagem). Seu papel no trabalho é metodológico: ele existe para verificar se um domínio novo pode ser acrescentado sem alterar o aplicativo, e quanto isso custa.
+O segundo domínio responde a perguntas sobre a viagem a partir de um arquivo de telemetria, uma viagem de 12 de agosto de 2026 com cerca de uma amostra por segundo, que o grupo de pesquisa publicou com o Glasses2Car \cite{freire2026} sob licença MIT. O arquivo é lido do disco: o Farol não se conecta ao aplicativo de coleta nem a nenhum serviço do laboratório, e todo o sistema, do aplicativo ao servidor, foi desenvolvido neste trabalho. O domínio reconhece por vocabulário três intenções (comportamento de direção, emissões e resumo da viagem). Ele existe para medir se um domínio novo entra sem alterar o aplicativo, e quanto isso custa.
 
 \subsection{Conversa e persistência}
 
 O servidor mantém uma memória curta de conversa, em processo. Ela guarda a pendência aberta por um domínio, válida por 60~s, e permite que uma resposta curta do motorista complete a pergunta anterior. As conversas podem ser gravadas em um banco de dados relacional \cite{elmasri2018}, com uma tabela de sessões, uma de turnos, que inclui os marcos de tempo do servidor e do aplicativo, e uma de julgamentos. A gravação é assíncrona, e uma falha do banco não altera nem atrasa a resposta.
 
 Uma regra de configuração serve à medição. O servidor não lê o arquivo de variáveis de ambiente do projeto, com a única exceção do \textit{token} de acesso: o provedor do modelo de linguagem, o da voz e o endereço do banco precisam ser definidos explicitamente no ambiente de execução. Com isso, nenhuma medida é feita com um modelo diferente do declarado.
-
-\section{Limitações da implementação}
-
-Três limitações da implementação condicionam a leitura dos resultados. A primeira é que o caminho dos óculos foi exercitado com o simulador de dispositivo do toolkit e com testes instrumentados no telefone, e não em uso contínuo com o equipamento. A segunda é que a capacidade \textit{Speech} segue o idioma configurado no assistente dos óculos e não permite escolher o idioma do reconhecimento; o suporte ao português não é documentado. A terceira, já mencionada, é que a captura pelo perfil \textit{Hands-Free} não tem adaptador no aplicativo. O Capítulo~\ref{cap:metodologia} declara como cada uma delas é tratada na avaliação.
