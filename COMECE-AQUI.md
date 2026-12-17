@@ -2,8 +2,9 @@
 
 Abra a pasta `assistente-veicular` no VSCode. O código está em `servidor/`.
 
-Três níveis. O nível 1 já faz bastante e não precisa de download nenhum além
-do `npm install`. Suba um nível quando quiser.
+Três níveis. O nível 1 já faz bastante e só precisa do `npm install` e do
+índice do manual. Suba um nível quando quiser. Para o passo a passo até o
+celular, veja o [README](README.md).
 
 ---
 
@@ -12,6 +13,7 @@ do `npm install`. Suba um nível quando quiser.
 ```bash
 cd servidor
 npm install        # só duas dependências: pdfjs-dist e ws
+npm run indexar    # só na primeira vez; precisa do PDF, veja abaixo
 npm start
 ```
 
@@ -20,7 +22,7 @@ Abra `http://localhost:8787`. A página inicial apresenta o Farol; o console de 
 O que funciona já:
 
 - **Console de avaliação** (`/console`) nas três abas: julgar, catálogo e testar
-- **Identificação das luzes do painel**, que é o caminho A, com 97% de acerto
+- **Identificação das luzes do painel**, que é o caminho A: 29 de 30 luzes certas na avaliação
 - **Busca no manual**, lexical com a camada de vocabulário
 - **Recusa** de pergunta fora de escopo
 - **Alerta de segurança** quando o manual diz "Não prosseguir"
@@ -33,8 +35,10 @@ npm run avaliar          # roda as 90 perguntas e mede
 npm run varrer           # a curva do limiar de recusa
 ```
 
-**Nesta altura as respostas do manual saem como citação da página** ("Isso está no manual do Polo, na página 163."), porque não há
-LLM. É proposital: o sistema nunca fica refém de um serviço para funcionar.
+**Nesta altura a resposta do manual é uma ou duas frases copiadas do próprio
+manual, com a página**, porque não há LLM. É proposital: o sistema nunca fica
+refém de um serviço para funcionar, e o pior que ele faz é recusar. O custo é
+responder pouco: quando a confiança da busca é baixa, ele diz que não achou.
 
 ---
 
@@ -57,13 +61,24 @@ node --env-file=.env src/servidor.js
 O `npm start` sozinho não lê o `.env` (de propósito, README do servidor), e
 sem `LLM_PROVEDOR` o padrão é `nenhum`: o log avisa quando isso acontece.
 
-Agora o trecho do manual vira resposta falada, em duas frases, em português.
-Sem chave de API e sem custo. Medido em 22/10: o modelo de 1,5B responde certo
-e fundamentado, sem nenhum treinamento.
+Agora o trecho do manual vira resposta redigida, em português, sem chave de
+API e sem custo. **Atenção:** a medida de 27/11 mostrou que esse modelo erra
+muito. Em 20 respostas a perguntas novas, só 3 estavam certas, e 11
+contrariavam o manual. O de 3 bilhões (`qwen2.5:3b-instruct`) erra menos, mas
+nenhum modelo local passou na regra de uso. Use para ver o caminho funcionar,
+não para confiar na resposta. Detalhes no capítulo 5 da monografia.
 
 Alternativa gratuita na nuvem, mais rápida: crie uma chave em
 `console.groq.com/keys`, ponha em `GROQ_API_KEY` no `.env` e troque para
 `LLM_PROVEDOR=groq`, e suba do mesmo jeito, com `--env-file=.env`.
+
+Para ouvir a resposta na voz do servidor em vez da voz do celular, escolha
+uma voz pelo nome curto: `VOZ=faber` (também `cadu` e `jeff`) usa o Piper,
+a única opção local rápida o bastante para a conversa (cerca de 0,2 s por
+frase nesta máquina). `dora`, `alex` e `santa` usam o Kokoro pelo Voicebox, e
+`f1` a `f5` e `m1` a `m5` usam o Supertonic; essas soam mais naturais, mas levam
+perto de 2 s por frase em CPU. Como instalar cada uma está no
+[README do servidor](servidor/README.md), seção de voz.
 
 ---
 
@@ -99,8 +114,8 @@ npm start
 | `dados/vetores.json` | 2,8 MB | `npm run embutir`, é gerado |
 | `dados/manual-polo-2019.pdf` | 15 MB | só se quiser reindexar, veja abaixo |
 
-O `dados/indice.json` **já está no repositório**, com os 791 trechos do manual
-prontos. Você só precisa do PDF se quiser mudar a ingestão e reindexar:
+O `dados/indice.json` **não vem no repositório público**, porque o texto do
+manual é da Volkswagen. Gere-o uma vez, a partir do PDF:
 
 ```bash
 # baixe o manual MY 2019 em vw.com.br, seção Manuais, para dados/manual-polo-2019.pdf

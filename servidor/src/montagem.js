@@ -19,7 +19,7 @@ import { gunzipSync } from "node:zlib";
 
 export async function carregarDados() {
   return {
-    indice: await carregarJson(`../dados/${config.indiceArquivo}`),
+    indice: await carregarIndice(config.indiceArquivo),
     catalogo: await carregarJson("../dados/simbolos.json"),
     aparencias: await carregarJson("../dados/aparencia.json"),
     orientacoes: await carregarJson("../dados/orientacao.json"),
@@ -28,6 +28,20 @@ export async function carregarDados() {
     // mesmo sistema que o servidor, sem cada uma aprender a ligar o porteiro.
     porteiro: await carregarPorteiro(),
   };
+}
+
+// O indice do manual nao vai no repositorio publico (o texto e da Volkswagen).
+// Sem ele, o ENOENT cru nao dizia o que fazer; o erro passa a dizer.
+export async function carregarIndice(arquivo, carregar = carregarJson) {
+  try {
+    return await carregar(`../dados/${arquivo}`);
+  } catch (e) {
+    if (e?.code !== "ENOENT") throw e;
+    throw new Error(
+      `Falta servidor/dados/${arquivo}, o indice do manual. Baixe o manual do Polo 2019 ` +
+      `no site da Volkswagen, salve como servidor/dados/manual-polo-2019.pdf e rode ` +
+      `"npm run indexar" dentro de servidor/. Depois, "npm start" de novo.`);
+  }
 }
 
 // Porteiro de escopo: desligado devolve null. Ligado sem o arquivo de vetores
