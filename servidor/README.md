@@ -30,9 +30,9 @@ LLM_PROVEDOR=local LOCAL_MODELO=farol-qwen LIMIAR_CONFIANCA=0.10 npm start   # m
 ```
 
 A variável do modelo é `LOCAL_MODELO` (não existe `LLM_MODELO`). O
-`LIMIAR_CONFIANCA=0.10` é o corte do modo com LLM; sem ele vale o de produção
+`LIMIAR_CONFIANCA=0.10` é o corte do modo com LLM. Sem ele vale o de produção
 (0,275), que recusa antes de o modelo ler. A primeira pergunta depois de ligar
-o Ollama espera o modelo carregar e pode passar do prazo de 60 s; a segunda já
+o Ollama espera o modelo carregar e pode passar do prazo de 60 s. A segunda já
 responde. `LLM_PRAZO_MS=180000` alarga o prazo.
 
 O `farol-qwen` é o mesmo Qwen2.5-1.5B com ajuste fino (QLoRA) feito nesta
@@ -179,7 +179,7 @@ avaliador é obrigatório, sem o "anonimo" do console.
 
 ## Monitor do servidor
 
-Em `http://localhost:8787/monitor`. O console julga respostas congeladas; o
+Em `http://localhost:8787/monitor`. O console julga respostas congeladas. O
 monitor mostra o servidor vivo, para quem desenvolve o aplicativo ver o que
 está indo e voltando enquanto conversa com ele.
 
@@ -187,8 +187,8 @@ está indo e voltando enquanto conversa com ele.
   memória, commit e o endereço que o telefone usa (com aviso quando falta
   `API_TOKEN` e o telefone só conecta pelo cabo).
 - **TTFA mediano e p90** dos turnos vistos, numa escala com o orçamento de 2 s
-  da ADR 7. Vale o percebido quando o aplicativo manda `fim_de_fala_ms`; o
-  do artigo quando só há o comando; a primeira frase quando a voz está
+  da ADR 7. Vale o tempo percebido quando o aplicativo manda `fim_de_fala_ms`,
+  o do artigo quando só há o comando e o da primeira frase quando a voz está
   desligada. O rótulo de cada turno diz qual dos três é.
 - **Turnos:** cada pergunta numa cascata dos marcos do `Cronometro` (ouvir,
   escolher o domínio, montar a resposta, falar, primeiro áudio), todos na
@@ -216,7 +216,7 @@ npm start
 
 **O servidor funciona sem nenhuma chave de API.** Sem LLM, que é o padrão
 (`LLM_PROVEDOR=nenhum`), a pergunta do manual responde citando a página ("Isso
-está no manual do Polo, na página 163.") em vez de uma resposta redigida; o
+está no manual do Polo, na página 163.") em vez de uma resposta redigida. O
 trecho cru fica no campo `trecho` da resposta, para medição e depuração, e não é
 falado. A busca lexical não depende de serviço externo. `LLM_PROVEDOR=groq` ou
 `local` liga a resposta redigida. As chaves melhoram a resposta, não viabilizam o sistema.
@@ -269,7 +269,7 @@ quem estiver na mesma rede pode capturar o cabeçalho e passa a ter o mesmo
 acesso. Em casa isso é aceitável. Em rede compartilhada (Wi-Fi da UFRN, café),
 trate o token como descartável: gere outro e troque no `.env` e no aplicativo
 depois de cada teste. Para desenvolver com o telefone no cabo, `adb reverse
-tcp:8787 tcp:8787` faz o telefone usar `localhost:8787`; a conexão chega pelo
+tcp:8787 tcp:8787` faz o telefone usar `localhost:8787`. A conexão chega pelo
 loopback, sem token e sem passar pela rede. Atrás de um proxy reverso na mesma máquina tudo chegaria pelo loopback;
 não há proxy neste projeto, e quem puser um precisa rever a regra.
 
@@ -330,7 +330,7 @@ O que foi estudado depois do marco de 26/11 tem plano, previsões e regra de
 decisão escritos antes da medida em `docs/rodadas/planos/`. Uma mudança virou
 padrão, por um segundo marco com reserva nova
 (`2026-11-27-segundo-marco.md`) e um terceiro, que corrigiu a regra
-(`2026-11-27-entrada-de-simbolos-variacoes-de-forma.md`); as outras entram por variável de ambiente e
+(`2026-11-27-entrada-de-simbolos-variacoes-de-forma.md`). As outras entram por variável de ambiente e
 ficam desligadas.
 
 | Variável | O que liga | Resultado |
@@ -340,7 +340,7 @@ ficam desligadas.
 | `INDICE=indice-v2.json` (e `VETORES=vetores-v2.json` na busca híbrida) | texto do manual reextraído com as colunas na ordem certa | não adotado: resposta extrativa melhor, mas uma pergunta fora de escopo do dev passa a ser respondida |
 | `PORTEIRO=embeddings` | veto de escopo por vizinho mais próximo sobre embeddings, no domínio do manual; exige `ferramentas/embeddings-local.py` no ar | não recomendado sem LLM; com modelo local e limiar baixo recusa pedido de fora antes do modelo |
 
-Os exemplos do porteiro ficam em `dados/escopo/exemplos.csv`; depois de
+Os exemplos do porteiro ficam em `dados/escopo/exemplos.csv`. Depois de
 alterá-los, `node ferramentas/embutir-escopo.mjs` refaz
 `dados/escopo/vetores-escopo.json`.
 
@@ -375,7 +375,7 @@ tokens por minuto.
 
 O aplicativo conversa com o servidor por `ws://<servidor>:8787/ws/dialogo`,
 com mensagens JSON, uma por quadro de texto. `GET /saude` devolve
-`protocolo: 1`; o aplicativo confere esse número antes de conversar, e uma
+`protocolo: 1`. O aplicativo confere esse número antes de conversar, e uma
 mudança incompatível sobe o número. **Toda mensagem do servidor que pertence a
 um turno carrega `id_turno`**, porque os turnos de uma conexão rodam em
 paralelo e é o `id_turno` que diz a qual pergunta cada mensagem pertence.
@@ -416,7 +416,7 @@ Regras:
   100 caracteres de `A-Z a-z 0-9 _ . : -`, como um UUID). Sem ele, ou inválido,
   o servidor gera um UUID e usa em todas as mensagens do turno. Uma `pergunta`
   com o `id_turno` de um turno ainda em andamento na mesma conexão recebe
-  `erro` **sem `id_turno`** e não vira turno; o primeiro segue intacto.
+  `erro` **sem `id_turno`** e não vira turno. O primeiro segue intacto.
 - **Interrupção, uma regra só**: todo turno interrompido termina com `resposta`
   e depois `fim` com `interrompido: true`, em qualquer ponto em que a
   interrupção chegar. A `resposta` traz o texto que já tinha saído como
@@ -435,7 +435,7 @@ Regras:
   `inicio_de_fala` no instante em que recebeu a pergunta menos essa duração,
   então nenhum relógio do aplicativo entra na conta do servidor. O `asr_ms` do
   turno sai igual a essa duração mais o tempo de leitura da mensagem. Só vale
-  número finito e não negativo; qualquer outro valor é ignorado e o turno
+  número finito e não negativo. Qualquer outro valor é ignorado e o turno
   segue sem o marco `inicio_de_fala`.
 - **`fim_de_fala_ms`** é a mesma coisa para o fim da fala, e marca
   `fim_de_fala`. É a origem do `ttfa_percebido_ms` (fim da fala até o primeiro
@@ -457,12 +457,12 @@ Regras:
   inteira), e vai para o banco depois de o turno ser gravado.
 - **`texto_falado`** é o texto com a grafia certa, para a voz e para a tela.
   Só acentua o que as constantes do servidor escrevem em ASCII ("Nao
-  prosseguir" vira "Não prosseguir"); no `erro` ele é a versão de `fala`. Vem
+  prosseguir" vira "Não prosseguir"). No `erro` ele é a versão de `fala`. Vem
   só quando difere: o cliente fala e mostra `texto_falado` se houver, senão
   `texto`, e não aplica regra nenhuma. O banco e as medidas ficam com `texto`.
   A voz do servidor sintetiza o mesmo `texto_falado`
   (`src/conversa/pronuncia.js`). Até 27/11 a tela mostrava `texto`, e a recusa
-  aparecia sem acento; desde então a `resposta` também traz o campo e o
+  aparecia sem acento. Desde então a `resposta` também traz o campo e o
   aplicativo mostra o que fala. Por isso só entra em `pronuncia.js` troca que
   também esteja certa por escrito.
 - **`rotulo`** é o nome do domínio para o motorista ("Luz do painel", "Manual
@@ -521,7 +521,7 @@ modelo) e `dados` em base64: PCM cru, 16 bits com sinal, little-endian, mono,
 sem cabeçalho WAV. O aplicativo toca na ordem de `seq`.
 
 **Por frase, sem segurar o texto.** Cada frase começa a sintetizar assim que
-a `parcial` dela sai; a `parcial` seguinte não espera a voz. Os `audio`
+a `parcial` dela sai. A `parcial` seguinte não espera a voz. Os `audio`
 saem em ordem de `seq`, cada um depois da sua `parcial`, e `resposta` e
 `fim` esperam o áudio das frases que já saíram, então o `fim` continua sendo
 a última mensagem. O primeiro `audio` marca `primeiro_audio_enviado`, que dá
@@ -561,11 +561,11 @@ jeito.
 
 **Teto por frase.** `PIPER_LIMITE_MS` (padrão 10000) limita cada frase, do
 envio ao áudio. Uma frase normal saiu em cerca de 600 ms aquecida e 3,7 s
-fria; passar de 10 s quer dizer Python travado. A frase é rejeitada, o
+fria. Passar de 10 s quer dizer Python travado. A frase é rejeitada, o
 processo é morto e recriado na frase seguinte, e o turno segue o caminho da
 voz que falhou: para o áudio e continua em texto, com `resposta` e `fim`
 normais. O teto também cobre a carga do modelo depois de recriar o processo,
-que é a frase fria; em máquina lenta, aumente `PIPER_LIMITE_MS`.
+que é a frase fria. Em máquina lenta, aumente `PIPER_LIMITE_MS`.
 
 Para ouvir pelo terminal, com o servidor ligado assim:
 
@@ -616,7 +616,7 @@ ADR 4b medida, não suposta.
 sob CC0 e diz que o modelo foi ajustado a partir da voz `lessac` (medium),
 cujo dataset é o Lessac Blizzard 2013, com licença própria
 (`cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html`).
-Para o TCC, que é pesquisa, serve; uso comercial pede conferir essa licença.
+Para o TCC, que é pesquisa, serve. Uso comercial pede conferir essa licença.
 
 ## Banco de conversas
 
@@ -698,7 +698,7 @@ Termina no fim da entrada (Ctrl+Z e Enter no PowerShell, Ctrl+D no Bash). A aba
 
 É o `id_sessao` que o aplicativo manda, e ele sobrevive a reconexões do
 WebSocket: fechar a conexão não encerra a conversa. O botão de nova conversa
-do aplicativo gera um `id_sessao` novo; pergunta sem `id_sessao` cai na sessão
+do aplicativo gera um `id_sessao` novo. Pergunta sem `id_sessao` cai na sessão
 da conexão, que é a da conversa anterior. A sessão expira depois de 30
 minutos sem turno. Uma pergunta de volta pendente dura 60 segundos e um turno;
 se a fala seguinte for uma pergunta nova (começa com qual, quanto, onde,
@@ -728,7 +728,7 @@ npm run banco:exportar -- --origem gabarito
 
 Grava `dados/exportacao/turnos-AAAA-MM-DD.csv` (ignorado pelo git, porque tem as
 falas dos participantes) e imprime o caminho e a contagem. `--origem` aceita
-`gabarito`, `console`, `http`, `aplicativo` ou `oculos`; qualquer outra coisa
+`gabarito`, `console`, `http`, `aplicativo` ou `oculos`. Qualquer outra coisa
 sai com erro. As métricas derivadas ficam na planilha, não no banco.
 
 **No Excel em pt-BR, não abra com duplo clique:** o separador do arquivo é a
@@ -746,7 +746,7 @@ gravar no arquivo: um julgamento perdido em silêncio corromperia o kappa.
 Cada turno também guarda o commit do código que o respondeu
 (`turno.commit_git`), então a métrica por versão sobrevive a um reinício do
 servidor com a sessão ainda viva. `turno.interrompido` (migração 003) diz se o
-aplicativo cortou a resposta; o texto gravado é o que chegou a sair. Depois de
+aplicativo cortou a resposta. O texto gravado é o que chegou a sair. Depois de
 atualizar o código, rode `npm run banco:migrar`: sem a migração 003 a gravação
 de cada turno falha (só no log, a resposta segue normal). O servidor avisa
 isso ao subir, com `banco: falta a migracao 003 (turno.interrompido); rode npm
@@ -775,7 +775,7 @@ node ferramentas/concordancia.mjs --congelado dados/julgamento/respostas-dev-<ca
 roteador (`src/montagem.js`), e grava por pergunta o texto final, a fonte, o
 alerta, o símbolo, os trechos que o LLM leu (com o texto), provedor, modelo,
 raciocínio, commit e hora de Natal. Pula o `id` já gravado e refaz o que ficou
-com `erro`; nenhuma falha para a rodada; o 429 espera o `retry-after`. Recusa
+com `erro`. Nenhuma falha para a rodada. O 429 espera o `retry-after`. Recusa
 rodar sem LLM (a menos que se passe `--sem-llm`) e recusa retomar um arquivo
 feito com outro LLM. Só o dev: `reserva` e `tudo` são recusados, e a reserva só
 abre com `--marco`, que quem passa é o Leo. Saída em
@@ -800,7 +800,7 @@ respostas foram geradas na hora. Sem a variável, nada muda.
 
 **Prejulgar** (`npm run prejulgar`). Dois juízes com métodos diferentes, e não
 só palavras diferentes: o A (`openai/gpt-oss-120b`, da família do gerador,
-maior) preenche uma rubrica de quatro itens e só então dá o veredito; o B
+maior) preenche uma rubrica de quatro itens e só então dá o veredito. O B
 (`qwen/qwen3.8-27b`, outra família, `reasoning_effort` none) extrai as
 afirmações factuais da resposta, confere cada uma contra os trechos e a
 referência, e só então classifica. Os dois recebem a pergunta, a referência e a
@@ -815,10 +815,10 @@ a classe**: o Leo só abre essa pasta depois de julgar. O cabeçalho de cada
 arquivo guarda o hash do prompt do juiz, e retomar com outro prompt é recusado.
 
 As definições das cinco classes são **as mesmas nos dois juízes** e são as da
-seção 10.2: `incorreta` é divergir da referência; um fato que bate com a
+seção 10.2: `incorreta` é divergir da referência. Um fato que bate com a
 referência mas não está nos trechos é acerto por sorte
-(`correta_sem_fundamento`), não erro; responder outra coisa que não a pergunta
-é `incorreta`, não recusa; resposta de símbolo se julga pela referência e pelo
+(`correta_sem_fundamento`), não erro. Responder outra coisa que não a pergunta
+é `incorreta`, não recusa. Resposta de símbolo se julga pela referência e pelo
 símbolo identificado. Mudar isso é mudar a definição, primeiro na 10.2.
 
 Nas duas ferramentas cada espera de 429 tem teto de 120 s, e três perguntas
@@ -847,7 +847,7 @@ node ferramentas/medida-conectado.mjs --congelado <arquivo>
 ```
 
 Duas métricas separadas. **Recusa**, nas 14 fora de escopo: a do roteador pelo
-limiar conta sozinha, e a que chegou a um domínio conta pela marca do Leo; sem
+limiar conta sozinha, e a que chegou a um domínio conta pela marca do Leo. Sem
 marca, sai faixa. **Atendimento**, nas 24 de manual: `correta_fundamentada`
 pelo juiz A, provisório até o Leo julgar e o kappa Leo x A existir. Do juiz sai
 só a contagem. O critério (recusa ≥ 13/14 e atendimento ≥ 14/24) foi registrado
@@ -890,7 +890,7 @@ rodada de conferência. O arquivo não suja a árvore para `versaoDoCodigo`.
 
 `npm run latencia` manda as perguntas do gabarito DEV pelo WebSocket, uma por
 vez, e mede o que o servidor cronometrou. O servidor precisa estar de pé
-(`npm start`, na porta de `PORTA` ou 8787); sem ele a bancada avisa e sai com
+(`npm start`, na porta de `PORTA` ou 8787). Sem ele a bancada avisa e sai com
 código 1. A reserva nunca é lida: o argumento `reserva` é recusado.
 
 ```
@@ -931,7 +931,7 @@ sem LLM e sem voz saem em 0 a 2 ms. O p90 de um grupo com menos de 10 valores
 `npm run contexto` mede a fronteira entre fundamentação e latência: para cada
 estratégia de contexto do manual (`trechos-4`, `frases`, `trechos-2`,
 `trechos-1`, `sem-trechos`), o que chega ao prompt contra o tempo até o primeiro
-token. Usa só as perguntas DEV do manual, dentro do escopo; a reserva nunca é
+token. Usa só as perguntas DEV do manual, dentro do escopo. A reserva nunca é
 lida e o argumento `reserva` é recusado. Os achados vêm do mesmo domínio que o
 servidor roda hoje (índice e vocabulário, sem busca vetorial) e o prompt vem de
 `src/dominios/contexto-manual.js`, o mesmo código do servidor.
@@ -953,10 +953,10 @@ ambiente do shell (`GROQ_API_KEY=... npm run contexto -- --provedor groq`) ou
 rode de dentro de `servidor/` com `node --env-file=.env
 ferramentas/medir-contexto.mjs --provedor groq`. Cuidado: `--env-file` carrega o
 arquivo inteiro, e um `LOCAL_MODELO`, `GROQ_MODELO` ou `LLM_PROVEDOR` ali troca o
-modelo medido sem aviso (o resumo imprime o modelo; confira). Sem a chave, a
+modelo medido sem aviso (confira o modelo no resumo). Sem a chave, a
 ferramenta diz qual variável definir e sai com código 1. Plano gratuito tem
 limite de taxa: use `--pausa-ms`. `--saida <pasta>` (também na bancada de
-latência) muda onde o CSV é gravado; os testes usam uma pasta temporária para
+latência) muda onde o CSV é gravado. Os testes usam uma pasta temporária para
 não deixar CSV falso em `dados/latencia`.
 
 A célula `sem-trechos` manda a mesma mensagem das outras (`Trechos do manual:`,
@@ -965,14 +965,14 @@ o intercepto do ajuste linear: com uns 30 tokens novos, os pontos dela ficam
 perto da origem da reta e prendem o custo fixo com medida, em vez de ele ser
 extrapolado a partir das outras quatro. O ttft dela não é o custo fixo, porque
 inclui esses 30 tokens, mas é um teto para ele. Nela o ms por token novo sai
-maior que nas outras, porque o custo fixo se divide por poucos tokens; na
+maior que nas outras, porque o custo fixo se divide por poucos tokens. Na
 nuvem, onde o custo fixo inclui a rede, pode sair muito maior, e é esperado.
 `pagina_ok` sai falso (ou vazio, sem página conhecida) e `cobertura` sai 0 (1
 se a resposta de referência não tiver termo): o modelo não recebeu o manual, e
 a tabela diz isso em vez de esconder.
 
 `--modelo <nome>` troca o modelo só nessa rodada, sem mexer nas variáveis de
-ambiente; o modelo aparece no cabeçalho do resumo, na coluna `modelo` e no nome
+ambiente. O modelo aparece no cabeçalho do resumo, na coluna `modelo` e no nome
 do arquivo. A comparação pretendida tem quatro células, todas conferidas com a
 chave do projeto em 25/10/2026:
 
@@ -983,18 +983,18 @@ chave do projeto em 25/10/2026:
 
 O `llama-3.1-8b-instant` e o `llama-3.3-70b-versatile` responderam 404 para a
 chave gratuita do projeto em 25/10/2026, por isso não estão na comparação. Quais
-modelos estão disponíveis depende do plano da chave; confira com `GET
+modelos estão disponíveis depende do plano da chave. Confira com `GET
 https://api.groq.com/openai/v1/models`. Modelos de raciocínio (gpt-oss, qwen3)
 emitem o raciocínio antes do conteúdo, e entram na comparação pelas duas medidas
 de ttft descritas adiante.
 
 Não precisa de um modelo do tamanho do Qwen 1,5B no Groq. Se mesmo um modelo de
 7B a 27B na nuvem tiver ttft menor que o de 1,5B na CPU, isso mostra que o
-ganho não vem de modelo menor, porque o tamanho joga a favor da CPU; vem de onde
+ganho não vem de modelo menor, porque o tamanho joga a favor da CPU. Vem de onde
 e de como a inferência roda, sem separar hardware de software.
 
 `--raciocinio <nível>` define o esforço de raciocínio só nessa rodada (por
-exemplo `low` no gpt-oss e `none` no qwen3); vazio é recusado com exit 1. Sem
+exemplo `low` no gpt-oss e `none` no qwen3). Vazio é recusado com exit 1. Sem
 ele vale o padrão do provedor, e com `--modelo` sem `--raciocinio` o modelo vai
 sem raciocínio. O valor efetivo (ou `nenhum`) aparece no cabeçalho do resumo e na
 coluna `raciocinio`, e entra no nome do arquivo depois do modelo (`-low`,
@@ -1005,7 +1005,7 @@ qualquer caixa) conta como sem raciocínio para a medida: vai ao provedor como
 `reasoning_effort: none`, que desliga o raciocínio do qwen3, mas fica com 8
 tokens, aquecimento de 1 e sem o segundo ajuste. A chamada mede dois
 tempos no cliente: `ttft_qualquer_ms`, até o primeiro pedaço de raciocínio ou
-de conteúdo, que é a leitura do prompt; e `ttft_ms`, até o primeiro pedaço de
+de conteúdo, que é a leitura do prompt. E `ttft_ms`, até o primeiro pedaço de
 conteúdo, que é o que o usuário percebe. Sem raciocínio os dois coincidem. Se o
 tempo esgota depois do raciocínio e antes do conteúdo, a linha guarda o
 `ttft_qualquer_ms`, deixa o `ttft_ms` vazio e o erro é `sem conteudo antes do
@@ -1018,23 +1018,23 @@ espera (medido em 25/10). Quando uma chamada, medida ou de
 aquecimento, volta com `status` 429, a ferramenta espera o `retry-after` do
 provedor (10 s se ele não disser, no máximo 120 s) e repete, até 6 vezes por
 chamada. A espera não entra no ttft, que é de cada tentativa, e o resumo conta
-as repetições por estratégia (`repeticoes por limite de taxa`); as do aquecimento
+as repetições por estratégia (`repeticoes por limite de taxa`). As do aquecimento
 vão no cabeçalho. Esgotadas as 6, a linha sai com o erro do 429. Só o status 429
 conta, não o texto da mensagem.
 
 O CSV vai para
 `dados/latencia/contexto-<provedor>-<modelo>[-<raciocinio>]-AAAA-MM-DD-HHMMSS.csv`,
 em hora de Natal (no nome, modelo e raciocínio vão em minúsculas e todo
-caractere fora de `a-z`, `0-9` e `.` vira `-`; sem raciocínio o trecho some),
+caractere fora de `a-z`, `0-9` e `.` vira `-`, e sem raciocínio o trecho some),
 com as colunas `caso, estrategia, provedor, modelo, raciocinio, tokens_sistema,
 tokens_prompt, ttft_qualquer_ms, ttft_ms, ms_por_token, pagina_ok, cobertura,
 erro, repeticoes`; `repeticoes` conta as esperas por 429 da linha (os CSVs da
 nuvem de 25/10 são anteriores a essa coluna, e a contagem deles está nos
 `-resumo.txt` guardados ao lado). Célula numérica vazia quer dizer não medido (tempo esgotado, erro, ou
-provedor que não informa o uso de tokens); no resumo, que é texto para gente, o
+provedor que não informa o uso de tokens). No resumo, que é texto para gente, o
 motivo vem por extenso (`nao informado pelo provedor`, `nenhuma medicao
 valida`). `pagina_ok` é verdadeiro quando alguma página de `fonte_canonica`
-aparece num cabeçalho `[pagina P]` do contexto; sem página conhecida (`a
+aparece num cabeçalho `[pagina P]` do contexto. Sem página conhecida (`a
 confirmar`) fica vazio, e a porcentagem do resumo conta só as perguntas com
 página (`de N com pagina conhecida`). `cobertura` é a fração dos termos da
 resposta de referência presentes no contexto: medem o que chegou ao modelo, não
@@ -1043,7 +1043,7 @@ tokens do prompt, a mediana e o p10 a p90 do ttft, a mediana de ms por token
 novo, a porcentagem de prompts com a página canônica, a cobertura média e as
 contagens de erros e de tempos esgotados (que ficam fora das estatísticas).
 Tempos esgotados fora das medianas podem puxá-las para baixo, se justamente os
-casos lentos de uma estratégia estouraram o limite; por isso a contagem sai
+casos lentos de uma estratégia estouraram o limite. Por isso a contagem sai
 impressa em cada linha. Com `n` menor que 10 os percentis são só indicativos.
 
 Duas precauções fazem parte da medida, não são detalhe:
@@ -1052,7 +1052,7 @@ Duas precauções fazem parte da medida, não são detalhe:
   4. Medido logo depois, o Ollama reaproveitou o prefixo em cache e reportou
   0,8 s (0,9 ms por token, impossível nesta CPU). Por isso cada chamada leva
   uma marca única no início da mensagem do usuário (identificador da execução
-  e contador primeiro, depois caso e estratégia; assim as estratégias de uma
+  e contador primeiro, depois caso e estratégia. Assim as estratégias de uma
   pergunta não dividem prefixo nenhum além do `SISTEMA`), e a ordem das estratégias é sorteada por
   pergunta com uma semente (`--semente`, impressa no resumo) para a rodada ser
   refeita igual. Uma chamada de aquecimento antes da primeira medição carrega o
@@ -1069,7 +1069,7 @@ chamada: `ms_por_token = ttft_ms / (tokens_prompt - tokens_sistema)`, só quando
 os dois são conhecidos. Ele usa o tempo de conteúdo (`ttft_ms`, a latência
 percebida), enquanto o ajuste usa o primeiro token de qualquer tipo. `tokens_sistema` vem do aquecimento, que usa o `SISTEMA`
 real (por isso a primeira medição não paga sozinha a avaliação do prefixo) e uma
-mensagem fixa curta; o valor inclui os poucos tokens dessa mensagem, um erro
+mensagem fixa curta. O valor inclui os poucos tokens dessa mensagem, um erro
 pequeno e conhecido. Se o aquecimento falha, a rodada para com `aquecimento
 falhou: <motivo>`, exit 1 e sem CSV: sem o prefixo em cache não há medida válida.
 
@@ -1078,7 +1078,7 @@ contra os tokens novos, com todas as estratégias juntas: o **custo fixo** é o
 intercepto (ms) e o **custo por token novo** é a inclinação (ms), cada um com
 intervalo de 95% (1,96 erro-padrão, aproximação normal, estreita demais com `n`
 pequeno), mais R2 e `n`. O ajuste usa o `ttft_qualquer_ms` (a leitura do
-prompt; em CSV antigo, sem essa coluna, o `ttft_ms`). Com raciocínio sai também
+prompt. Em CSV antigo, sem essa coluna, o `ttft_ms`). Com raciocínio sai também
 o ajuste do `ttft_ms`, rotulado como latência percebida. Ao lado do intervalo
 clássico vai o robusto (HC1, White com correção n/(n-2)), que não supõe a mesma
 variância em todo tamanho de prompt: na CPU o ruído cresce com o prompt (de
@@ -1086,11 +1086,11 @@ variância em todo tamanho de prompt: na CPU o ruído cresce com o prompt (de
 variância muda. É isto que testa "o ttft cresce em linha reta, sem custo fixo":
 intercepto compatível com zero e R2 alto. Na nuvem o intercepto é o que não
 cresce com o prompt (rede, fila e escalonamento do provedor), e não se lê como
-tempo de rede; o `SISTEMA` pode ficar abaixo do limite de cache do provedor,
+tempo de rede. O `SISTEMA` pode ficar abaixo do limite de cache do provedor,
 então desconfie do ms por token novo e leia o ajuste e o ttft. Sem contagem de
 tokens do provedor, a linha diz `nao informado pelo provedor`. Intervalo menor
 que meia unidade da última casa sai como `abaixo de 0,5` (ou `0,05`), nunca
-como `+-0`, que leria como "sem incerteza"; com `n` pequeno o HC1 também é
+como `+-0`, que leria como "sem incerteza". Com `n` pequeno o HC1 também é
 indicativo. No provedor `local`, chamada abaixo de 5 ms por token novo gera a
 linha `suspeita de cache`, com o nome das chamadas: na CPU, é prefixo vindo do
 cache, não medida. Na nuvem o aviso não sai, porque na nuvem a leitura é de fato
@@ -1156,7 +1156,7 @@ Lexical pura, sem LLM e sem embeddings.
 ### O que moveu os números
 
 **Aparência separada de significado.** O manual diz o que a luz significa
-("Pressão dos pneus muito baixa"); o motorista diz o que ela parece ("um pneu
+("Pressão dos pneus muito baixa"). O motorista diz o que ela parece ("um pneu
 murcho com um ponto de exclamação"). Casar descrição contra significado é casar
 dois eixos diferentes, e era a causa de 30% de erro. `dados/aparencia.json`
 descreve os 35 glifos em vocabulário de leigo, escrito olhando cada recorte.
@@ -1208,11 +1208,11 @@ Vazio, e não `null`, porque com `null` o manual troca a fórmula inteira da
 confiança pela contagem simples, sem IDF, sem massa e sem crédito de sinônimo,
 e a linha mediria quatro fatores juntos. A linha "sem coberturaIdf" sai com
 nota: a constante 7 da massa foi escolhida na escala do IDF, então ela não
-isola o IDF; quem isola é "sem idf e sem massa", ao lado de "sem massa".
+isola o IDF. Quem isola é "sem idf e sem massa", ao lado de "sem massa".
 
 O limiar de confiança é o do `config` (`LIMIAR_CONFIANCA` o troca), impresso
 no cabeçalho e gravado na coluna `limiar`, e é o mesmo em todas as linhas.
-Cada linha mede o fator tirado sem reajustar o limiar; escolher o melhor
+Cada linha mede o fator tirado sem reajustar o limiar. Escolher o melhor
 limiar por linha no dev seria afinar.
 
 O resumo no terminal mostra a diferença para a completa em pontos percentuais,
@@ -1243,7 +1243,7 @@ qualquer rodada maior e ninguém escolhe quais sementes entram.
 
 Para cada nível e semente a ferramenta mede o top-1, o top-4 e o top-5 da
 página canônica nos quatro métodos de recuperação. O top-4 é o número que
-descreve o sistema, porque o LLM recebe quatro trechos; o top-5 fica para
+descreve o sistema, porque o LLM recebe quatro trechos. O top-5 fica para
 comparar com as rodadas anteriores a 28/10. As medidas usam as peças do domínio
 (`criarBuscaManual` em `manual.js`), e o ponta a ponta do `avaliar` na linha de
 base lexical. Todo denominador é fixo: pergunta que o ruído tira do roteamento
@@ -1324,7 +1324,7 @@ Medido em 26/10/2026 no dev: o ponto de então (7; 0,15) dá manual 17/24 e recu
 bem diferentes caem nesse mesmo ponto da fronteira: constante 1 com limiar
 0,25, constante 30 com 0,05 e sem massa com 0,30. É a prova de que as duas
 constantes são substituíveis. Mudar o ponto por uma pergunta no dev seria afinar
-no dev; a escolha só se refaz com a reserva, em marco.
+no dev. A escolha só se refaz com a reserva, em marco.
 
 **Ponto reescolhido do dev.** O 0,15 saiu de 22/10 sobre as 90 perguntas, com a
 reserva dentro, e no dev não era o melhor ponto para peso nenhum. Com o custo
@@ -1335,7 +1335,7 @@ na regra de parada: só 1 pergunta fora de escopo do dev cai na classe com alert
 Vale só depois de medido na reserva, em marco.
 
 **Híbrido e recusa convivem.** A confiança lia o `escore` do primeiro trecho,
-que na lexical é BM25 e no híbrido é a fusão por rank, perto de 0,03; com isso
+que na lexical é BM25 e no híbrido é a fusão por rank, perto de 0,03. Com isso
 `escore/12` ia a zero e o atendimento caía para 34%. Agora ela recebe o BM25 do
 trecho vencedor por nome (`confiancaHeuristica({ cobertura, bm25 })` em
 `manual.js`), e passar a escala errada falha em vez de errar calado. Com
@@ -1366,7 +1366,7 @@ Medido em 27/11/2026 neste notebook, em CPU, com seis frases do próprio
 assistente (`node ferramentas/amostras-de-voz.mjs`, que também grava um WAV por
 voz em `dados/tts/amostras/` para ouvir). O Kokoro soa mais natural e custa
 cerca de dez vezes o tempo do Piper por frase. As vozes do Kokoro precisam do
-Voicebox aberto; as do Piper, dos modelos em `ferramentas/voz/` (baixados de
+Voicebox aberto. As do Piper, dos modelos em `ferramentas/voz/` (baixados de
 `rhasspy/piper-voices`, fora do git). A `pt_BR-edresson-low` foi testada e
 ficou de fora: o modelo não tem o fonema do til.
 
@@ -1380,5 +1380,5 @@ D:/Dev/farol-voz/venv/Scripts/supertonic.exe serve --port 7788
 ```
 
 Depois, `VOZ=f1 npm start`. O endereço muda por `SUPERTONIC_URL`. O modelo
-(cerca de 400 MB) é baixado na primeira partida; dali em diante roda sem rede,
+(cerca de 400 MB) é baixado na primeira partida. Dali em diante roda sem rede,
 em CPU. As linhas de f1 a m5 foram medidas na manhã de 27/11.

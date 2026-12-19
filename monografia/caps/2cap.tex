@@ -4,7 +4,7 @@
 \chapter[Fundamentação teórica e trabalhos relacionados]{Fundamentação teórica e trabalhos relacionados}
 \label{cap:fundamentacao}
 
-Este capítulo apresenta os conceitos que sustentam as escolhas do trabalho, seguindo o caminho de uma pergunta feita ao volante. O motorista fala, o áudio chega ao celular e a fala é reconhecida; em seguida, os trechos do manual são buscados, o sistema decide se responde ou recusa e a resposta é falada. Ao final, o Farol é comparado com trabalhos parecidos.
+Este capítulo apresenta os conceitos que sustentam as escolhas do trabalho, seguindo o caminho de uma pergunta feita ao volante. O motorista fala, o áudio chega ao celular e a fala é reconhecida. Em seguida, os trechos do manual são buscados, o sistema decide se responde ou recusa e a resposta é falada. Ao final, o Farol é comparado com trabalhos parecidos.
 
 \section{Distração ao volante e interação por voz}
 \label{sec:distracao}
@@ -71,7 +71,7 @@ Ler em voz alta a saída de um LLM causa um atraso perceptível quando o sinteti
 \section{Fundamentos da avaliação}
 \label{sec:avaliacao}
 
-Avaliar se uma resposta aberta está certa exige julgamento. Modelos de linguagem usados como juízes concordam com humanos em boa parte dos casos, mas tendem a favorecer respostas longas, a própria escrita e a leniência \cite{zheng2023,thakur2024}, e por isso precisam ser comparados com avaliadores humanos antes do uso \cite{bavaresco2024}. A concordância entre avaliadores é medida pelo kappa, que desconta a concordância esperada ao acaso \cite{landis1977}; com classes desbalanceadas, o kappa pode ser baixo mesmo com concordância alta \cite{feinstein1990}, e por isso os dois são reportados juntos.
+Avaliar se uma resposta aberta está certa exige julgamento. Modelos de linguagem usados como juízes concordam com humanos em boa parte dos casos, mas tendem a favorecer respostas longas, a própria escrita e a leniência \cite{zheng2023,thakur2024}, e por isso precisam ser comparados com avaliadores humanos antes do uso \cite{bavaresco2024}. A concordância entre avaliadores é medida pelo kappa, que desconta a concordância esperada ao acaso \cite{landis1977}. Com classes desbalanceadas, porém, o kappa pode ser baixo mesmo com concordância alta \cite{feinstein1990}, e por isso os dois são reportados juntos.
 
 Para comparar dois sistemas nas mesmas perguntas, usa-se o teste de McNemar \cite{dietterich1998,fagerland2013}, e os intervalos de confiança de proporções seguem o método de Wilson, adequado a amostras pequenas \cite{brown2001,montgomery2016}. Com 90 perguntas, um resultado não significativo deve ser lido como inconclusivo, e não como ausência de diferença \cite{card2020}.
 
@@ -119,7 +119,7 @@ CRAG \cite{yan2024} & outro & n.i. & sim & parcial & n.i. & n.i. \\ \hline
 Self-RAG \cite{asai2023} & outro & n.i. & sim & parcial & n.i. & n.i. \\ \hline
 \textbf{Farol (este trabalho)} & \textbf{celular} & \textbf{sim} & \textbf{sim} & \textbf{sim} & \textbf{sim} & \textbf{sim} \\ \hline
 \end{tabular}
-\fonte{Elaborado pelo autor (2026), a partir do que cada trabalho declara. Docs.: busca em documentos; Recusa: abstenção explícita quando falta evidência; parcial: mecanismo próximo; n.i.: não informado.}
+\fonte{Elaborado pelo autor (2026), a partir do que cada trabalho declara. Docs.: busca em documentos. Recusa: abstenção explícita quando falta evidência. Parcial: mecanismo próximo. N.i.: não informado.}
 \end{quadro}
 
 Nenhum trabalho reúne entrada por voz, busca na documentação de um veículo, recusa decidida antes do modelo, português e tempo de resposta medido. É essa lacuna que o Farol ocupa. Como o CarExpert, ele responde a perguntas abertas a partir do manual, mas recebe a pergunta por voz, em português, decide a recusa antes de chamar o modelo de linguagem e tem o tempo de resposta medido no telefone.

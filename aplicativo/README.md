@@ -1,7 +1,7 @@
 # Farol, o aplicativo Android
 
 Cliente do servidor (`../servidor`) pelo protocolo v1 do WebSocket. Toque no
-orbe e pergunte; a resposta sai frase por frase, na voz do servidor (Piper)
+orbe e pergunte, e a resposta sai frase por frase, na voz do servidor (Piper)
 quando ele tem voz, ou na voz do telefone. Kotlin, Jetpack Compose, minSdk 31.
 
 ## Instalar no telefone pelo cabo
@@ -21,7 +21,7 @@ quando ele tem voz, ou na voz do telefone. Kotlin, Jetpack Compose, minSdk 31.
    telefone. O cabeçalho diz "Conectado" com o LLM e a voz.
 
 O `adb reverse` faz o `localhost:8787` do telefone chegar ao computador. Ele
-some quando o cabo sai; rode de novo ao reconectar.
+some quando o cabo sai, então rode de novo ao reconectar.
 
 ## Pela rede de casa, sem cabo
 
@@ -32,11 +32,11 @@ de cima e cole nos ajustes do app (ícone de ajustes), com o token.
 ## O que a tela mostra
 
 A identidade é a do Farol: a luz de um farol de halogênio sobre o asfalto à
-noite. A luz é o assistente; laranja é aviso, e vermelho só a luz de não
-prosseguir. O monitor do servidor usa a mesma paleta.
+noite. A luz é o assistente, o laranja indica aviso e o vermelho fica só para
+a luz de não prosseguir. O monitor do servidor usa a mesma paleta.
 
 - **Conversa:** como nos aplicativos de chat. A pergunta vai num balão à
-  direita; a resposta aparece solta à esquerda, crescendo frase por frase.
+  direita, e a resposta aparece solta à esquerda, crescendo frase por frase.
   Embaixo dela, a fonte com o rótulo que o servidor manda ("Luz do painel",
   "Manual do carro") e duas ações: **Ouvir de novo**, com o áudio do servidor
   guardado dos últimos turnos, e **Como cheguei**. Luz de "não prosseguir"

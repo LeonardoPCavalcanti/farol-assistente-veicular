@@ -113,9 +113,9 @@ encontra os passos em [`aplicativo/README.md`](aplicativo/README.md).
 | O que aparece | O que fazer |
 |---|---|
 | `Falta servidor/dados/indice.json` ao subir | faltou o passo 1: PDF no lugar certo e `npm run indexar` |
-| O aplicativo não conecta | celular e computador no mesmo Wi-Fi; firewall liberado; endereço com a porta `:8787`; `API_TOKEN` preenchido no `.env` |
+| O aplicativo não conecta | celular e computador no mesmo Wi-Fi, firewall liberado, endereço com a porta `:8787` e `API_TOKEN` preenchido no `.env` |
 | "O servidor recusou a chave de acesso" | o valor digitado tem de ser igual ao `API_TOKEN` do `.env`, sem espaço |
-| A rede da faculdade ou do trabalho bloqueia | algumas redes isolam um aparelho do outro; use o roteador de casa ou o roteamento do próprio celular |
+| A rede da faculdade ou do trabalho bloqueia | algumas redes isolam um aparelho do outro, então use o roteador de casa ou o roteamento do próprio celular |
 | Ele responde "não achei isso no manual" a muita coisa | é esperado sem modelo de linguagem: veja "Limites conhecidos" |
 
 Para respostas redigidas por modelo de linguagem, na nuvem ou no próprio

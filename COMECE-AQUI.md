@@ -13,11 +13,11 @@ celular, veja o [README](README.md).
 ```bash
 cd servidor
 npm install        # só duas dependências: pdfjs-dist e ws
-npm run indexar    # só na primeira vez; precisa do PDF, veja abaixo
+npm run indexar    # só na primeira vez, e precisa do PDF (veja abaixo)
 npm start
 ```
 
-Abra `http://localhost:8787`. A página inicial apresenta o Farol; o console de avaliação fica em `http://localhost:8787/console`.
+Abra `http://localhost:8787`. A página inicial apresenta o Farol, e o console de avaliação fica em `http://localhost:8787/console`.
 
 O que funciona já:
 
@@ -76,7 +76,7 @@ Para ouvir a resposta na voz do servidor em vez da voz do celular, escolha
 uma voz pelo nome curto: `VOZ=faber` (também `cadu` e `jeff`) usa o Piper,
 a única opção local rápida o bastante para a conversa (cerca de 0,2 s por
 frase nesta máquina). `dora`, `alex` e `santa` usam o Kokoro pelo Voicebox, e
-`f1` a `f5` e `m1` a `m5` usam o Supertonic; essas soam mais naturais, mas levam
+`f1` a `f5` e `m1` a `m5` usam o Supertonic. Essas soam mais naturais, mas levam
 perto de 2 s por frase em CPU. Como instalar cada uma está no
 [README do servidor](servidor/README.md), seção de voz.
 
