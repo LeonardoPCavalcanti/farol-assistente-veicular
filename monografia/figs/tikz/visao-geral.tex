@@ -1,61 +1,63 @@
-% Figura: arquitetura do Farol em tres camadas, no formato da arquitetura do Glasses2Car.
-% Seta preta: caminho avaliado. Seta cinza e caixa tracejada: opcional ou trabalho futuro.
-\definecolor{faixaA}{HTML}{FBEBCB}\definecolor{bordaA}{HTML}{F2C14E}
-\definecolor{faixaB}{HTML}{DDEBF7}\definecolor{bordaB}{HTML}{1F3F66}
-\definecolor{faixaC}{HTML}{E3EAE5}\definecolor{bordaC}{HTML}{A9B3AD}
+% Figura: arquitetura do Farol em tres camadas.
+% Seta escura: caminho avaliado. Seta cinza tracejada e cartao tracejado: opcional ou trabalho futuro.
+\definecolor{faixaA}{HTML}{FBEBCB}\definecolor{bordaA}{HTML}{E0A93A}
+\definecolor{faixaB}{HTML}{DDEBF7}\definecolor{bordaB}{HTML}{1F5F8B}
+\definecolor{faixaC}{HTML}{E3EAE5}\definecolor{bordaC}{HTML}{7F8F86}
 \begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize,
-  caixa/.style={draw=black, thick, fill=white, rounded corners=3pt, align=center,
-    minimum width=28mm, minimum height=12mm, inner sep=1.5pt},
-  extra/.style={caixa, draw=cinzamedio, dashed},
-  avaliado/.style={-{Latex[length=2mm]}, thick, draw=black},
-  extensao/.style={-{Latex[length=2mm]}, thick, draw=cinzamedio},
-  faixa/.style={rounded corners=5pt, line width=1.2pt},
-  titulo/.style={anchor=south west, font=\small\bfseries}]
-\newcommand{\sub}[1]{\\[-1pt]{\scriptsize\color{farol}#1}}
-% faixas
-\draw[faixa, draw=bordaA, fill=faixaA] (0,68) rectangle (164,86);
-\node[titulo] at (1,87) {Usuário e dispositivos};
-\draw[faixa, draw=bordaB, fill=faixaB] (0,40) rectangle (164,58);
-\node[titulo] at (1,59) {Aplicativo Android, no telefone};
-\draw[faixa, draw=bordaC, fill=faixaC] (0,-6) rectangle (164,30);
-\node[titulo] at (1,31) {Servidor Farol, no notebook da rede local};
-% camada do usuario
-\node[caixa] (mic) at (18,77) {Microfone\sub{do telefone}};
-\node[caixa] (tela) at (50,77) {Tela\sub{turno e fonte}};
-\node[caixa] (fala) at (114,77) {Alto-falante\sub{do telefone}};
-\node[extra] (oculos) at (146,77) {Ray-Ban Meta\sub{trabalho futuro}};
-% camada do aplicativo
-\node[caixa] (asr) at (18,49) {Fala para texto\sub{do Android}};
-\node[caixa] (turno) at (50,49) {Turno\sub{estados e toque}};
-\node[caixa] (ws) at (82,49) {WebSocket\sub{Wi-Fi, JSON}};
-\node[caixa] (tts) at (114,49) {Síntese de voz\sub{frase a frase}};
-% camada do servidor
-\node[extra] (banco) at (18,23) {Banco de dados\sub{opcional}};
-\node[caixa] (rot) at (82,23) {Roteador\sub{ordem fixa}};
-\node[extra] (llm) at (146,23) {Modelo de\\[-1pt]linguagem\sub{opcional}};
-\node[caixa] (luzes) at (50,7) {Luzes do painel\sub{35 símbolos}};
-\node[caixa] (manual) at (82,7) {Manual do Polo\sub{BM25, limiar 0,275}};
-\node[caixa] (tele) at (114,7) {Telemetria\sub{arquivo local}};
+  faixa/.style={rounded corners=6pt, line width=0.9pt, sombra},
+  pilula/.style={rounded corners=5pt, text=white, font=\small\bfseries, inner xsep=8pt, inner ysep=3pt, anchor=west, sombraleve}]
+% cartao com icone: \bloco[estilo]{nome}{x}{y}{icone}{titulo}{subtitulo}
+\newcommand{\bloco}[7][cartao]{%
+  \node[#1, minimum width=36mm, minimum height=13mm] (#2) at (#3,#4) {};
+  \pic[scale=0.95] at ($(#2.west)+(4.8mm,0)$) {#5};
+  \node[anchor=west, align=left, inner sep=0pt] at ($(#2.west)+(9mm,0)$)
+    {\bfseries #6\\[-1pt]\mdseries\scriptsize\color{farol}#7};}
+% faixas com gradiente
+\shade[faixa, draw=bordaA, top color=faixaA!45, bottom color=faixaA] (0,66) rectangle (189,87);
+\shade[faixa, draw=bordaB, top color=faixaB!45, bottom color=faixaB] (0,37) rectangle (189,58);
+\shade[faixa, draw=bordaC, top color=faixaC!40, bottom color=faixaC] (0,-11) rectangle (189,29);
+% camada 1
+\bloco{mic}{20.5}{75}{microfone}{Microfone}{do telefone}
+\bloco{tela}{57.5}{75}{monitor}{Tela}{turno e fonte}
+\bloco{fala}{131.5}{75}{altofalante}{Alto-falante}{do telefone}
+\bloco[cartaoextra]{oculos}{168.5}{75}{oculos}{Ray-Ban Meta}{trabalho futuro}
+% camada 2
+\bloco{asr}{20.5}{46}{onda}{Fala para texto}{do Android}
+\bloco{turno}{57.5}{46}{ciclo}{Turno}{estados e toque}
+\bloco{ws}{94.5}{46}{troca}{WebSocket}{Wi-Fi, JSON}
+\bloco{tts}{131.5}{46}{altofalante}{Síntese de voz}{frase a frase}
+% camada 3
+\bloco[cartaoextra]{banco}{20.5}{17}{banco}{Banco de dados}{opcional}
+\bloco[cartao=farol]{rot}{94.5}{17}{ramos}{Roteador}{ordem fixa}
+\bloco[cartaoextra]{llm}{168.5}{17}{chip}{Modelo de\\[-1pt]\bfseries linguagem}{opcional}
+\bloco{luzes}{57.5}{1}{luzpainel}{Luzes do painel}{35 símbolos}
+\bloco{manual}{94.5}{1}{livro}{Manual do Polo}{BM25, limiar 0,275}
+\bloco{tele}{131.5}{1}{grafico}{Telemetria}{arquivo local}
 % caminho avaliado
-\draw[avaliado] (mic) -- (asr);
-\draw[avaliado] (asr) -- (turno);
-\draw[avaliado] (turno) -- (tela);
-\draw[avaliado] (turno) -- (ws);
-\draw[avaliado, {Latex[length=2mm]}-{Latex[length=2mm]}] (ws) -- (rot);
-\draw[avaliado] (ws) -- (tts);
-\draw[avaliado] (tts) -- (fala);
-\draw[avaliado] (rot.west) -- (50,23) -- (luzes.north);
-\draw[avaliado] (rot) -- (manual);
-\draw[avaliado] (rot.east) -- (114,23) -- (tele.north);
-% extensoes
-\draw[extensao] ([yshift=4mm]rot.west) -- ([yshift=4mm]banco.east);
-\draw[extensao] (manual.south) -- (82,-3) -- (146,-3) -- (llm.south);
+\draw[seta] (mic) -- (asr);
+\draw[seta] (asr) -- (turno);
+\draw[seta] (turno) -- (tela);
+\draw[seta] (turno) -- (ws);
+\draw[seta, {Stealth[length=2.6mm, width=2mm]}-{Stealth[length=2.6mm, width=2mm]}] (ws) -- (rot);
+\draw[seta] (ws) -- (tts);
+\draw[seta] (tts) -- (fala);
+\draw[seta, rounded corners=3pt] (rot.west) -- (57.5,17) -- (luzes.north);
+\draw[seta] (rot) -- (manual);
+\draw[seta, rounded corners=3pt] (rot.east) -- (131.5,17) -- (tele.north);
+% extensoes opcionais
+\draw[setaopc] ([yshift=4.5mm]rot.west) -- ([yshift=4.5mm]banco.east);
+\draw[setaopc, rounded corners=3pt] (manual.south) -- (94.5,-8) -- (168.5,-8) -- (llm.south);
+% titulos em pilula, com o numero da camada
+\node[pilula, fill=bordaA] at (4,87) {1\quad Usuário e dispositivos};
+\node[pilula, fill=bordaB] at (4,58) {2\quad Aplicativo Android, no telefone};
+\node[pilula, fill=bordaC!85!black] at (4,29) {3\quad Servidor Farol, no notebook da rede local};
 % legenda
-\draw[rounded corners=4pt, thick] (0,-18) rectangle (164,-10);
-\draw[avaliado] (4,-14) -- (14,-14);
-\node[anchor=west] at (15,-14) {caminho avaliado neste trabalho};
-\draw[extensao] (74,-14) -- (84,-14);
-\node[anchor=west] at (85,-14) {opcional};
-\draw[cinzamedio, dashed, thick, rounded corners=2pt] (106,-16) rectangle (114,-12);
-\node[anchor=west] at (115,-14) {não medido ou opcional};
+\fill[white, rounded corners=4pt, sombraleve] (0,-24) rectangle (189,-15);
+\draw[cinzamedio, rounded corners=4pt] (0,-24) rectangle (189,-15);
+\draw[seta] (6,-19.5) -- (17,-19.5);
+\node[anchor=west] at (18,-19.5) {caminho avaliado neste trabalho};
+\draw[setaopc] (86,-19.5) -- (97,-19.5);
+\node[anchor=west] at (98,-19.5) {opcional};
+\draw[cartaoextra] (122,-21.5) rectangle (131,-17.5);
+\node[anchor=west] at (132,-19.5) {não medido ou opcional};
 \end{tikzpicture}

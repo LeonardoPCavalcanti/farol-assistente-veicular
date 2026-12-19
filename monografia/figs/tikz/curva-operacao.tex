@@ -9,15 +9,17 @@
   ylabel={Porcentagem (\%)},
   xticklabels={}, ytick={0,25,50,75,100},
   legend style={at={(0.5,1.03)}, anchor=south, legend columns=2}, legend cell align=left,
-  grid=major, grid style={cinzaclaro}]
-\addplot[farol, mark=*, mark size=1.3pt] coordinates {(0.05,100)(0.075,100)(0.1,95.8)(0.125,83.3)(0.15,70.8)(0.175,62.5)(0.2,58.3)(0.225,50)(0.25,41.7)(0.275,33.3)(0.3,29.2)(0.325,25)(0.35,16.7)(0.375,8.3)(0.4,8.3)};
+  grid=major]
+\addplot[farol, mark=*, mark size=1.8pt, line width=1.2pt] coordinates {(0.05,100)(0.075,100)(0.1,95.8)(0.125,83.3)(0.15,70.8)(0.175,62.5)(0.2,58.3)(0.225,50)(0.25,41.7)(0.275,33.3)(0.3,29.2)(0.325,25)(0.35,16.7)(0.375,8.3)(0.4,8.3)};
 \addlegendentry{manual: encaminhadas ao manual (de 24)}
-\addplot[alerta, mark=square*, mark size=1.3pt] coordinates {(0.05,21.4)(0.075,42.9)(0.1,71.4)(0.125,71.4)(0.15,78.6)(0.175,78.6)(0.2,78.6)(0.225,85.7)(0.25,92.9)(0.275,100)(0.3,100)(0.325,100)(0.35,100)(0.375,100)(0.4,100)};
+\addplot[alerta, mark=square*, mark size=1.7pt, line width=1.2pt] coordinates {(0.05,21.4)(0.075,42.9)(0.1,71.4)(0.125,71.4)(0.15,78.6)(0.175,78.6)(0.2,78.6)(0.225,85.7)(0.25,92.9)(0.275,100)(0.3,100)(0.325,100)(0.35,100)(0.375,100)(0.4,100)};
 \addlegendentry{fora de escopo: recusadas (de 14)}
 \addplot[farol, dashed, thin] coordinates {(0.05,100)(0.075,100)(0.1,95.8)(0.125,83.3)(0.15,75)(0.175,66.7)(0.2,62.5)(0.225,54.2)(0.25,50)(0.275,37.5)(0.3,29.2)(0.325,25)(0.35,16.7)(0.375,12.5)(0.4,12.5)};
 \addlegendentry{as mesmas, índice reextraído}
 \addplot[alerta, dashed, thin, forget plot] coordinates {(0.05,21.4)(0.075,42.9)(0.1,71.4)(0.125,71.4)(0.15,78.6)(0.175,78.6)(0.2,78.6)(0.225,78.6)(0.25,85.7)(0.275,92.9)(0.3,92.9)(0.325,92.9)(0.35,92.9)(0.375,92.9)(0.4,92.9)};
-\draw[cinza, dashed] (axis cs:0.275,0) -- (axis cs:0.275,105);
+\fill[ambar, opacity=.12] (axis cs:0.2625,0) rectangle (axis cs:0.2875,105);
+\draw[ambar!70!black, dashed, thick] (axis cs:0.275,0) -- (axis cs:0.275,105);
+\node[font=\tiny\bfseries, text=white, fill=ambar!80!black, rounded corners=2pt, inner sep=2pt, anchor=south] at (axis cs:0.275,3) {limiar 0,275};
 \end{axis}
 \begin{axis}[farolplot, at={(cima.south)}, anchor=north, yshift=-3mm,
   width=0.8\textwidth, height=40mm,
@@ -25,10 +27,11 @@
   xlabel={Limiar de confiança}, ylabel={Custo ($w = 10$)},
   xtick={0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4}, ytick={0,40,80,120},
   /pgf/number format/precision=3,
-  grid=major, grid style={cinzaclaro}]
-\addplot[cinza, mark=*, mark size=1.3pt] coordinates {(0.05,113)(0.075,83)(0.1,44)(0.125,46)(0.15,38)(0.175,40)(0.2,41)(0.225,33)(0.25,25)(0.275,17)(0.3,18)(0.325,19)(0.35,21)(0.375,23)(0.4,23)};
+  grid=major]
+\addplot[tinta, mark=*, mark size=1.8pt, line width=1.2pt] coordinates {(0.05,113)(0.075,83)(0.1,44)(0.125,46)(0.15,38)(0.175,40)(0.2,41)(0.225,33)(0.25,25)(0.275,17)(0.3,18)(0.325,19)(0.35,21)(0.375,23)(0.4,23)};
 \addplot[cinza, dashed, thin] coordinates {(0.05,113)(0.075,83)(0.1,43)(0.125,46)(0.15,38)(0.175,39)(0.2,40)(0.225,42)(0.25,33)(0.275,26)(0.3,28)(0.325,29)(0.35,31)(0.375,32)(0.4,32)};
-\draw[cinza, dashed] (axis cs:0.275,0) -- (axis cs:0.275,120);
+\fill[ambar, opacity=.12] (axis cs:0.2625,0) rectangle (axis cs:0.2875,120);
+\draw[ambar!70!black, dashed, thick] (axis cs:0.275,0) -- (axis cs:0.275,120);
 \node[font=\scriptsize, anchor=south west, fill=white, inner sep=1pt] at (axis cs:0.28,30) {mínimo: 17 em 0,275};
 \end{axis}
 \end{tikzpicture}

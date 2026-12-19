@@ -14,10 +14,12 @@ O Farol é composto por dois processos. O primeiro é um aplicativo Android, esc
 \caption{\label{fig:arquitetura}Visão geral da arquitetura do Farol}
 \centering
 \resizebox{\textwidth}{!}{\input{figs/tikz/visao-geral}}
-\fonte{Elaborado pelo autor (2026), no formato da visão geral de \citeonline{freire2026}.}
+\fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 A decisão que organiza o projeto é a de que o aplicativo não conhece nenhum domínio. Ele envia a pergunta transcrita e recebe frases para falar; o nome do domínio, o rótulo e a fonte da resposta chegam como texto, que a tela apenas exibe. Todo o conhecimento sobre o veículo fica no servidor, atrás de um contrato único de domínio. É essa separação que torna a camada de voz reutilizável, e mensurável como tal: acrescentar um domínio não deve exigir alteração no aplicativo.
+
+O banco de dados e o modelo de linguagem aparecem como opcionais na Figura~\ref{fig:arquitetura} porque o Farol responde sem eles. O banco apenas grava as conversas para análise posterior; a gravação é assíncrona, e o servidor responde da mesma forma com o banco desligado. O modelo de linguagem fica desligado na configuração padrão por três razões: a resposta extrativa funciona sem rede e não pode inventar informação, nenhum modelo executado localmente atingiu a regra de adoção (Capítulo~\ref{cap:resultados}) e o modelo na nuvem depende da internet e de um provedor externo. Ligá-lo é uma escolha de configuração do servidor, sem mudança no aplicativo.
 
 \section{Aplicativo Android}
 
@@ -38,9 +40,9 @@ A Figura~\ref{fig:telas} mostra a tela principal do aplicativo, uma resposta sob
 \begin{figure}[htb]
 \caption{\label{fig:telas}Telas do aplicativo: abertura, resposta e caminho da pergunta}
 \centering
-\includegraphics[width=0.31\textwidth]{telas/03-conectado.png}\hfill
-\includegraphics[width=0.31\textwidth]{telas/04-luz-amarela-pneu.png}\hfill
-\includegraphics[width=0.31\textwidth]{telas/05-como-cheguei.png}
+\telacelular{0.29\textwidth}{telas/03-conectado.png}\hfill
+\telacelular{0.29\textwidth}{telas/04-luz-amarela-pneu.png}\hfill
+\telacelular{0.29\textwidth}{telas/05-como-cheguei.png}
 \fonte{Capturas do aplicativo em execução no telefone, feitas pelo autor (2026).}
 \end{figure}
 
