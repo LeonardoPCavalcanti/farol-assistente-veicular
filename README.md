@@ -13,24 +13,25 @@ achou, em vez de inventar.
 
 ## Em que pé está
 
-- É um **estudo de graduação**, não um produto. Foi testado por uma pessoa, o
-  autor, sem dirigir: perguntas digitadas ou faladas ao celular, com o carro
-  fora da conta.
-- Roda em um **celular Android** ligado a um **servidor no computador**, na
-  mesma rede Wi-Fi. A ideia de partida, usar os óculos Ray-Ban Meta, ficou
-  como trabalho futuro; o código dos óculos continua no aplicativo.
-- É um **projeto isolado**: aplicativo, servidor e API foram feitos aqui. Não
-  há ligação com outros sistemas do laboratório. O assunto "viagem" lê um
-  arquivo público de uma viagem gravada, copiado para
-  `servidor/dados/telemetria` (origem em `ORIGEM.txt`).
-- O modelo de linguagem é **opcional**. Sem ele, a resposta do manual é uma
-  frase copiada do próprio manual, com a página.
+- É um **estudo de graduação**, e não um produto pronto. Foi testado apenas
+  pelo próprio autor, fora do carro, com perguntas digitadas ou faladas no
+  celular.
+- Roda em um **celular Android** conectado a um **servidor no computador**, os
+  dois na mesma rede Wi-Fi. A ideia inicial era usar os óculos Ray-Ban Meta,
+  que ficaram como trabalho futuro, mas o código dos óculos continua no
+  aplicativo.
+- É um **projeto isolado**: o aplicativo, o servidor e a API foram todos feitos
+  aqui, sem ligação com outros sistemas do laboratório. Para responder sobre
+  viagens, o Farol lê um arquivo público com uma viagem gravada, copiado para
+  `servidor/dados/telemetria` (a origem está em `ORIGEM.txt`).
+- O modelo de linguagem é **opcional**. Sem ele, a resposta sobre o manual é
+  uma frase copiada do próprio manual, acompanhada da página.
 
 ## Experimentar do zero
 
 O Farol tem duas partes: o **servidor**, que roda no seu computador e sabe
-responder, e o **aplicativo**, que roda no celular e cuida da voz. O celular
-sozinho não responde nada: ele precisa alcançar o servidor pela mesma rede
+responder, e o **aplicativo**, que roda no celular e cuida da voz. Sozinho, o
+celular não responde nada, porque precisa alcançar o servidor pela mesma rede
 Wi-Fi.
 
 ### O que você precisa
@@ -56,8 +57,8 @@ Salve o PDF do manual como `servidor/dados/manual-polo-2019.pdf` e rode:
 npm run indexar
 ```
 
-Isso cria `servidor/dados/indice.json`, os trechos do manual em que o Farol
-procura. Sem esse arquivo o servidor não sobe e avisa o que falta.
+Isso cria `servidor/dados/indice.json`, com os trechos do manual em que o Farol
+procura as respostas. Sem esse arquivo, o servidor não sobe e avisa o que falta.
 
 ### 2. Subir o servidor e testar no navegador
 
@@ -71,8 +72,8 @@ respondeu. Experimente "acendeu uma luz amarela com um pneu", "como ajusto o
 banco do motorista?" e "qual a previsão do tempo?" (esta ele deve recusar). O
 guia em `http://localhost:8787/guia` mostra a API que o aplicativo usa.
 
-As imagens das luzes do painel também não vêm aqui. Sem elas o console mostra
-as luzes sem o desenho; as respostas não mudam.
+As imagens das luzes do painel também não vêm aqui. Sem elas, o console mostra
+as luzes sem o desenho, mas as respostas continuam as mesmas.
 
 ### 3. Deixar o celular entrar
 
@@ -85,20 +86,20 @@ cp .env.example .env
 ```
 
 Abra o `.env`, cole o valor gerado em `API_TOKEN=` e suba o servidor de novo
-com `npm start`. Do `.env`, o servidor lê só essa linha.
+com `npm start`. Essa é a única linha do `.env` que o servidor lê.
 
 O terminal mostra o endereço do computador na rede, algo como
 `192.168.1.6:8787`. No Windows, se aparecer o aviso do firewall, permita o
-Node.js em **redes privadas**; sem isso o celular não alcança o computador.
+Node.js em **redes privadas**, senão o celular não alcança o computador.
 
 ### 4. Instalar o aplicativo no celular
 
 1. No celular, abra a página de
    [releases](https://github.com/LeonardoPCavalcanti/farol-assistente-veicular/releases)
    e baixe `farol-0.1-debug.apk`.
-2. Abra o arquivo. O Android pede para permitir a instalação de apps
-   desconhecidos pelo navegador ou pelo gerenciador de arquivos; permita só
-   para este caso. O aplicativo não está na Play Store, por isso o aviso.
+2. Abra o arquivo. Como o aplicativo não está na Play Store, o Android pede
+   para permitir a instalação de apps desconhecidos pelo navegador ou pelo
+   gerenciador de arquivos. Permita só para este caso.
 3. Abra o **Farol**. Na tela "Entrar no Farol", digite o endereço do passo 3
    e, em "Chave de acesso", o mesmo valor do `API_TOKEN`.
 4. Aceite o pedido do microfone. Toque no orbe para perguntar falando, ou
@@ -140,25 +141,28 @@ linha saiu cada número citado no texto. `npm run conferir`, dentro de
 
 ## Limites conhecidos
 
-O que falha, medido e descrito no capítulo 5 da monografia:
+O capítulo 5 da monografia mede e descreve o que falha:
 
-- **Sem modelo de linguagem, responde pouco do manual.** Ele prefere recusar a
-  inventar: no conjunto de desenvolvimento, só 8 de 24 perguntas de manual são
-  respondidas, e em 32 perguntas escritas depois, sobre assuntos novos, só 3.
-  As recusas de perguntas fora do assunto foram todas corretas.
-- **Os modelos locais erram muito.** Rodando no próprio computador, nenhum dos
-  modelos testados (de 1,5 a 4 bilhões de parâmetros) passou na regra de uso
-  definida antes da medida; o de 1,5 bilhão acertou 3 de 20 respostas. O
-  ajuste fino desse modelo parou de inventar valores, mas passou a recusar
-  metade das perguntas boas, e não foi adotado.
-- **Com o modelo na nuvem, responde mais e erra mais:** a recusa de perguntas
-  fora do assunto caiu de 14 para 11 em 14.
-- **O alerta de parada depende de conversa.** Numa frase só, ele aparece em 4
-  de 14 situações em que o manual manda parar; quando o assistente pergunta a
-  cor da luz e a pessoa responde, em 8 de 14.
-- **Luzes descritas sem nenhuma palavra como luz, painel ou cor** nem sempre
-  são reconhecidas.
-- Só o manual do Polo 2019, em português. O reconhecimento de fala é o do
-  próprio celular, e os testes de ruído usaram voz sintetizada.
-- Nenhum teste com motoristas nem dentro do carro, e os óculos não foram
+- **Sem modelo de linguagem, responde pouco sobre o manual.** O Farol prefere
+  recusar a inventar. No conjunto de desenvolvimento, respondeu só 8 das 24
+  perguntas sobre o manual e, em 32 perguntas escritas depois sobre assuntos
+  novos, apenas 3. Já as recusas de perguntas fora do assunto foram todas
+  corretas.
+- **Os modelos locais erram muito.** Nenhum dos modelos testados no próprio
+  computador, de 1,5 a 4 bilhões de parâmetros, passou na regra de uso
+  definida antes da medida, e o de 1,5 bilhão acertou só 3 de 20 respostas.
+  Depois do ajuste fino, esse modelo parou de inventar valores, mas passou a
+  recusar metade das perguntas boas, e por isso não foi adotado.
+- **Com o modelo na nuvem, responde mais, mas também erra mais.** Das 14
+  perguntas fora do assunto, passou a recusar 11, contra todas as 14 sem o
+  modelo.
+- **O alerta de parada depende da conversa.** Quando a pessoa descreve tudo
+  numa frase só, o alerta aparece em 4 das 14 situações em que o manual manda
+  parar. Quando o assistente pergunta a cor da luz e a pessoa responde, ele
+  aparece em 8 das 14.
+- **Nem sempre reconhece uma luz descrita sem palavras como "luz", "painel"
+  ou "cor".**
+- Cobre só o manual do Polo 2019, em português. O reconhecimento de fala é o
+  do próprio celular, e os testes com ruído usaram voz sintetizada.
+- Não houve testes com motoristas nem dentro do carro, e os óculos não foram
   testados. Não use enquanto dirige.
