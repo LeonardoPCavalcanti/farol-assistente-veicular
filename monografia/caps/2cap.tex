@@ -71,7 +71,7 @@ Ler em voz alta a saída de um LLM causa um atraso perceptível quando o sinteti
 \section{Fundamentos da avaliação}
 \label{sec:avaliacao}
 
-Avaliar se uma resposta aberta está certa exige julgamento. Modelos de linguagem usados como juízes concordam com humanos em boa parte dos casos, mas tendem a favorecer respostas longas, a própria escrita e a leniência \cite{zheng2023,thakur2024}, e por isso precisam ser comparados com avaliadores humanos antes do uso \cite{bavaresco2024}. A concordância entre avaliadores é medida pelo kappa, que desconta a concordância esperada ao acaso \cite{landis1977}. Com classes desbalanceadas, porém, o kappa pode ser baixo mesmo com concordância alta \cite{feinstein1990}, e por isso os dois são reportados juntos.
+Avaliar se uma resposta aberta está certa exige julgamento. Modelos de linguagem usados como juízes concordam com humanos em boa parte dos casos, mas tendem a favorecer respostas longas, a própria escrita e a leniência \cite{zheng2023,thakur2024}, e por isso precisam ser comparados com avaliadores humanos antes do uso \cite{bavaresco2024}. A concordância entre avaliadores é medida pelo kappa, que desconta a concordância esperada ao acaso \cite{landis1977}. Com classes desbalanceadas, porém, o kappa pode ser baixo mesmo com concordância alta \cite{feinstein1990}, e por isso os dois devem ser reportados juntos.
 
 Para comparar dois sistemas nas mesmas perguntas, usa-se o teste de McNemar \cite{dietterich1998,fagerland2013}, e os intervalos de confiança de proporções seguem o método de Wilson, adequado a amostras pequenas \cite{brown2001,montgomery2016}. Com 90 perguntas, um resultado não significativo deve ser lido como inconclusivo, e não como ausência de diferença \cite{card2020}.
 

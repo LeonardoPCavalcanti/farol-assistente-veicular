@@ -202,6 +202,7 @@ em quatro rodadas; os números abaixo são os do estado final.
 | Cobertura mediana da referência, corte 0,10: página, extrativa, LLM congelado | 0; 0,250; 0,375 | dev | idem | idem, linhas 2731, 2732 e 2736 | desenvolvimento; a cobertura por palavras não distingue frase limpa de quebrada |
 | Frase vinda da página canônica, corte 0,10: exata, a até 2 | 11/22, 15/22 | dev | idem | idem, linhas 2734 e 2735 | desenvolvimento |
 | Roteamento do dev com a resposta extrativa ligada | 45/62, igual | dev | idem | `node ferramentas/marco-da-reserva.mjs` e `npm run conferir` (1407/1407) | firme |
+| Conferência de 19/12: linhas determinísticas reproduzidas iguais | 1407/1407 (28 conferências) | dev | d24ae0e | `npm run conferir`, linhas 4512 a 4514 | firme; latência e respostas de LLM ficam fora da conferência |
 
 ## Perguntas genéricas, fora do gabarito (27/11)
 

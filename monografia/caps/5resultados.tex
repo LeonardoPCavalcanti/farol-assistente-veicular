@@ -171,7 +171,7 @@ Com o modelo de linguagem na nuvem, só as perguntas de manual ficam mais lentas
 \fonte{Elaborado pelo autor (2026), a partir da \autoref{tab:aparelho}.}
 \end{figure}
 
-Esses valores não são diretamente comparáveis aos 440 e 390~ms do Glasses2Car \cite{freire2026}, que contam a partir do comando reconhecido e incluem o canal dos óculos, enquanto aqui a pergunta é digitada e o som sai pelo telefone. O que os números mostram é que o servidor, a rede e a síntese do Farol cabem com folga no orçamento de tempo, e que sobra margem para a parte ainda não medida, que é o reconhecimento de fala e o enlace com os óculos.
+Esses valores não são diretamente comparáveis aos 440 e 390~ms do Glasses2Car \cite{freire2026}, que contam a partir do comando reconhecido e incluem o canal dos óculos, enquanto aqui a pergunta é digitada e o som sai pelo telefone. O que os números mostram é que o servidor, a rede e a síntese do Farol cabem com folga no orçamento de tempo. Esse orçamento, porém, não inclui o reconhecimento de fala. Uma medida pequena no telefone, com 8 perguntas faladas, mostrou que o reconhecedor do Android espera cerca de 1~s de silêncio antes de encerrar a fala, com mediana de 1015~ms, e que pedir uma espera menor não muda esse tempo (1028~ms). Somando apenas essa espera, a pergunta falada sem modelo de linguagem ficaria abaixo de 1,5~s, mas a de manual com modelo de linguagem já passaria desse valor. O enlace com os óculos segue sem medida.
 
 \subsection{Síntese de voz no servidor}
 
@@ -182,6 +182,8 @@ As vozes do Piper sintetizam uma frase em 176 a 213~ms, na mediana, em CPU, enqu
 Com fala sintética e sem ruído, a taxa de erro de palavras foi de 22,0\% com o modelo \textit{small} e de 14,1\% com o \textit{large-v3-turbo}. O ruído real de cabine prejudicou menos do que o ruído rosa de mesma intensidade, e a $-5$~dB o modelo maior errou 7,7\% das palavras com ruído de cabine e 18,5\% com ruído rosa. Uma explicação provável, ainda não verificada, é que o ruído de cabine concentra sua energia nas baixas frequências, fora da faixa principal da fala.
 
 O canal de banda estreita de 8~kHz, suposto como o pior caso para o enlace com os óculos, só prejudica o modelo maior na condição mais severa. Até 0~dB, as duas bandas empatam, e só com ruído de cabine a $-5$~dB a taxa de erro passa de 7,7\% para 20,6\%. O modelo menor é bem mais sensível e, na mesma condição, vai de 21,6\% para 67,3\%. A escolha do modelo de reconhecimento pesa, portanto, mais do que a banda do canal.
+
+A taxa de erro de palavras, porém, não mostra tudo, porque o que importa para o sistema é se a pergunta transcrita ainda chega ao domínio certo, e nesse ponto o resultado é desfavorável. Com fala sintética e sem ruído, as perguntas de manual encaminhadas corretamente ficaram entre 3 e 6 de 24 com o modelo \textit{small} e entre 5 e 7 de 24 com o \textit{large-v3-turbo}, conforme a voz, contra 8 de 24 com a pergunta digitada. Com ruído de cabine a $-5$~dB, o modelo maior encaminhou 7 de 24 na banda larga e 3 de 24 na banda estreita, diferença que, com tão poucas perguntas, não chega a ser significativa ($p = 0{,}125$). A perda, por outro lado, não abriu caminho para respostas indevidas, já que a recusa das perguntas fora de escopo se manteve em 14 de 14 em todas as combinações sem ruído. Quanto às palavras, o reconhecimento tolera o canal estreito, mas cada erro em um termo do manual pode custar a resposta.
 
 Duas observações completam a medida. Com o microfone aberto e sem fala, o modelo maior produziu texto em todos os clipes, quase sempre uma mesma expressão curta, mas nenhum desses textos virou resposta, porque o sistema recusou todos. Já o filtro de detecção de voz, pensado para descartar o silêncio, barrou perguntas reais no ruído mais forte e por isso não foi adotado como padrão.
 
@@ -216,7 +218,7 @@ A comparação com um modelo de visão na nuvem, prevista no plano, não foi con
 
 \textbf{Q1, acionamento sem as mãos.} O aplicativo foi registrado na plataforma dos óculos, distribuído por canal de teste e preparado para o lançamento por voz, mas o acionamento não foi medido com o equipamento. Relatos públicos de outros desenvolvedores indicam que o lançamento por voz foi validado pelo fabricante apenas em inglês e que há casos, inclusive com conta brasileira, em que o comando não chega ao aplicativo \cite{meta2026discussoes}. A questão continua em aberto.
 
-\textbf{Q2, reconhecimento de fala.} A comparação entre o reconhecimento dos óculos e um reconhecimento próprio não foi feita, pois dependia do equipamento. A bancada mostra, porém, que um modelo de maior porte tolera o ruído de cabine e a banda estreita até 0~dB.
+\textbf{Q2, reconhecimento de fala.} A comparação entre o reconhecimento dos óculos e um reconhecimento próprio não foi feita, pois dependia do equipamento. A bancada mostra, porém, que um modelo de maior porte mantém a taxa de erro de palavras com ruído de cabine e banda estreita até 0~dB. Mesmo assim, a transcrição reduz o número de perguntas de manual encaminhadas ao domínio certo, de modo que o efeito sobre o sistema é maior do que a taxa de erro sugere.
 
 \textbf{Q3, latência.} Sem modelo de linguagem, servidor, rede local e síntese somam 228~ms na mediana. Com modelo, as perguntas de manual levam 851~ms no aparelho, e o gargalo é a espera pelo primeiro \textit{token}.
 
