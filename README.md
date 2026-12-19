@@ -27,6 +27,160 @@ achou, em vez de inventar.
 - O modelo de linguagem é **opcional**. Sem ele, a resposta sobre o manual é
   uma frase copiada do próprio manual, acompanhada da página.
 
+## Como funciona
+
+Esta seção acompanha uma pergunta do começo ao fim: do celular ao servidor, do
+servidor às fontes de resposta e de volta à voz. As partes marcadas como
+opcionais podem ficar desligadas, e o Farol continua respondendo.
+
+### As peças
+
+```mermaid
+flowchart LR
+    M(["Motorista"])
+    subgraph CEL["Celular Android"]
+        A["Aplicativo Farol<br/>ouve, mostra e fala"]
+    end
+    subgraph PC["Computador na mesma rede Wi-Fi"]
+        S["Servidor Node.js<br/>porta 8787"]
+        D1[("Luzes do painel<br/>simbolos.json")]
+        D2[("Manual do Polo<br/>indice.json")]
+        D3[("Viagem gravada<br/>dados/telemetria")]
+    end
+    subgraph OPC["Opcionais, podem ficar desligados"]
+        L["Modelo de linguagem<br/>na nuvem ou no computador"]
+        V["Vozes do servidor<br/>Piper ou Kokoro"]
+        B[("Banco PostgreSQL<br/>sessões e turnos")]
+    end
+
+    M -- "fala ou digita" --> A
+    A -- "ouve a resposta" --> M
+    A <-->|"WebSocket /ws/dialogo<br/>com chave de acesso"| S
+    S --> D1
+    S --> D2
+    S --> D3
+    S -.->|"só se ligados"| OPC
+```
+
+- **Aplicativo** (`aplicativo/`): cuida só da voz e da tela. Ele não sabe nada
+  de carro, apenas envia o texto da pergunta e fala as frases que recebe.
+- **Servidor** (`servidor/`): decide quem responde, busca a resposta e a envia
+  frase por frase.
+- **Fontes de resposta**: três arquivos lidos do disco. A tabela das luzes do
+  painel, os trechos do manual gerados por `npm run indexar` e uma viagem
+  gravada.
+- **Opcionais**: o modelo de linguagem redige a resposta a partir dos trechos
+  do manual, as vozes do servidor substituem a voz do celular, e o banco grava
+  as conversas para análise. Nenhum dos três é necessário para responder.
+
+### Uma pergunta, passo a passo
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor M as Motorista
+    participant A as Aplicativo
+    participant S as Servidor
+    participant D as Fonte de resposta
+    participant L as Modelo de linguagem (opcional)
+    participant B as Banco (opcional)
+
+    M->>A: toca no orbe e fala
+    Note over A: o reconhecedor do Android<br/>transforma a fala em texto
+    A->>S: pergunta (texto, sessão, turno, confiança)
+    S->>S: confere a chave de acesso
+    S->>D: roteador escolhe a fonte<br/>(luzes, manual ou viagem)
+    D-->>S: resposta, página e confiança
+    opt modelo de linguagem ligado, só no manual
+        S->>L: trechos do manual e a pergunta
+        L-->>S: frases, à medida que são escritas
+    end
+    opt luz ou trecho que manda parar
+        S-->>A: alerta de parada
+    end
+    S-->>A: uma mensagem por frase
+    A->>M: fala cada frase assim que ela chega
+    S-->>A: resposta completa com a fonte e fim do turno
+    A->>S: marcos de tempo do turno
+    S-)B: grava sessão e turno, sem atrasar a resposta
+```
+
+1. **Ouvir.** O motorista toca no orbe e fala, ou escreve na barra de baixo. O
+   reconhecedor de fala do próprio Android transforma a voz em texto.
+2. **Enviar.** O aplicativo manda o texto ao servidor por uma conexão
+   WebSocket, que fica aberta durante o uso. Se a rede cair, ele reconecta
+   sozinho e a conversa continua de onde parou.
+3. **Conferir o acesso.** O servidor só aceita quem vem do próprio computador
+   ou quem apresenta a chave do `API_TOKEN`.
+4. **Escolher a fonte.** O roteador consulta as fontes sempre na mesma ordem e
+   fica com a primeira que tem confiança suficiente, como mostra o diagrama
+   da próxima seção.
+5. **Buscar a resposta.** Cada fonte responde do seu jeito, com o significado
+   da luz, uma ou duas frases do manual acompanhadas da página, ou um resumo
+   da viagem.
+6. **Redigir, se houver modelo de linguagem.** Com o modelo ligado, os quatro
+   trechos mais relevantes do manual são passados a ele, com a instrução de
+   responder só a partir deles.
+7. **Responder em fluxo.** O servidor envia a resposta frase por frase, e o
+   aplicativo começa a falar a primeira sem esperar as outras. Quando o manual
+   manda parar o carro, um alerta chega antes de tudo.
+8. **Mostrar o caminho.** A tela exibe a fonte da resposta e, no botão "Como
+   cheguei", cada etapa com o tempo que levou.
+9. **Guardar.** Com o banco ligado, a sessão e o turno são gravados em segundo
+   plano. Se o banco falhar, a resposta não muda nem atrasa.
+
+### Como o servidor escolhe quem responde
+
+```mermaid
+flowchart TD
+    P["Pergunta"] --> Q{"Há uma pergunta de volta<br/>esperando resposta (até 60 s)?"}
+    Q -- sim --> J["Junta a resposta curta<br/>com a pergunta anterior"]
+    Q -- não --> L1
+    J --> L1
+    L1{"Fala de uma luz do painel?<br/>cor, desenho, acendeu, painel"}
+    L1 -- sim --> L2{"A descrição basta para<br/>saber qual é a luz?"}
+    L2 -- não --> PV["Pergunta de volta<br/>a cor ou o desenho"]
+    L2 -- sim --> LR["Significado da luz,<br/>segundo o manual"]
+    L1 -- não --> MA{"O manual tem um trecho<br/>com confiança suficiente?"}
+    MA -- sim --> MR["Frase do manual com a página,<br/>ou resposta do modelo de linguagem"]
+    MA -- não --> G{"É um assunto de segurança,<br/>como freio ou pneu?"}
+    G -- sim --> R["Recusa: não achei<br/>isso no manual"]
+    G -- não --> T{"É sobre a viagem gravada?"}
+    T -- sim --> TR["Resumo da viagem"]
+    T -- não --> R
+```
+
+A ordem é fixa porque as confianças das fontes não estão na mesma escala, e
+comparar uma com a outra daria resultados enganosos. Quando nenhuma fonte tem
+confiança suficiente, o Farol recusa em vez de arriscar um palpite. Assuntos
+de segurança que o manual não alcança são recusados ali mesmo e não seguem
+para a viagem gravada.
+
+### O que aparece no celular
+
+| Abertura | Luz do painel | Como cheguei |
+|:---:|:---:|:---:|
+| <img src="monografia/figs/telas/03-conectado.png" width="220" alt="Tela inicial do Farol com o orbe e sugestões de pergunta"> | <img src="monografia/figs/telas/04-luz-amarela-pneu.png" width="220" alt="Resposta sobre a luz amarela do pneu, com a página do manual"> | <img src="monografia/figs/telas/05-como-cheguei.png" width="220" alt="Etapas da pergunta com o tempo de cada uma"> |
+| Toque no orbe e fale, ou escreva embaixo. | A resposta vem com a fonte e a página do manual. | Cada etapa da pergunta, com o tempo gasto. |
+
+| Alerta de parada | Pergunta de volta | Recusa | Viagem gravada |
+|:---:|:---:|:---:|:---:|
+| <img src="monografia/figs/telas/08-alerta-de-parada.png" width="170" alt="Alerta vermelho de luz de não prosseguir"> | <img src="monografia/figs/telas/11-pergunta-de-volta.png" width="170" alt="O Farol pergunta como é o desenho da luz"> | <img src="monografia/figs/telas/09-recusa-fora-de-escopo.png" width="170" alt="Recusa de pergunta fora do assunto"> | <img src="monografia/figs/telas/10-telemetria.png" width="170" alt="Resumo da última viagem"> |
+| Quando o manual manda parar, o alerta vem primeiro. | Se a descrição não basta, ele pergunta a cor ou o desenho. | Fora do assunto, ele diz que não achou. | Distância, tempo e velocidade da viagem gravada. |
+
+### O que fica guardado
+
+- **Na memória do servidor**, por 60 segundos, a pergunta de volta que está
+  esperando resposta. É isso que permite responder só "amarela" e o Farol
+  entender de que luz se trata.
+- **No banco PostgreSQL**, quando a variável `DATABASE_URL` está definida, três
+  tabelas: `sessao` (cada vez que o aplicativo se conecta), `turno` (cada
+  pergunta, com a fonte, a confiança e os tempos medidos no servidor e no
+  celular) e `julgamento` (as avaliações das respostas feitas no console). Sem
+  essa variável, nada é gravado e as respostas são as mesmas.
+- **No registro de experimentos** (`servidor/dados/registro/experimentos.jsonl`),
+  o resultado de cada medida feita para a monografia.
+
 ## Experimentar do zero
 
 O Farol tem duas partes: o **servidor**, que roda no seu computador e sabe
