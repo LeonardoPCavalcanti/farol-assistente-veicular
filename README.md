@@ -84,12 +84,8 @@ node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"
 cp .env.example .env
 ```
 
-Abra o `.env`, cole o valor gerado em `API_TOKEN=` e suba o servidor assim
-(o `npm start` não lê o `.env`):
-
-```bash
-node --env-file=.env src/servidor.js
-```
+Abra o `.env`, cole o valor gerado em `API_TOKEN=` e suba o servidor de novo
+com `npm start`. Do `.env`, o servidor lê só essa linha.
 
 O terminal mostra o endereço do computador na rede, algo como
 `192.168.1.6:8787`. No Windows, se aparecer o aviso do firewall, permita o
@@ -116,7 +112,7 @@ encontra os passos em [`aplicativo/README.md`](aplicativo/README.md).
 | O que aparece | O que fazer |
 |---|---|
 | `Falta servidor/dados/indice.json` ao subir | faltou o passo 1: PDF no lugar certo e `npm run indexar` |
-| O aplicativo não conecta | celular e computador no mesmo Wi-Fi; firewall liberado; endereço com a porta `:8787`; servidor ligado com `--env-file=.env` |
+| O aplicativo não conecta | celular e computador no mesmo Wi-Fi; firewall liberado; endereço com a porta `:8787`; `API_TOKEN` preenchido no `.env` |
 | "O servidor recusou a chave de acesso" | o valor digitado tem de ser igual ao `API_TOKEN` do `.env`, sem espaço |
 | A rede da faculdade ou do trabalho bloqueia | algumas redes isolam um aparelho do outro; use o roteador de casa ou o roteamento do próprio celular |
 | Ele responde "não achei isso no manual" a muita coisa | é esperado sem modelo de linguagem: veja "Limites conhecidos" |
