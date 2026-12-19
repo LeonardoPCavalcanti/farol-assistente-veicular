@@ -283,13 +283,13 @@ html[data-anim="on"] .revela.visto{transition-delay:var(--atraso, 0s)}
       <div>
         <p class="sobre">Trabalho de conclusão de curso · Engenharia de Computação · UFRN</p>
         <h1 id="titulo">Um assistente de voz para tirar dúvidas sobre o carro.</h1>
-        <p class="lide">O Farol responde, em voz e em português, perguntas sobre o VW Polo 2019: o que quer dizer uma luz do painel, o que o manual diz sobre um assunto, como foi uma viagem gravada. Hoje ele roda em um celular Android ligado a um servidor no notebook. Os óculos Ray-Ban Meta, ideia de partida, ficaram como trabalho futuro.</p>
+        <p class="lide">O Farol responde, em voz e em português, a perguntas sobre o VW Polo 2019, como o que quer dizer uma luz do painel, o que o manual diz sobre um assunto ou como foi uma viagem gravada. Hoje ele roda em um celular Android ligado a um servidor no notebook, e os óculos Ray-Ban Meta, que eram a ideia inicial, ficaram como trabalho futuro.</p>
         <div class="acoes">
           <a class="botao luz" href="/entrar">Entrar no painel
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="botao vazio" href="#experimentar">Como experimentar</a>
         </div>
-        <p class="nota">Leonardo Pessoa Cavalcanti, com orientação do Prof. Ivanovitch Silva. É um protótipo de pesquisa, não um produto: foi testado sem o carro, com perguntas digitadas e voz sintetizada.</p>
+        <p class="nota">Leonardo Pessoa Cavalcanti, com orientação do Prof. Ivanovitch Silva. É um protótipo de pesquisa, e não um produto pronto, e foi testado fora do carro, com perguntas digitadas e voz sintetizada.</p>
       </div>
 
       <div class="vidro cena" id="cena" aria-label="Exemplo de conversa com o Farol">
@@ -326,23 +326,23 @@ html[data-anim="on"] .revela.visto{transition-delay:var(--atraso, 0s)}
   <section id="como" aria-labelledby="como-titulo">
     <div class="conteudo">
       <h2 id="como-titulo" class="revela">Como funciona</h2>
-      <p class="sub revela">Quem dirige não pode ler. Por isso a resposta é curta, cabe em poucas frases faladas, e sempre diz de onde veio.</p>
+      <p class="sub revela">Como quem dirige não pode ler, a resposta é curta, cabe em poucas frases faladas e sempre diz de onde veio.</p>
       <div class="passos">
         <article class="passo revela">
           <div class="n" aria-hidden="true">1</div>
           <h3>Você pergunta</h3>
-          <p>No celular, falando ou digitando, do jeito que perguntaria a alguém no banco do lado.</p>
+          <p>Fale ou digite no celular, do jeito que perguntaria a alguém sentado no banco do lado.</p>
         </article>
         <article class="passo revela" style="--atraso:.08s">
           <div class="n" aria-hidden="true">2</div>
           <h3>O Farol escolhe a fonte</h3>
-          <p>Ele tenta, em ordem, as luzes do painel, o manual do Polo e os dados da viagem. Se nenhum sabe, diz que não sabe.</p>
+          <p>Ele procura primeiro nas luzes do painel, depois no manual do Polo e por fim nos dados da viagem. Quando nenhuma dessas fontes tem a resposta, ele diz que não sabe.</p>
           <div class="rota" aria-label="Fontes, na ordem em que são tentadas"><span class="ativa">Luzes do painel</span><span>Manual</span><span>Viagem</span></div>
         </article>
         <article class="passo revela" style="--atraso:.16s">
           <div class="n" aria-hidden="true">3</div>
           <h3>Ele responde em voz</h3>
-          <p>Curto, com a página do manual quando a resposta vem dele. Para ouvir de novo, basta um toque.</p>
+          <p>A resposta é curta e, quando vem do manual, traz a página. Para ouvir de novo, basta um toque.</p>
         </article>
       </div>
     </div>
@@ -351,14 +351,14 @@ html[data-anim="on"] .revela.visto{transition-delay:var(--atraso, 0s)}
   <section id="telas" aria-labelledby="telas-titulo">
     <div class="conteudo">
       <h2 id="telas-titulo" class="revela">Como fica no telefone</h2>
-      <p class="sub revela">Capturas do aplicativo rodando num celular de verdade, ligado ao servidor deste repositório. Nada foi montado para a página.</p>
+      <p class="sub revela">Estas são capturas do aplicativo rodando em um celular de verdade, ligado ao servidor deste repositório, sem nada montado para a página.</p>
       <ul class="telas">
         <li class="revela"><figure><img src="/telas/luz-do-pneu.webp" width="540" height="1200" loading="lazy" alt="Tela do Farol com a pergunta sobre uma luz amarela do pneu e a resposta com a página do manual">
           <figcaption><b>Luz do painel</b>A resposta diz o que a luz quer dizer e de que página do manual saiu.</figcaption></figure></li>
         <li class="revela" style="--atraso:.06s"><figure><img src="/telas/alerta.webp" width="540" height="1200" loading="lazy" alt="Tela do Farol com o alerta vermelho para parar o carro">
-          <figcaption><b>Quando é para parar</b>Luz vermelha vira alerta antes de qualquer explicação.</figcaption></figure></li>
+          <figcaption><b>Quando é para parar</b>Uma luz vermelha de parada recebe um alerta antes de qualquer explicação.</figcaption></figure></li>
         <li class="revela" style="--atraso:.12s"><figure><img src="/telas/pergunta-de-volta.webp" width="540" height="1200" loading="lazy" alt="Tela do Farol pedindo para o motorista descrever a luz">
-          <figcaption><b>Pergunta de volta</b>Se faltar informação, ele pergunta em vez de chutar.</figcaption></figure></li>
+          <figcaption><b>Pergunta de volta</b>Quando falta informação, ele pergunta em vez de chutar.</figcaption></figure></li>
         <li class="revela" style="--atraso:.18s"><figure><img src="/telas/recusa.webp" width="540" height="1200" loading="lazy" alt="Tela do Farol recusando uma pergunta que não é sobre o carro">
           <figcaption><b>Fora do assunto</b>Diz que não achou no manual, em vez de inventar uma resposta.</figcaption></figure></li>
       </ul>
@@ -368,15 +368,15 @@ html[data-anim="on"] .revela.visto{transition-delay:var(--atraso, 0s)}
   <section id="seguranca" class="seguranca" aria-labelledby="seg-titulo">
     <div class="conteudo">
       <h2 id="seg-titulo" class="revela">Quando o assunto é segurança</h2>
-      <p class="sub revela">O manual do Polo tem 14 situações em que diz para não prosseguir. Nelas, o Farol avisa primeiro e explica depois. E pergunta sobre freio, óleo ou temperatura nunca vira resumo de viagem.</p>
+      <p class="sub revela">O manual do Polo tem 14 situações em que manda não prosseguir, e nelas o Farol avisa primeiro e explica depois. Além disso, uma pergunta sobre freio, óleo ou temperatura nunca vira um resumo de viagem.</p>
       <div class="casos">
         <div class="caso revela">
           <div class="pergunta"><small>O motorista pergunta</small>"acendeu uma luz vermelha que parece uma lata de óleo"</div>
-          <div class="efeito"><span class="selo parar">Pare</span><span>Aviso de parar antes de tudo, e a explicação da página 190.</span></div>
+          <div class="efeito"><span class="selo parar">Pare</span><span>Primeiro o aviso para parar, depois a explicação da página 190.</span></div>
         </div>
         <div class="caso revela" style="--atraso:.06s">
           <div class="pergunta"><small>O motorista pergunta</small>"o freio ficou mole durante a condução"</div>
-          <div class="efeito"><span class="selo guarda">Guarda</span><span>Cita um caso de parada: em vez de um resumo de viagem, ele recusa e não arrisca.</span></div>
+          <div class="efeito"><span class="selo guarda">Guarda</span><span>Como a pergunta lembra um caso de parada, ele recusa em vez de responder com um resumo de viagem.</span></div>
         </div>
         <div class="caso revela" style="--atraso:.12s">
           <div class="pergunta"><small>O motorista pergunta</small>"quem ganhou a copa do mundo de 2022"</div>
@@ -389,47 +389,47 @@ html[data-anim="on"] .revela.visto{transition-delay:var(--atraso, 0s)}
   <section id="medido" aria-labelledby="med-titulo">
     <div class="conteudo">
       <h2 id="med-titulo" class="revela">O que foi medido</h2>
-      <p class="sub revela">Três resultados da monografia. Cada um aponta para a linha do registro de experimentos de onde saiu; as previsões foram escritas antes de medir.</p>
+      <p class="sub revela">Estes são três resultados da monografia. Cada um vem de uma linha do registro de experimentos, e as previsões foram escritas antes de medir.</p>
       <div class="medidas">
         <div class="medida revela">
           <div class="valor">0<small>de 620</small></div>
-          <p>clipes de microfone aberto, sem ninguém falando, viraram resposta. Os dois reconhecedores inventaram texto; o Farol recusou todos.</p>
+          <p>clipes de microfone aberto, sem ninguém falando, viraram resposta. Os dois reconhecedores inventaram texto, mas o Farol recusou todos.</p>
           <div class="ref">Registro, linhas 2240 a 2259 e 2368 a 2387</div>
         </div>
         <div class="medida revela" style="--atraso:.08s">
           <div class="valor">8 → 0<small>de 10</small></div>
-          <p>perguntas de segurança que a telemetria levava, antes e depois da guarda de segurança, em sondas novas escritas antes do teste.</p>
+          <p>perguntas de segurança eram levadas pela telemetria antes da guarda de segurança, e nenhuma depois, em sondas novas escritas antes do teste.</p>
           <div class="ref">Registro, linhas 2168 a 2211</div>
         </div>
         <div class="medida revela" style="--atraso:.16s">
           <div class="valor">6<small>de 7</small></div>
-          <p>luzes de parada chegaram ao aviso em até dois turnos de conversa, com 0 de 7 alarmes falsos.</p>
+          <p>luzes de parada receberam o aviso em até dois turnos de conversa, e houve 0 alarmes falsos nas 7 luzes que não mandam parar.</p>
           <div class="ref">Registro, linhas 2233 a 2236</div>
         </div>
       </div>
-      <p class="ressalva revela">São números do conjunto de desenvolvimento, medidos sem o carro e com voz sintetizada. O conjunto de teste final segue lacrado, e as limitações estão escritas no próprio trabalho.</p>
+      <p class="ressalva revela">São números do conjunto de desenvolvimento, medidos fora do carro e com voz sintetizada. O conjunto de teste final continua lacrado, e as limitações estão descritas no próprio trabalho.</p>
     </div>
   </section>
 
   <section id="experimentar" aria-labelledby="exp-titulo">
     <div class="conteudo">
       <h2 id="exp-titulo" class="revela">Como experimentar</h2>
-      <p class="sub revela">Precisa de um computador com Node.js e, se quiser usar a voz, de um celular Android na mesma rede Wi-Fi. Nada aqui depende de serviço externo: o manual, o índice e a viagem de exemplo vêm no repositório.</p>
+      <p class="sub revela">Você precisa de um computador com Node.js e do PDF do manual do Polo 2019, que se baixa no site da Volkswagen. Para usar a voz, precisa também de um celular Android na mesma rede Wi-Fi. Nada depende de serviço externo, e a viagem de exemplo já vem no repositório.</p>
       <div class="passos">
         <article class="passo revela">
           <div class="n" aria-hidden="true">1</div>
-          <h3>Suba o servidor</h3>
-          <p>Na pasta <code>servidor</code>, rode <code>npm install</code> e depois <code>npm start</code>. O terminal mostra o endereço na rede, algo como <code>192.168.1.6:8787</code>.</p>
+          <h3>Prepare o servidor</h3>
+          <p>Na pasta <code>servidor</code>, rode <code>npm install</code>, salve o PDF como <code>dados/manual-polo-2019.pdf</code>, gere o índice com <code>npm run indexar</code> e suba com <code>npm start</code>. O terminal mostra o endereço na rede, algo como <code>192.168.1.6:8787</code>.</p>
         </article>
         <article class="passo revela" style="--atraso:.08s">
           <div class="n" aria-hidden="true">2</div>
           <h3>Teste no navegador</h3>
-          <p>Entre no painel por esta página e abra o console. Dá para fazer perguntas digitadas e ver qual fonte respondeu, sem instalar nada no celular.</p>
+          <p>Entre no painel por esta página e abra o console, onde dá para fazer perguntas digitadas e ver qual fonte respondeu, sem instalar nada no celular.</p>
         </article>
         <article class="passo revela" style="--atraso:.16s">
           <div class="n" aria-hidden="true">3</div>
           <h3>Use pelo celular</h3>
-          <p>Instale o APK do aplicativo, abra os ajustes, cole o endereço do passo 1 e toque em salvar. O tutorial do próprio app mostra o resto.</p>
+          <p>Gere uma chave, coloque-a em <code>API_TOKEN</code> no <code>.env</code> e suba o servidor de novo. Depois instale o APK e, na tela de entrada do aplicativo, informe o endereço do passo 1 e a mesma chave. O README do repositório traz o passo a passo completo.</p>
         </article>
       </div>
     </div>
@@ -438,9 +438,9 @@ html[data-anim="on"] .revela.visto{transition-delay:var(--atraso, 0s)}
     <div class="conteudo">
       <h2 id="lim-titulo" class="revela">O que é e o que não é</h2>
       <div class="medidas">
-        <div class="medida revela"><p><b>É</b> um estudo de graduação sobre uma camada de voz que pode ser reaproveitada: o aplicativo não sabe nada de carro, e um assunto novo entra só no servidor.</p></div>
-        <div class="medida revela" style="--atraso:.08s"><p><b>Não é</b> um produto pronto. Foi testado por um único usuário, o autor, sem dirigir. Não use enquanto dirige.</p></div>
-        <div class="medida revela" style="--atraso:.16s"><p><b>Não depende</b> de outros sistemas: aplicativo, servidor e API foram feitos neste trabalho. O modelo de linguagem é opcional, e sem ele as respostas são frases copiadas do manual.</p></div>
+        <div class="medida revela"><p><b>É</b> um estudo de graduação sobre uma camada de voz que pode ser reaproveitada, porque o aplicativo não sabe nada de carro e um assunto novo entra só no servidor.</p></div>
+        <div class="medida revela" style="--atraso:.08s"><p><b>Não é</b> um produto pronto. Foi testado apenas pelo próprio autor, fora do carro, e não deve ser usado enquanto se dirige.</p></div>
+        <div class="medida revela" style="--atraso:.16s"><p><b>Não depende</b> de outros sistemas, já que o aplicativo, o servidor e a API foram todos feitos neste trabalho. O modelo de linguagem é opcional, e sem ele as respostas são frases copiadas do manual.</p></div>
       </div>
     </div>
   </section>
@@ -449,7 +449,7 @@ html[data-anim="on"] .revela.visto{transition-delay:var(--atraso, 0s)}
       <div class="vidro revela">
         <div>
           <h2 id="fecho-titulo">Monitor das conversas</h2>
-          <p>Mostra cada pergunta que chega ao servidor, a fonte que respondeu e quanto tempo cada etapa levou. Útil para acompanhar um teste.</p>
+          <p>Mostra cada pergunta que chega ao servidor, a fonte que respondeu e quanto tempo cada etapa levou, o que ajuda a acompanhar um teste.</p>
         </div>
         <a class="botao luz" href="/entrar?para=%2Fmonitor">Entrar no monitor</a>
       </div>
