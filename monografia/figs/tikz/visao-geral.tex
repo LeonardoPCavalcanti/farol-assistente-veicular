@@ -1,60 +1,61 @@
-% Figura: visao geral da arquitetura do Farol, no estilo da Fig. 1 do Glasses2Car.
-% Pedido em azul, resposta em laranja tracejado. O que depende dos oculos esta tracejado.
-\begin{tikzpicture}[x=1mm, y=1mm, font=\scriptsize]
-% ---------- painel da interacao por voz
-\fill[alertaclaro, rounded corners=3pt] (0,-24) rectangle (40,42);
-\node[anchor=north west, font=\scriptsize\bfseries, align=left] at (1.5,41) {Interação por voz\\{\mdseries sob demanda, sem as mãos}};
-\pic at (8,24) {pessoa};
-\node at (8,15.5) {Motorista};
-% no estudo: telefone direto
-\node[anchor=north west, text width=26mm, align=left, font=\tiny] at (14,18.5) {no estudo: microfone e alto-falante do próprio telefone};
-% futuro: oculos
-\begin{scope}[shift={(20,-6)}]
-\draw[dashed, cinza, rounded corners=2pt] (-12,-12) rectangle (12,10);
-\pic at (0,2) {oculos};
-\node[align=center] at (0,-4.5) {Ray-Ban Meta\\{\tiny DAT, HFP 8 kHz}};
-\node[font=\tiny, text=alerta] at (0,-10) {trabalho futuro};
-\end{scope}
-\draw[pedido, dashed] (8,13) -- (8,-6) -- (12,-6);
-% ---------- telefone
-\draw[cinza, fill=cinzaclaro!60, rounded corners=6pt, line width=0.8pt] (47,-24) rectangle (75,42);
-\draw[cinzamedio, line width=1.5pt, line cap=round] (57,40) -- (65,40);
-\node[font=\scriptsize\bfseries] at (61,35.5) {Telefone};
-\pic at (61,24) {telefone};
-\node[align=center] at (61,14.5) {\textbf{Farol}\\Android\\(Kotlin)};
-\node[align=center, font=\tiny, text width=24mm] at (61,-2) {reconhece e sintetiza a fala; mostra o turno; não conhece nenhum domínio};
-\draw[cinzamedio, line width=1.5pt, line cap=round] (57,-22) -- (65,-22);
-% setas voz <-> telefone
-\draw[pedido] (13,27) -- (52,27);
-\draw[resposta] (52,21) -- (13,21);
-\draw[pedido, dashed] (32,-13) -- (52,-13);
-% ---------- servidor
-\fill[farolclaro!50, rounded corners=3pt] (84,-24) rectangle (160,42);
-\node[anchor=north west, font=\scriptsize\bfseries, align=left] at (85.5,41) {Servidor Farol\\{\mdseries Node.js, notebook na rede local}};
-\pic at (93,20) {servidor};
-\node[etapa, minimum height=8mm, text width=14mm, font=\scriptsize] (rot) at (95,7) {Roteador};
-\node[etapa, minimum height=9mm, text width=30mm, font=\tiny, align=left] (luz) at (134,26) {\textbf{Luzes do painel}\\35 símbolos do manual, alerta de parada};
-\node[etapa, minimum height=9mm, text width=30mm, font=\tiny, align=left] (man) at (134,7) {\textbf{Manual do Polo 2019}\\BM25, limiar 0,275, resposta extrativa};
-\node[etapa, minimum height=9mm, text width=30mm, font=\tiny, align=left] (tel) at (134,-12) {\textbf{Telemetria}\\viagem real em\\arquivo local, sem\\conexão externa};
-\draw[pedido] (rot.east) -- ++(4,0) |- (luz.west);
-\draw[pedido] (rot.east) -- (man.west);
-\draw[pedido] (rot.east) -- ++(4,0) |- (tel.west);
-% Wi-Fi telefone <-> servidor
-\draw[pedido] (75,9) -- (rot.west|-0,9);
-\node[font=\tiny, align=center] at (79.5,16) {WebSocket\\Wi-Fi};
-\draw[resposta] (rot.west|-0,4) -- (75,4);
-\pic at (79.5,-2) {wifi};
-% banco de conversas
-\pic at (95,-13) {banco};
-\node[align=center, font=\tiny] at (95,-20) {conversas e tempos\\(PostgreSQL)};
-\draw[cinza, -{Latex[length=1.6mm]}] (rot.south) -- (95,-8.5);
-% ---------- modelo de linguagem opcional
-\pic at (156,52) {nuvem};
-\node[align=right, font=\tiny, anchor=east] at (149,52) {modelo de linguagem opcional:\\na nuvem ou na máquina local};
-\draw[pedido, dashed] (man.east|-0,9) -- (155,9) -- (155,47.5);
-\draw[resposta] (158,47.5) -- (158,5) -- (man.east|-0,5);
+% Figura: arquitetura do Farol em tres camadas, no formato da arquitetura do Glasses2Car.
+% Seta preta: caminho avaliado. Seta cinza e caixa tracejada: opcional ou trabalho futuro.
+\definecolor{faixaA}{HTML}{FBEBCB}\definecolor{bordaA}{HTML}{F2C14E}
+\definecolor{faixaB}{HTML}{DDEBF7}\definecolor{bordaB}{HTML}{1F3F66}
+\definecolor{faixaC}{HTML}{E3EAE5}\definecolor{bordaC}{HTML}{A9B3AD}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize,
+  caixa/.style={draw=black, thick, fill=white, rounded corners=3pt, align=center,
+    minimum width=28mm, minimum height=12mm, inner sep=1.5pt},
+  extra/.style={caixa, draw=cinzamedio, dashed},
+  avaliado/.style={-{Latex[length=2mm]}, thick, draw=black},
+  extensao/.style={-{Latex[length=2mm]}, thick, draw=cinzamedio},
+  faixa/.style={rounded corners=5pt, line width=1.2pt},
+  titulo/.style={anchor=south west, font=\small\bfseries}]
+\newcommand{\sub}[1]{\\[-1pt]{\scriptsize\color{farol}#1}}
+% faixas
+\draw[faixa, draw=bordaA, fill=faixaA] (0,68) rectangle (164,86);
+\node[titulo] at (1,87) {Usuário e dispositivos};
+\draw[faixa, draw=bordaB, fill=faixaB] (0,40) rectangle (164,58);
+\node[titulo] at (1,59) {Aplicativo Android, no telefone};
+\draw[faixa, draw=bordaC, fill=faixaC] (0,-6) rectangle (164,30);
+\node[titulo] at (1,31) {Servidor Farol, no notebook da rede local};
+% camada do usuario
+\node[caixa] (mic) at (18,77) {Microfone\sub{do telefone}};
+\node[caixa] (tela) at (50,77) {Tela\sub{turno e fonte}};
+\node[caixa] (fala) at (114,77) {Alto-falante\sub{do telefone}};
+\node[extra] (oculos) at (146,77) {Ray-Ban Meta\sub{trabalho futuro}};
+% camada do aplicativo
+\node[caixa] (asr) at (18,49) {Fala para texto\sub{do Android}};
+\node[caixa] (turno) at (50,49) {Turno\sub{estados e toque}};
+\node[caixa] (ws) at (82,49) {WebSocket\sub{Wi-Fi, JSON}};
+\node[caixa] (tts) at (114,49) {Síntese de voz\sub{frase a frase}};
+% camada do servidor
+\node[extra] (banco) at (18,23) {Banco de dados\sub{opcional}};
+\node[caixa] (rot) at (82,23) {Roteador\sub{ordem fixa}};
+\node[extra] (llm) at (146,23) {Modelo de\\[-1pt]linguagem\sub{opcional}};
+\node[caixa] (luzes) at (50,7) {Luzes do painel\sub{35 símbolos}};
+\node[caixa] (manual) at (82,7) {Manual do Polo\sub{BM25, limiar 0,275}};
+\node[caixa] (tele) at (114,7) {Telemetria\sub{arquivo local}};
+% caminho avaliado
+\draw[avaliado] (mic) -- (asr);
+\draw[avaliado] (asr) -- (turno);
+\draw[avaliado] (turno) -- (tela);
+\draw[avaliado] (turno) -- (ws);
+\draw[avaliado, {Latex[length=2mm]}-{Latex[length=2mm]}] (ws) -- (rot);
+\draw[avaliado] (ws) -- (tts);
+\draw[avaliado] (tts) -- (fala);
+\draw[avaliado] (rot.west) -- (50,23) -- (luzes.north);
+\draw[avaliado] (rot) -- (manual);
+\draw[avaliado] (rot.east) -- (114,23) -- (tele.north);
+% extensoes
+\draw[extensao] ([yshift=4mm]rot.west) -- ([yshift=4mm]banco.east);
+\draw[extensao] (manual.south) -- (82,-3) -- (146,-3) -- (llm.south);
 % legenda
-\draw[pedido] (0,-29) -- (8,-29); \node[anchor=west, font=\tiny] at (9,-29) {pedido};
-\draw[resposta] (24,-29) -- (32,-29); \node[anchor=west, font=\tiny] at (33,-29) {resposta};
-\draw[dashed, cinza] (50,-31) rectangle (56,-27); \node[anchor=west, font=\tiny] at (57,-29) {não medido neste trabalho ou opcional};
+\draw[rounded corners=4pt, thick] (0,-18) rectangle (164,-10);
+\draw[avaliado] (4,-14) -- (14,-14);
+\node[anchor=west] at (15,-14) {caminho avaliado neste trabalho};
+\draw[extensao] (74,-14) -- (84,-14);
+\node[anchor=west] at (85,-14) {opcional};
+\draw[cinzamedio, dashed, thick, rounded corners=2pt] (106,-16) rectangle (114,-12);
+\node[anchor=west] at (115,-14) {não medido ou opcional};
 \end{tikzpicture}

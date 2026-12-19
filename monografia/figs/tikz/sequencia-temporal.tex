@@ -3,14 +3,14 @@
 \begin{tikzpicture}[x=1mm, y=-1mm, font=\scriptsize]
 \def\xm{14} \def\xt{54} \def\xs{96} \def\xl{135}
 % atores
-\pic at (\xm,-12) {pessoa};
-\pic at (\xt,-12) {telefone};
-\pic at (\xs,-12) {servidor};
-\pic at (\xl,-12) {nuvem};
-\node[font=\scriptsize\bfseries] at (\xm,-1) {Motorista};
-\node[font=\scriptsize\bfseries] at (\xt,-1) {Farol (Android)};
-\node[font=\scriptsize\bfseries] at (\xs,-1) {Servidor Farol};
-\node[font=\scriptsize\bfseries, align=center] at (\xl,-1) {Modelo de linguagem};
+\pic[scale=1.4] at (\xm,-17) {pessoa};
+\pic[scale=1.4] at (\xt,-17) {telefone};
+\pic[scale=1.4] at (\xs,-17) {servidor};
+\pic[scale=1.4] at (\xl,-17) {nuvem};
+\node[font=\footnotesize\bfseries] at (\xm,-4) {Motorista};
+\node[font=\footnotesize\bfseries] at (\xt,-4) {Farol (Android)};
+\node[font=\footnotesize\bfseries] at (\xs,-4) {Servidor Farol};
+\node[font=\footnotesize\bfseries, align=center] at (\xl,-4) {Modelo de linguagem};
 \foreach \x in {\xm,\xt,\xs,\xl} \draw[cinzamedio, dashed] (\x,2) -- (\x,76);
 % ativacoes
 \draw[line width=1.3pt] (\xm,6) -- (\xm,70);
@@ -23,12 +23,14 @@
 \draw[pedido] (\xt,20) -- node[above]{3. \texttt{pergunta} (texto)} (\xs,20);
 \pic at (78,24.5) {wifi};
 \node[anchor=west, font=\tiny, align=left] at (\xs+1.5,26.5) {4. roteamento, busca BM25\\e decisão: responder ou recusar};
-\draw[pedido, dashed] (\xs,36) -- node[above]{5. quatro trechos e a pergunta} (\xl,36);
-\draw[resposta] (\xl,48) -- node[above]{6. primeira frase, em fluxo} (\xs,48);
-\draw[resposta] (\xs,62) -- node[above]{7. \texttt{parcial} com a primeira frase} (\xt,62);
+\draw[pedido, dashed] (\xs,36) -- node[below]{5. pergunta e trechos} (\xl,36);
+\draw[resposta] (\xl,48) -- node[above]{6. primeira frase} (\xs,48);
+\draw[resposta] (\xs,62) -- node[above, align=center]{7. \texttt{parcial}:\\primeira frase} (\xt,62);
 \pic at (78,66.5) {wifi};
 \draw[resposta] (\xt,70) -- node[above]{8. resposta falada} (\xm,70);
 \node[anchor=west, font=\tiny, align=left] at (\xt+1.5,72.5) {síntese de fala no aparelho};
+% linhas de tempo que cruzam o diagrama
+\foreach \y/\c in {6/alerta,20/farol,36/cinza,48/farol,62/verde,70/verde} \draw[\c, dashed, opacity=.55] (2,\y) -- (\xl,\y);
 % intervalos a esquerda
 \draw[alerta, |-|, thick] (2,6) -- node[left=1pt, font=\tiny, text=alerta]{$t_{\mathrm{ASR}}$} (2,20);
 \draw[farol, |-|, thick] (2,20) -- node[left=1pt, font=\tiny, text=farol, align=right]{$t_{\mathrm{serv}}$} (2,36);

@@ -8,16 +8,16 @@
   ytick=data, y dir=reverse,
   yticklabels={{Sem LLM, todos os turnos (90)},{Sem LLM, com recusa (27)},{Com LLM, luzes do painel (30)},{Com LLM, perguntas de manual (24)}},
   yticklabel style={font=\scriptsize, align=right},
-  enlarge y limits={lower=0.3, upper=0.15},
+  ymin=-1.5, ymax=3.6, clip=false,
   xtick={0,250,500,750,1000,1250,1500},
   grid=major, grid style={cinzaclaro},
   nodes near coords, nodes near coords style={font=\scriptsize, anchor=west, xshift=8pt},
   point meta=explicit symbolic]
 \addplot[draw=farol, fill=farolclaro, error bars/.cd, x dir=plus, x explicit, error bar style={thick, cinza}]
   coordinates {(228,0) +- (62,0) [228 (p90 290)] (120,1) +- (83,0) [120 (p90 203)] (263,2) +- (55,0) [263 (p90 318)] (851,3) +- (80,0) [851 (p90 931)]};
-\draw[verde, very thick] (axis cs:200,-1.1) -- (axis cs:200,3.6);
-\node[font=\scriptsize, text=verde, anchor=south west, fill=white, inner sep=1pt] at (axis cs:205,-0.95) {0,2 s: conversa humana};
-\draw[farol, very thick, dashed] (axis cs:1500,-1.1) -- (axis cs:1500,3.6);
-\node[font=\scriptsize, text=farol, anchor=south east, fill=white, inner sep=1pt] at (axis cs:1495,-0.95) {1,5 s: mais bem avaliado};
+\draw[verde, very thick] (axis cs:200,-1.5) -- (axis cs:200,3.6);
+\node[font=\scriptsize, text=verde, anchor=south west, fill=white, inner sep=1pt] at (axis cs:205,-1.45) {0,2 s};
+\draw[farol, very thick, dashed] (axis cs:1500,-1.5) -- (axis cs:1500,3.6);
+\node[font=\scriptsize, text=farol, anchor=south east, fill=white, inner sep=1pt] at (axis cs:1495,-1.45) {1,5 s};
 \end{axis}
 \end{tikzpicture}

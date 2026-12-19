@@ -60,15 +60,6 @@ A resposta em fluxo, frase a frase, é o que mantém baixo o tempo até o primei
 
 O acesso ao servidor é controlado. Requisições originadas na própria máquina são aceitas diretamente. De fora dela, exige-se um \textit{token} portador no cabeçalho de autorização \cite{jones2012}, comparado em tempo constante. O console de avaliação, acessado por navegador, usa um \textit{cookie} de sessão com validade de 12~horas, autenticado por HMAC \cite{krawczyk1997}. Sem \textit{token} configurado, o servidor não aceita nenhuma conexão externa.
 
-A \autoref{fig:turno} mostra as mensagens de um turno na ordem em que ocorrem, e o intervalo medido como tempo até o primeiro som nos resultados.
-
-\begin{figure}[htb]
-\caption{\label{fig:turno}Mensagens trocadas em um turno entre o aplicativo e o servidor}
-\centering
-\input{figs/tikz/turno-websocket}
-\fonte{Elaborado pelo autor (2026).}
-\end{figure}
-
 \section{Servidor}
 
 \subsection{Contrato de domínio e roteador}

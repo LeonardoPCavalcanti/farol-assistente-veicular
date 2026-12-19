@@ -104,29 +104,15 @@ As perguntas de teste do classificador revelaram um defeito que não se procurav
 
 A correção passou por três regras. A primeira exigia a combinação de pistas e reduziu a captura indevida, mas derrubou o alerta de parada de 8 para 4 em 14, porque metade das sondas de alerta descreve um painel que avisa, sem citar luz nem cor. A segunda admitiu esse relato e excluiu perguntas de procedimento. Medida uma vez em 80 perguntas novas, reduziu a captura de perguntas sobre o veículo de 20 para 3 em 20 e a de pedidos externos de 16 para 4, sem perder descrições de luz. Em um segundo marco, com uma reserva nova de 45 perguntas, o roteamento passou de 24 para 29 em 45 e a recusa de 5 para 9 em 10, sem mudança nos símbolos nem no alerta; na reserva original, os resultados foram idênticos. A segunda regra passou a ser o padrão.
 
-No mesmo dia, uma revisão do código mostrou que essa regra só conhecia o singular dos verbos e tratava qualquer \textit{como} da pergunta como pedido de procedimento. Nenhum conjunto de teste continha essas formas. A terceira regra corrigiu isso e, em 60 perguntas novas, reconheceu as 30 descrições de luz em forma variada, contra 20 da segunda e 28 da original, com captura indevida de 4 em 20 perguntas sobre o veículo e de 4 em 10 pedidos externos (\autoref{fig:captura}). Em um terceiro marco, as duas reservas repetiram as contagens, e ela é o padrão atual. As medidas anteriores deste capítulo usaram a regra original; as do conjunto de desenvolvimento, do alerta e da guarda de segurança foram refeitas com o padrão novo e resultaram iguais.
+No mesmo dia, uma revisão do código mostrou que essa regra só conhecia o singular dos verbos e tratava qualquer \textit{como} da pergunta como pedido de procedimento. Nenhum conjunto de teste continha essas formas. A terceira regra corrigiu isso e, em 60 perguntas novas, reconheceu as 30 descrições de luz em forma variada, contra 20 da segunda e 28 da original, com captura indevida de 4 em 20 perguntas sobre o veículo e de 4 em 10 pedidos externos. Em um terceiro marco, as duas reservas repetiram as contagens, e ela é o padrão atual. As medidas anteriores deste capítulo usaram a regra original; as do conjunto de desenvolvimento, do alerta e da guarda de segurança foram refeitas com o padrão novo e resultaram iguais.
 
 O episódio delimita o que as reservas atestam. Elas impedem a piora nas formas que contêm, mas um conjunto escrito pelo autor de uma regra só mede a regra contra o que ele imaginou: a segunda regra perdia um terço das descrições em forma variada sem que nenhuma medida planejada o mostrasse. A reserva nova confirmou também o limite das perguntas genéricas: sem modelo de linguagem, só 2 de 11 perguntas de manual sem palavra de pista foram respondidas.
-
-\begin{figure}[htb]
-\caption{\label{fig:captura}Perguntas encaminhadas ao domínio das luzes do painel por regra de entrada, nas 60 perguntas novas do terceiro conjunto}
-\centering
-\input{figs/tikz/captura-regras}
-\fonte{Elaborado pelo autor (2026), a partir do registro de experimentos, linhas 4451 a 4477. Os números sobre as barras são as contagens.}
-\end{figure}
 
 \section{Respostas geradas com modelo de linguagem}
 
 Com o modelo de linguagem ligado e o limiar reduzido para 0,10, de modo que o modelo decida a recusa a partir dos trechos, 12 das 24 perguntas de manual do conjunto de desenvolvimento foram atendidas com a recuperação lexical, e 11 de 24 com a híbrida. Na fatia fora de escopo, a recusa caiu de 14/14 para 11/14 com a recuperação lexical e 12/14 com a híbrida. Esses números dependem do julgamento por modelo de linguagem e são, por isso, provisórios; ainda assim, apontam uma troca real: ligar o modelo aumenta o atendimento e abre espaço para o erro que o modo sem modelo não comete.
 
-A contagem de informações específicas inventadas, feita sem juiz e conferida manualmente, encontrou números ou siglas ausentes dos trechos em 3 de 25 respostas geradas [4\%, 30\%]. A contagem é um piso, pois só detecta o que é verificável mecanicamente. A Figura~\ref{fig:llm} mostra uma resposta gerada, com a indicação das páginas que a sustentam.
-
-\begin{figure}[htb]
-\caption{\label{fig:llm}Resposta gerada com modelo de linguagem, com as páginas de origem}
-\centering
-\includegraphics[width=0.34\textwidth]{telas/07-resposta-com-llm.png}
-\fonte{Captura do aplicativo em execução no telefone, feita pelo autor (2026).}
-\end{figure}
+A contagem de informações específicas inventadas, feita sem juiz e conferida manualmente, encontrou números ou siglas ausentes dos trechos em 3 de 25 respostas geradas [4\%, 30\%]. A contagem é um piso, pois só detecta o que é verificável mecanicamente.
 
 Quanto ao contexto entregue ao modelo, a comparação entre quatro trechos e a seção inteira do manual, em 15 perguntas de procedimento, foi no sentido previsto pela hipótese H4: com a seção inteira, as respostas incorretas caíram de 5/15 para 2/15, e as respostas executáveis caíram de 13/15 para 11/15. Nenhuma das diferenças é significativa com 15 perguntas (valor-p entre 0,25 e 0,50 no teste exato de McNemar), e o resultado é relatado como tendência.
 
@@ -194,7 +180,7 @@ Chegada da primeira frase, perguntas de manual & 24 & 685 & 758 \\ \hline
 A \autoref{fig:latencia} compara esses tempos com as referências da literatura discutidas no \autoref{cap:fundamentacao}.
 
 \begin{figure}[htb]
-\caption{\label{fig:latencia}Tempo do envio ao primeiro som no telefone: mediana (barra) e percentil 90 (traço), com as referências de tempo da \autoref{fig:tempo}}
+\caption{\label{fig:latencia}Tempo do envio ao primeiro som no telefone: mediana (barra) e percentil 90 (traço); as linhas verticais marcam 0,2~s, o intervalo entre turnos na conversa humana, e 1,5~s, o atraso mais bem avaliado em assistente veicular}
 \centering
 \input{figs/tikz/latencia-aparelho}
 \fonte{Elaborado pelo autor (2026), a partir da \autoref{tab:aparelho}.}
