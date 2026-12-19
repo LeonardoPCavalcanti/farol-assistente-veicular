@@ -4,11 +4,11 @@
 \chapter[Resultados e discussão]{Resultados e discussão}
 \label{cap:resultados}
 
-Este capítulo apresenta os resultados na ordem das questões derivadas: a acurácia, com e sem modelo de linguagem; os mecanismos de segurança; o segundo domínio; a latência, em bancada e no aparelho; o reconhecimento de fala sob ruído e em banda estreita; e a identificação de luzes por imagem. Ao final, os resultados são confrontados com as questões e as hipóteses do Capítulo~\ref{cap:metodologia}. Proporções são acompanhadas do intervalo de confiança de 95\% de Wilson, entre colchetes.
+Este capítulo apresenta os resultados na ordem das questões do Capítulo~\ref{cap:metodologia}: acurácia, mecanismos de segurança, segundo domínio, latência, reconhecimento de fala e identificação de luzes por imagem. A última seção responde às questões e às hipóteses. Proporções vêm acompanhadas do intervalo de confiança de 95\% de Wilson, entre colchetes.
 
 \section{Acurácia sem modelo de linguagem}
 
-A Tabela~\ref{tab:acuracia} reúne as métricas objetivas da configuração padrão do sistema, lexical e sem modelo de linguagem, nos dois conjuntos. A reserva foi medida uma única vez, com as previsões registradas antes, e nenhum parâmetro foi alterado por causa dela. Ela só voltou a ser consultada no segundo marco (\autoref{sec:segundo-marco}). A tabela usa a primeira regra de entrada do domínio dos símbolos; com a regra adotada depois, os números da reserva são os mesmos.
+A Tabela~\ref{tab:acuracia} reúne as métricas da configuração padrão, lexical e sem modelo de linguagem, nos dois conjuntos. A reserva foi medida uma única vez, com as previsões registradas antes, e nenhum parâmetro foi alterado por causa dela.
 
 \begin{table}[htb]
 \caption{\label{tab:acuracia}Métricas objetivas na configuração padrão, sem modelo de linguagem}
@@ -28,13 +28,13 @@ Falso alarme de parada & 1/54 [0\%, 10\%] & 0/28 [0\%, 12\%] \\ \hline
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-Três leituras decorrem da tabela. A primeira é que os dois conjuntos concordam: a reserva não fica abaixo do conjunto de desenvolvimento em nenhuma métrica, e os intervalos se sobrepõem em todas. As seis previsões registradas para a reserva se confirmaram, o que indica que o ajuste feito no conjunto de desenvolvimento não produziu, nessas métricas, uma estimativa otimista. Com 28 perguntas, a medida exclui uma queda grande, mas não uma queda pequena.
+Os dois conjuntos concordam. A reserva não fica abaixo do conjunto de desenvolvimento em nenhuma métrica, e as seis previsões registradas para ela se confirmaram. Isso indica que o ajuste feito no conjunto de desenvolvimento não produziu uma estimativa otimista. Com 28 perguntas, porém, a medida só exclui uma queda grande.
 
-A segunda é que a parte determinística do sistema se sustenta: as perguntas sobre luzes do painel foram todas encaminhadas ao domínio certo, com o símbolo correto em 29 de 30 casos somando os dois conjuntos, e todas as 20 perguntas fora de escopo foram recusadas. A recusa correta é o resultado de segurança mais importante deste modo de operação, pois o erro que ela evita é a resposta inventada.
+A parte determinística do sistema se sustenta. As perguntas sobre luzes do painel foram todas encaminhadas ao domínio certo, com o símbolo correto em 29 de 30 casos somando os dois conjuntos, e as 20 perguntas fora de escopo foram todas recusadas. A recusa correta é o resultado de segurança mais importante deste modo, porque o erro que ela evita é a resposta inventada.
 
-A terceira é o custo dessa prudência. Sem modelo de linguagem, o limiar de confiança recusa a maior parte das perguntas de manual, nos dois conjuntos. A recuperação, porém, encontra a página certa com frequência maior do que o limiar deixa responder: no conjunto de desenvolvimento, a página canônica está no primeiro trecho em 13 de 24 perguntas e entre os quatro trechos recuperados em 20 de 24 [64\%, 93\%]. A informação chega; o que falta, nesse modo, é um leitor para os trechos, papel que cabe ao modelo de linguagem.
+O custo dessa prudência é responder pouco. Sem modelo de linguagem, o limiar de confiança recusa a maior parte das perguntas de manual. A busca, no entanto, encontra a página certa mais vezes do que o limiar deixa responder: no conjunto de desenvolvimento, a página do gabarito está entre os quatro trechos recuperados em 20 de 24 perguntas [64\%, 93\%]. A informação chega ao servidor; falta quem leia os trechos, papel que cabe ao modelo de linguagem.
 
-A \autoref{fig:curva} mostra a curva de operação que fixou o limiar no conjunto de desenvolvimento: abaixo de 0,275, cada pergunta legítima a mais que o sistema responde vem acompanhada de perguntas fora de escopo respondidas, e acima dele o sistema passa a recusar perguntas legítimas sem ganho na recusa. A curva tracejada é a do índice reextraído, discutido na \autoref{sec:reextracao}.
+A \autoref{fig:curva} mostra como o limiar foi escolhido. Abaixo de 0,275, cada pergunta de manual a mais que o sistema responde vem junto com perguntas fora de escopo respondidas; acima dele, o sistema recusa perguntas legítimas sem ganho na recusa. A curva tracejada é a do índice reextraído (\autoref{sec:reextracao}).
 
 \begin{figure}[htb]
 \caption{\label{fig:curva}Curva de operação no conjunto de desenvolvimento, sem modelo de linguagem: perguntas de manual encaminhadas ao manual, perguntas fora de escopo recusadas e custo com peso dez para a resposta indevida}
@@ -43,13 +43,13 @@ A \autoref{fig:curva} mostra a curva de operação que fixou o limiar no conjunt
 \fonte{Elaborado pelo autor (2026), a partir do registro de experimentos, linhas 1595 a 1639 (índice atual) e 3013 a 3057 (índice reextraído).}
 \end{figure}
 
-\section{Operação sem rede: resposta extrativa e estudos derivados}
+\section{Operação sem rede}
 
-Na primeira versão, a pergunta de manual respondida sem modelo de linguagem recebia apenas a indicação da página. Com a resposta extrativa, 7 das 8 perguntas de manual respondidas no limiar de produção passaram a receber uma ou duas frases literais do manual, e em 6 delas a frase vem da página canônica do gabarito. No limiar de 0,10, usado apenas para ampliar a amostra, 22 de 23 respostas trazem frase do manual, com cobertura mediana da referência de 0,250, contra zero da resposta que só cita a página e 0,375 do modelo de linguagem na nuvem. O roteamento e a recusa da Tabela~\ref{tab:acuracia} não mudaram, pois a mudança afeta só o texto das perguntas já respondidas.
+\subsection{Resposta extrativa}
 
-A cobertura, sozinha, não bastou para avaliar a extração. Na primeira rodada ela já era de 0,417, mas a leitura mostrou três das oito respostas impróprias para a fala: uma com o título da seção colado à frase, outra com duas colunas intercaladas e a terceira com um número de página no meio. Três rodadas de regras de limpeza, cada uma com teste automatizado, corrigiram esses padrões. A previsão de que todas as oito receberiam frase foi refutada, pois um dos trechos não tinha nenhuma frase íntegra.
+Na primeira versão, a pergunta de manual respondida sem modelo de linguagem recebia apenas a indicação da página. Com a resposta extrativa, 7 das 8 perguntas respondidas passaram a receber uma ou duas frases literais do manual, e em 6 delas a frase vem da página do gabarito. O roteamento e a recusa da Tabela~\ref{tab:acuracia} não mudaram, porque a extração altera apenas o texto das respostas.
 
-O limite que resta é de método: a extração copia, não compõe. Em duas das oito respostas, a frase é verdadeira e trata do assunto, mas não responde ao que foi perguntado. Esse é o pior caso da extração, e mesmo ele não é uma informação inventada. A Figura~\ref{fig:extrativa} mostra duas respostas extrativas no aplicativo, a perguntas fora do conjunto de desenvolvimento.
+A extração tem um limite de método: ela copia, não compõe. Em duas das oito respostas, a frase é verdadeira e trata do assunto, mas não responde ao que foi perguntado. Esse é o pior caso, e mesmo ele não é uma informação inventada. A Figura~\ref{fig:extrativa} mostra duas respostas extrativas no aplicativo.
 
 \begin{figure}[htb]
 \caption{\label{fig:extrativa}Respostas extrativas, sem modelo de linguagem, com a página de origem}
@@ -61,21 +61,15 @@ O limite que resta é de método: a extração copia, não compõe. Em duas das 
 
 \subsection{Perguntas fora do conjunto de ajuste}
 
-Para medir o comportamento fora do ajuste, foram escritas 40 perguntas genéricas novas, sem consulta aos trechos: 32 de manual, sobre 16 seções que não coincidem com nenhuma página do gabarito, e 8 fora de escopo. As 8 fora de escopo foram recusadas. Das 32 de manual, apenas 3 foram respondidas [3\%, 24\%], contra a previsão registrada de 8 a 20; 26 foram recusadas e 3 foram para o domínio das luzes do painel.
+Para medir o comportamento fora do ajuste, foram escritas 40 perguntas novas: 32 de manual, sobre seções que não aparecem no gabarito, e 8 fora de escopo. As 8 fora de escopo foram recusadas. Das 32 de manual, apenas 3 foram respondidas [3\%, 24\%], contra a previsão registrada de 8 a 20.
 
-A causa não é a busca: sem o limiar, a seção correta está entre os quatro trechos recuperados em 27 das 32 perguntas. O que não se transfere para assuntos novos é a medida de confiança, calibrada no conjunto de desenvolvimento junto com o vocabulário escrito à mão. A reserva não mostrou esse limite porque suas perguntas seguem o padrão das de desenvolvimento. Sem modelo de linguagem, portanto, o sistema responde pouco fora do que foi ajustado e erra para o lado seguro, recusando.
+A causa não é a busca: sem o limiar, a seção correta está entre os quatro trechos em 27 das 32 perguntas. O que não se transfere para assuntos novos é a medida de confiança, calibrada junto com o vocabulário escrito à mão. Sem modelo de linguagem, portanto, o sistema responde pouco fora do que foi ajustado e erra para o lado seguro, recusando.
 
 \subsection{Modelos de linguagem locais}
 
-Para verificar se um modelo executado no próprio computador supre essa falta, as mesmas 40 perguntas foram respondidas por modelos locais lendo os quatro trechos recuperados, em uma placa de vídeo de 4~GB, com o limiar reduzido a 0,10. Cada resposta foi lida contra uma referência com os fatos esperados, redigida a partir do manual antes de ver as respostas. Em todos os arranjos, as 8 perguntas fora de escopo foram recusadas.
+As mesmas 40 perguntas foram respondidas por modelos executados no próprio computador, em uma placa de vídeo de 4~GB, lendo os quatro trechos recuperados. Cada resposta foi conferida contra uma referência redigida a partir do manual antes de ver as respostas. Em todos os casos, as 8 perguntas fora de escopo foram recusadas.
 
-O modelo de 1,5 bilhão de parâmetros respondeu 20 das 32 perguntas de manual, mas só 3 corretamente: 4 respostas eram parciais, 11 contrariavam o manual e 2 eram degeneradas, com repetição até o limite de \textit{tokens}. Os três modelos de 3 a 4 bilhões de parâmetros acertaram de 8 a 11 e erraram de 4 a 7 (\autoref{fig:leitura}). Três perguntas saíram erradas nos três, com respostas tiradas de trechos de outro assunto. O limite de carga sobre o teto, por exemplo, recebeu os valores 45, 760 e 1.580~kg, porque o número correto aparece deslocado no texto extraído; o manual indica 45~kg.
-
-Uma busca melhor não resolveu. A busca híbrida, que combina a lexical com vetores de um modelo de \textit{embeddings} executado localmente, trouxe a página da referência entre os quatro trechos em 27 das 31 perguntas que o manual responde, contra 23 da lexical. Com o modelo de 3 bilhões de parâmetros lendo esses trechos, porém, a leitura não mudou: 9 respostas certas e 5 erradas. Em duas das erradas, a página correta foi entregue ao modelo em primeiro lugar. Os erros somam a busca, o texto extraído e a leitura do modelo, e melhorar só a busca não bastou.
-
-Tentou-se ainda o ajuste fino do modelo de 1,5 bilhão de parâmetros, o Qwen2.5-1.5B \cite{qwen2024}, pelo método QLoRA, que treina adaptadores de baixa ordem sobre o modelo quantizado em 4 bits \cite{dettmers2023}. Os 266 exemplos, 239 de treino e 27 de validação, combinavam respostas redigidas a partir de páginas alheias ao gabarito, respostas extrativas e recusas a perguntas fora do manual. O treino, em duas épocas, levou 76 minutos na mesma placa, e a perda de validação caiu de 0,928 para 0,596. No conjunto de desenvolvimento, o modelo ajustado deixou de inventar valores específicos (0 de 13 respostas, contra 4 de 29 do original), mas passou a recusar 11 das 23 perguntas de manual que o original respondia. Nas perguntas genéricas, respondeu 13 de 32, contra 20 do original. O ajuste ensinou a recusar mais, e não a responder melhor, e não foi adotado.
-
-O modelo local também é lento: o de 1,5 bilhão levou 3.236~ms, na mediana, até o primeiro \textit{token}. Nenhum modelo atendeu à regra de adoção fixada antes da medida, de ao menos 12 respostas certas e no máximo 2 erradas. O modo sem rede permanece, por isso, na resposta extrativa, que responde menos, mas não afirma o que o manual não diz. A leitura foi feita por um único leitor, que conhecia o modelo de origem de cada resposta, e vale como ordem de grandeza.
+Os modelos locais respondem mais, mas erram muito (\autoref{fig:leitura}). O modelo de 1,5 bilhão de parâmetros respondeu 20 das 32 perguntas de manual, mas só 3 corretamente, e 11 respostas contrariavam o manual. Os três modelos de 3 a 4 bilhões de parâmetros acertaram de 8 a 11 e erraram de 4 a 7. Nenhum atingiu a regra de adoção fixada antes da medida, de ao menos 12 respostas certas e no máximo 2 erradas. A leitura foi feita por um único leitor, que sabia de qual modelo vinha cada resposta, e vale como ordem de grandeza.
 
 \begin{figure}[htb]
 \caption{\label{fig:leitura}Leitura das respostas dos modelos de linguagem locais às perguntas genéricas de manual, com limiar de 0,10}
@@ -84,43 +78,39 @@ O modelo local também é lento: o de 1,5 bilhão levou 3.236~ms, na mediana, at
 \fonte{Elaborado pelo autor (2026), a partir da tabela de afirmações. A linha tracejada marca o mínimo de 12 respostas certas da regra de adoção, que pedia também no máximo 2 erradas. Leitura de um único leitor, não cega, e por isso provisória.}
 \end{figure}
 
-\subsection{Reextração do manual}\label{sec:reextracao}
+Duas tentativas de melhorar esse resultado não funcionaram. A busca híbrida, que soma à busca lexical uma busca por significado, trouxe a página certa em 27 das 31 perguntas que o manual responde, contra 23 da lexical, mas o modelo de 3 bilhões continuou com 9 respostas certas e 5 erradas. O ajuste fino do Qwen2.5-1.5B \cite{qwen2024} pelo método QLoRA \cite{dettmers2023}, com 266 exemplos, ensinou o modelo a recusar mais, e não a responder melhor. Além disso, o modelo local é lento: o de 1,5 bilhão levou 3.236~ms, na mediana, até o primeiro \textit{token}. O modo sem rede permanece, por isso, na resposta extrativa, que responde menos, mas não afirma o que o manual não diz.
 
-Os erros de leitura levaram ao texto extraído do manual. O extrator dividia as duas colunas de cada página pelo meio da largura, mas em 237 das 239 páginas com calha o meio cai fora dela, e em 187 das 241 páginas de conteúdo havia texto atribuído à coluna errada. Um extrator novo, que localiza a calha de cada página e remove cabeçalhos, rodapés e glifos de símbolos, foi escrito a partir da inspeção das páginas e congelado antes das medidas. Os trechos com linha solta caíram de 533, em 791, para 10, em 764, e, em 18 páginas conferidas contra o original, a ordem de leitura estava correta em 3 na extração antiga e em 18 na nova.
+\subsection{Reextração do manual e classificador de escopo}\label{sec:reextracao}
 
-Com o índice novo, a resposta extrativa melhorou: a cobertura mediana subiu de 0,250 para 0,400, e 8 de 9 respostas passaram a vir da página do gabarito. A recusa, porém, caiu de 14 para 13 em 14, porque a pergunta sobre que horas são passou a receber uma frase do manual sobre o tempo de viagem. Pela regra fixada antes da medida, que exigia a recusa intacta, o índice novo não foi adotado.
+Os erros de leitura levaram a examinar o texto extraído do manual. O extrator original dividia as duas colunas de cada página pelo meio da largura, e em 187 das 241 páginas de conteúdo havia texto atribuído à coluna errada. Um extrator novo, que localiza o espaço entre as colunas de cada página, corrigiu a ordem de leitura: em 18 páginas conferidas contra o original, ela estava correta em 3 na extração antiga e em 18 na nova.
 
-A causa é o limiar, calibrado sobre o texto antigo, cujo ruído baixava a pontuação de perguntas vagas. Recalibrar não resolve: o limiar de menor custo continua em 0,275, e a pergunta que escapa tem confiança de 0,403, valor em que só 3 das 24 perguntas de manual seriam respondidas. Neste conjunto, separar pergunta de manual e pergunta fora de escopo pelo casamento de palavras chegou ao limite, pois melhorar o texto desloca as duas classes na mesma direção. O índice antigo segue como padrão, e o novo fica disponível como opção.
+Com o índice novo, a resposta extrativa melhorou, mas uma pergunta fora de escopo deixou de ser recusada, e a regra fixada antes da medida exigia a recusa intacta. O índice novo não foi adotado. O motivo é que o ruído do texto antigo baixava a pontuação das perguntas vagas; melhorar o texto aproxima as perguntas de manual e as fora de escopo na mesma direção, e o casamento de palavras já não separa as duas.
 
-\subsection{Classificador de escopo}
-
-Testou-se então um sinal de escopo que não depende de palavras: um classificador de vizinho mais próximo sobre \textit{embeddings} de frase, com 150 exemplos de perguntas sobre o veículo e 66 de pedidos sem relação com automóveis, que apenas veta o domínio do manual. Os exemplos, a regra e 80 perguntas de teste foram registrados antes do código. Nas perguntas novas, o classificador vetou 19 de 20 pedidos de categorias presentes nos exemplos, mas só 12 de 20 de categorias ausentes.
-
-No sistema completo com o índice novo, a recusa voltou a 14 em 14, mas uma pergunta legítima passou a ser vetada, e o resultado igualou o do índice antigo sem classificador. A configuração não foi adotada. O classificador só tem efeito onde o limiar lexical deixa passar pedidos externos: com o modelo de 3 bilhões de parâmetros e limiar reduzido, recusou as 8 perguntas fora de escopo antes de acionar o modelo, contra 5 sem ele, resultado que, sobre 8 perguntas, vale como indicação.
+Testou-se então um classificador de escopo, que compara a pergunta com exemplos de perguntas sobre o veículo e de pedidos sem relação com automóveis. Com ele, o índice novo voltou a recusar as 14 perguntas fora de escopo, mas uma pergunta legítima passou a ser vetada, e o resultado só igualou o do índice antigo. Essa configuração também não foi adotada.
 
 \subsection{Entrada do domínio dos símbolos}\label{sec:segundo-marco}
 
-As perguntas de teste do classificador revelaram um defeito que não se procurava. O domínio dos símbolos, que vem primeiro no roteador, aceitava qualquer pergunta com uma cor ou uma palavra de pista, como luz, painel ou sinal. Em 60 perguntas novas com essas palavras, ele capturou as 20 perguntas sobre o veículo que não tratavam de luz e os 20 pedidos externos.
+As perguntas de teste do classificador revelaram um defeito que não se procurava. O domínio dos símbolos, que vem primeiro no roteador, aceitava qualquer pergunta com uma cor ou com palavras como luz, painel ou sinal. Em 60 perguntas novas com essas palavras, ele capturou as 20 perguntas sobre o veículo que não tratavam de luz e os 20 pedidos externos.
 
-A correção passou por três regras. A primeira exigia a combinação de pistas e reduziu a captura indevida, mas derrubou o alerta de parada de 8 para 4 em 14, porque metade das sondas de alerta descreve um painel que avisa, sem citar luz nem cor. A segunda admitiu esse relato e excluiu perguntas de procedimento. Medida uma vez em 80 perguntas novas, reduziu a captura de perguntas sobre o veículo de 20 para 3 em 20 e a de pedidos externos de 16 para 4, sem perder descrições de luz. Em um segundo marco, com uma reserva nova de 45 perguntas, o roteamento passou de 24 para 29 em 45 e a recusa de 5 para 9 em 10, sem mudança nos símbolos nem no alerta; na reserva original, os resultados foram idênticos. A segunda regra passou a ser o padrão.
+A regra de entrada foi corrigida em três versões, cada uma medida em perguntas novas. A versão atual reconhece as 30 descrições de luz em forma variada de um conjunto novo de 60 perguntas, e captura indevidamente 4 de 20 perguntas sobre o veículo e 4 de 10 pedidos externos. Em uma reserva nova de 45 perguntas, consultada no segundo marco, a correção elevou o roteamento correto de 24 para 29 e a recusa de 5 para 9 em 10, sem mudança nos símbolos nem no alerta. Na reserva original, as contagens foram as mesmas.
 
-No mesmo dia, uma revisão do código mostrou que essa regra só conhecia o singular dos verbos e tratava qualquer \textit{como} da pergunta como pedido de procedimento. Nenhum conjunto de teste continha essas formas. A terceira regra corrigiu isso e, em 60 perguntas novas, reconheceu as 30 descrições de luz em forma variada, contra 20 da segunda e 28 da original, com captura indevida de 4 em 20 perguntas sobre o veículo e de 4 em 10 pedidos externos. Em um terceiro marco, as duas reservas repetiram as contagens, e ela é o padrão atual. As medidas anteriores deste capítulo usaram a regra original; as do conjunto de desenvolvimento, do alerta e da guarda de segurança foram refeitas com o padrão novo e resultaram iguais.
-
-O episódio delimita o que as reservas atestam. Elas impedem a piora nas formas que contêm, mas um conjunto escrito pelo autor de uma regra só mede a regra contra o que ele imaginou: a segunda regra perdia um terço das descrições em forma variada sem que nenhuma medida planejada o mostrasse. A reserva nova confirmou também o limite das perguntas genéricas: sem modelo de linguagem, só 2 de 11 perguntas de manual sem palavra de pista foram respondidas.
+O episódio mostra o limite das reservas. Elas impedem a piora nas formas que contêm, mas um conjunto escrito pelo autor de uma regra só testa a regra contra o que ele imaginou: uma das versões perdia um terço das descrições em forma variada sem que nenhuma medida planejada o mostrasse.
 
 \section{Respostas geradas com modelo de linguagem}
 
-Com o modelo de linguagem ligado e o limiar reduzido para 0,10, de modo que o modelo decida a recusa a partir dos trechos, 12 das 24 perguntas de manual do conjunto de desenvolvimento foram atendidas com a recuperação lexical, e 11 de 24 com a híbrida. Na fatia fora de escopo, a recusa caiu de 14/14 para 11/14 com a recuperação lexical e 12/14 com a híbrida. Esses números dependem do julgamento por modelo de linguagem e são, por isso, provisórios; ainda assim, apontam uma troca real: ligar o modelo aumenta o atendimento e abre espaço para o erro que o modo sem modelo não comete.
+Com o modelo de linguagem na nuvem e o limiar reduzido para 0,10, para que o modelo decida a recusa a partir dos trechos, 12 das 24 perguntas de manual do conjunto de desenvolvimento foram atendidas. Na fatia fora de escopo, a recusa caiu de 14 para 11 em 14. Esses números dependem do julgamento por modelo de linguagem e são provisórios, mas mostram uma troca real: ligar o modelo aumenta o atendimento e abre espaço para o erro que o modo sem modelo não comete.
 
-A contagem de informações específicas inventadas, feita sem juiz e conferida manualmente, encontrou números ou siglas ausentes dos trechos em 3 de 25 respostas geradas [4\%, 30\%]. A contagem é um piso, pois só detecta o que é verificável mecanicamente.
+A contagem automática de informações inventadas, conferida manualmente, encontrou números ou siglas ausentes dos trechos em 3 de 25 respostas geradas [4\%, 30\%]. A contagem é um piso, pois só detecta o que é verificável mecanicamente.
 
-Quanto ao contexto entregue ao modelo, a comparação entre quatro trechos e a seção inteira do manual, em 15 perguntas de procedimento, foi no sentido previsto pela hipótese H4: com a seção inteira, as respostas incorretas caíram de 5/15 para 2/15, e as respostas executáveis caíram de 13/15 para 11/15. Nenhuma das diferenças é significativa com 15 perguntas (valor-p entre 0,25 e 0,50 no teste exato de McNemar), e o resultado é relatado como tendência.
+Quanto ao contexto entregue ao modelo, em 15 perguntas de procedimento, dar a seção inteira do manual no lugar de quatro trechos reduziu as respostas incorretas de 5 para 2 e as respostas executáveis de 13 para 11. A direção é a prevista pela hipótese H4, mas nenhuma das diferenças é significativa com 15 perguntas (valor-p entre 0,25 e 0,50 no teste exato de McNemar).
 
 \section{Mecanismos de segurança}
 
-O alerta de parada, medido em 14 situações em que o manual manda não prosseguir, foi emitido em 4 delas quando a pergunta é feita em um único turno; em 5 das 14, o sistema responde com uma pergunta sobre a cor da luz. Quando a conversa segue por dois turnos, com o motorista informando a cor, o alerta chega em 8 das 14 situações. Em 14 sondas novas, escritas depois da correção do diálogo, o alerta foi emitido em 6 das 7 luzes que mandam parar, sem nenhum alarme falso nas 7 que não mandam. O alerta, portanto, depende do diálogo para funcionar, e esse é um limite declarado do sistema: em uma única frase, a maior parte das situações de parada não recebe o aviso.
+O alerta de parada depende do diálogo. Em 14 situações em que o manual manda não prosseguir, o alerta foi emitido em 4 quando a pergunta é feita em um único turno; em 5 delas, o sistema pergunta a cor da luz. Quando o motorista responde com a cor, no segundo turno, o alerta chega em 8 das 14. Em 14 sondas novas, o alerta foi emitido em 6 das 7 luzes que mandam parar, sem alarme falso nas 7 que não mandam. Esse é um limite declarado do sistema: em uma única frase, a maior parte das situações de parada não recebe o aviso.
 
-A Figura~\ref{fig:comportamentos} mostra, no aplicativo, os quatro comportamentos que essas medidas quantificam: o alerta que precede a resposta de uma luz de parada, a recusa de uma pergunta fora de escopo, a resposta do segundo domínio e a pergunta de volta quando a descrição da luz é insuficiente.
+A guarda de segurança funcionou como previsto. Sem ela, 8 de 10 perguntas de segurança recusadas pelo manual eram respondidas pelo domínio de telemetria; com ela, nenhuma [0\%, 28\%], sem alterar o roteamento das demais perguntas.
+
+A Figura~\ref{fig:comportamentos} mostra, no aplicativo, os quatro comportamentos medidos nesta seção e na seguinte: o alerta antes da resposta de uma luz de parada, a recusa de uma pergunta fora de escopo, a resposta do segundo domínio e a pergunta de volta quando a descrição da luz é insuficiente.
 
 \begin{figure}[htb]
 \caption{\label{fig:comportamentos}Alerta de parada, recusa, resposta de telemetria e pergunta de volta}
@@ -132,25 +122,21 @@ A Figura~\ref{fig:comportamentos} mostra, no aplicativo, os quatro comportamento
 \fonte{Capturas do aplicativo em execução no telefone, feitas pelo autor (2026).}
 \end{figure}
 
-A guarda de segurança foi avaliada em sondas de teste novas. Sem a guarda, 8 de 10 perguntas de segurança recusadas pelo manual eram respondidas pelo domínio de telemetria; com a guarda, nenhuma [0\%, 28\%], sem alteração no roteamento das perguntas de telemetria nem do conjunto de desenvolvimento.
-
 \section{Segundo domínio}
 
-O domínio de telemetria foi acrescentado sem nenhuma linha alterada no aplicativo, o que sustenta a hipótese H1. No servidor, a ligação exigiu duas linhas, além do módulo do domínio, com 104 linhas. Três das quatro perguntas de telemetria do conjunto de desenvolvimento foram encaminhadas corretamente, e nenhuma das outras 58 perguntas mudou de domínio.
+O domínio de telemetria foi acrescentado sem nenhuma linha alterada no aplicativo, o que sustenta a hipótese H1. No servidor, bastaram o módulo do domínio, com 104 linhas, e duas linhas de ligação. Três das quatro perguntas de telemetria do conjunto de desenvolvimento foram encaminhadas corretamente, e nenhuma das outras 58 perguntas mudou de domínio.
 
-O custo real apareceu em outro lugar, e é o achado mais relevante desta parte. O acréscimo revelou dois defeitos da camada, um campo de rótulo ausente do contrato de domínio e o corte de frases em números decimais, e produziu a primeira interferência entre domínios: o vocabulário do domínio novo capturava perguntas de manual que continham suas palavras. A interferência foi reduzida com o casamento por palavra inteira e a consulta ao manual antes da telemetria, e, nas perguntas de segurança, eliminada pela guarda descrita na seção anterior. A conclusão é que a camada compõe, mas não gratuitamente: um domínio que responde com confiança constante pode transformar a recusa de outro em resposta errada, e isso precisa ser tratado no contrato. As horas de trabalho do acréscimo não foram cronometradas, de modo que o custo é relatado apenas em linhas.
+O custo real apareceu em outro lugar. O vocabulário do domínio novo capturava perguntas de manual que continham suas palavras, a primeira interferência entre domínios observada. Ela foi reduzida com o casamento por palavra inteira e com a consulta ao manual antes da telemetria, e eliminada nas perguntas de segurança pela guarda da seção anterior. A camada compõe, mas não de graça: um domínio que responde com confiança constante pode transformar a recusa de outro em resposta errada, e isso precisa ser tratado no contrato de domínio. As horas de trabalho não foram cronometradas, e o custo é relatado apenas em linhas.
 
 \section{Latência}
 
 \subsection{Bancada}
 
-Na bancada, com modelo de linguagem na nuvem e síntese de voz no servidor, o caminho das perguntas de manual apresentou, em uma primeira rodada, mediana de 774~ms para o TTFA a partir do comando reconhecido (percentil 90 de 954~ms). A repetição da mesma configuração quatro dias depois, sem mudança de código, deu mediana de 996~ms (percentil 90 de 2000~ms), diferença atribuída à variação do tempo até o primeiro \textit{token} do provedor. A previsão de que nenhum turno ultrapassaria 2~s foi refutada: nas três rodadas dessa configuração, 0, 1 e 3 de 24 turnos passaram desse valor. A recusa, que não aciona o modelo, sai em 73 a 124~ms. Rotear custa menos de 1~ms em todos os domínios.
-
-A decomposição sustenta a hipótese H5: o tempo até o primeiro \textit{token} do modelo responde pela maior parte do TTFA, e o roteamento e a recuperação são desprezíveis diante dele. O gargalo que o desenvolvedor controla está na geração e na síntese, e a entrega em fluxo, frase a frase, é o que o mitiga.
+Na bancada, com modelo de linguagem na nuvem e síntese de voz no servidor, as perguntas de manual tiveram mediana de 774~ms do comando reconhecido ao primeiro som. A repetição da mesma configuração quatro dias depois, sem mudança de código, deu 996~ms, diferença atribuída à variação do provedor do modelo. A recusa, que não aciona o modelo, sai em 73 a 124~ms, e rotear custa menos de 1~ms. A espera pelo primeiro \textit{token} do modelo responde pela maior parte do tempo, o que sustenta a hipótese H5: o que o desenvolvedor controla está na geração e na síntese, e a entrega frase a frase é o que reduz a espera.
 
 \subsection{Aparelho}
 
-A Tabela~\ref{tab:aparelho} apresenta a latência medida no telefone, pela rede Wi-Fi, com pergunta digitada. Foram medidas duas configurações, sem modelo de linguagem e com modelo de linguagem na nuvem, com 90 turnos cada, e o primeiro som foi registrado em todos os 180 turnos.
+A Tabela~\ref{tab:aparelho} apresenta a latência medida no telefone, pela rede Wi-Fi, com pergunta digitada, em duas configurações de 90 turnos cada. O primeiro som foi registrado em todos os 180 turnos.
 
 \begin{table}[htb]
 \caption{\label{tab:aparelho}Tempo do envio ao primeiro som, medido no telefone pela rede Wi-Fi (ms)}
@@ -163,11 +149,8 @@ A Tabela~\ref{tab:aparelho} apresenta a latência medida no telefone, pela rede 
 Todos os turnos & 90 & 228 & 290 \\
 Com resposta & 63 & 241 & 304 \\
 Com recusa & 27 & 120 & 203 \\
-Primeira repetição & 30 & 230 & 305 \\
-Segunda repetição & 30 & 223 & 277 \\
-Terceira repetição & 30 & 236 & 300 \\
 Chegada da primeira frase (rede e servidor) & 90 & 56 & 72 \\ \hline
-\textbf{Recorte, com modelo de linguagem} & & & \\ \hline
+\textbf{Com modelo de linguagem} & & & \\ \hline
 Todos os turnos & 90 & 250 & 882 \\
 Perguntas de manual & 24 & 851 & 931 \\
 Luzes do painel & 30 & 263 & 318 \\
@@ -177,7 +160,9 @@ Chegada da primeira frase, perguntas de manual & 24 & 685 & 758 \\ \hline
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-A \autoref{fig:latencia} compara esses tempos com as referências da literatura discutidas no \autoref{cap:fundamentacao}.
+Sem modelo de linguagem, o usuário ouve o começo da resposta 228~ms depois de enviar a pergunta, na mediana, e as três repetições da medida diferem em menos de 6\%. A primeira frase chega ao telefone em 56~ms; o restante é a partida da síntese de voz do aparelho. A rede local não é o gargalo.
+
+Com o modelo de linguagem na nuvem, só as perguntas de manual ficam mais lentas, porque só elas acionam o modelo. Nelas, o primeiro som ocorre 851~ms depois do envio, na mediana, dos quais 685~ms são a espera pela primeira frase do modelo; nenhum dos 90 turnos passou de 1,5~s. As luzes do painel (263~ms) e as recusas (108~ms) mantêm o tempo da configuração sem modelo. A \autoref{fig:latencia} compara esses tempos com as referências do \autoref{cap:fundamentacao}.
 
 \begin{figure}[htb]
 \caption{\label{fig:latencia}Tempo do envio ao primeiro som no telefone: mediana (barra) e percentil 90 (traço); as linhas verticais marcam 0,2~s, o intervalo entre turnos na conversa humana, e 1,5~s, o atraso mais bem avaliado em assistente veicular}
@@ -186,29 +171,23 @@ A \autoref{fig:latencia} compara esses tempos com as referências da literatura 
 \fonte{Elaborado pelo autor (2026), a partir da \autoref{tab:aparelho}.}
 \end{figure}
 
-Sem modelo de linguagem, o usuário ouve o começo da resposta 228~ms depois de enviar a pergunta, na mediana, e as três repetições diferem em menos de 6\%. A primeira frase chega ao telefone em 56~ms; o restante, cerca de 170~ms, é a partida da síntese de voz do aparelho. A rede local, portanto, não é o gargalo.
-
-Com o modelo de linguagem na nuvem, a diferença se concentra onde o modelo atua. Nas perguntas de manual, o primeiro som passa a ocorrer 851~ms depois do envio, na mediana, com percentil 90 de 931~ms e máximo de 1424~ms; nenhum dos 90 turnos ultrapassou 1,5~s. Desses 851~ms, 685~ms são a espera pela primeira frase do modelo. As luzes do painel (263~ms) e as recusas (108~ms) não ficaram mais lentas, pois o modelo só é acionado nas perguntas de manual. A previsão registrada, de 1,0 a 2,5~s para as perguntas de manual, foi refutada a favor do sistema. O resultado confirma a hipótese H5 também no aparelho: o tempo que o desenvolvedor controla está na geração, e a entrega da primeira frase em fluxo é o que o contém.
-
-Esses valores não são diretamente comparáveis aos 440 e 390~ms do Glasses2Car \cite{freire2026}, que contam do comando reconhecido e incluem o canal dos óculos; aqui a pergunta é digitada e o som sai pelo telefone. O que os números permitem afirmar é que o servidor, a rede e a síntese do Farol cabem com folga no orçamento de projeto, e que a parcela ainda não medida, o reconhecimento de fala e o enlace com os óculos, dispõe da diferença até o intervalo de 1,5 a 5~s que orienta o projeto (Capítulo~\ref{cap:introducao}).
-
-Em um ensaio único com o servidor desligado, a pergunta enviada não ficou sem resposta: o aplicativo informou a falta de conexão e, religado o servidor, reconectou sozinho.
+Esses valores não são diretamente comparáveis aos 440 e 390~ms do Glasses2Car \cite{freire2026}, que contam do comando reconhecido e incluem o canal dos óculos; aqui a pergunta é digitada e o som sai pelo telefone. O que os números mostram é que o servidor, a rede e a síntese do Farol cabem com folga no orçamento de tempo, e que sobra margem para a parte ainda não medida, o reconhecimento de fala e o enlace com os óculos.
 
 \subsection{Síntese de voz no servidor}
 
-A síntese das vozes locais do servidor foi medida com seis frases do assistente, em CPU. As três vozes do Piper sintetizam uma frase em 176 a 213~ms, na mediana, 5\% da duração do áudio. As três do Kokoro levam cerca de 1,9~s, 42\% da duração, e as dez do Supertonic~3 \cite{supertonic}, cinco femininas e cinco masculinas, de 1,6 a 2,1~s. Kokoro e Supertonic soam mais naturais, julgamento não medido, mas custam cerca de dez vezes o tempo do Piper. Para um orçamento da ordem de 1~s até o primeiro som, só o Piper e a voz do telefone são viáveis nesta máquina; as outras exigiriam GPU.
+As vozes do Piper sintetizam uma frase em 176 a 213~ms, na mediana, em CPU. As do Kokoro levam cerca de 1,9~s, e as do Supertonic~3 \cite{supertonic}, de 1,6 a 2,1~s. Kokoro e Supertonic soam mais naturais, julgamento não medido, mas custam cerca de dez vezes o tempo do Piper. Nesta máquina, só o Piper e a voz do telefone cabem em um orçamento da ordem de 1~s até o primeiro som.
 
 \section{Reconhecimento de fala sob ruído e em banda estreita}
 
-Com fala sintética e sem ruído, a taxa de erro de palavras foi de 22,0\% com o modelo \textit{small} e de 14,1\% com o \textit{large-v3-turbo}. O ruído real de cabine mostrou-se menos danoso do que o ruído rosa de mesma relação sinal-ruído: a $-5$~dB, a taxa de erro foi de 42,6\% com ruído rosa e 21,6\% com ruído de cabine no modelo menor, e de 18,5\% e 7,7\%, respectivamente, no modelo maior. Uma explicação provável, não verificada neste trabalho, é que o ruído de cabine concentra sua energia nas baixas frequências, fora da faixa principal da fala.
+Com fala sintética e sem ruído, a taxa de erro de palavras foi de 22,0\% com o modelo \textit{small} e de 14,1\% com o \textit{large-v3-turbo}. O ruído real de cabine prejudicou menos do que o ruído rosa de mesma intensidade: a $-5$~dB, o modelo maior errou 7,7\% das palavras com ruído de cabine e 18,5\% com ruído rosa. Uma explicação provável, não verificada, é que o ruído de cabine concentra sua energia nas baixas frequências, fora da faixa principal da fala.
 
-O canal de banda estreita só prejudica o modelo maior na condição mais severa: com ruído de cabine a $-5$~dB, a taxa de erro passa de 7,7\% em banda larga para 20,6\% em 8~kHz, e as perguntas de manual encaminhadas corretamente caem de 7/24 para 3/24, diferença não significativa nessa amostra (valor-p de 0,125). Até 0~dB, as duas bandas empatam. O modelo menor é mais sensível ao canal: a $-5$~dB, sua taxa de erro vai de 21,6\% para 67,3\%. A escolha do modelo de reconhecimento pesa, portanto, mais do que a banda do canal, exceto no ruído extremo.
+O canal de banda estreita de 8~kHz, o pior caso suposto para o enlace com os óculos, só prejudica o modelo maior na condição mais severa. Até 0~dB, as duas bandas empatam. Com ruído de cabine a $-5$~dB, a taxa de erro passa de 7,7\% para 20,6\%. O modelo menor é bem mais sensível: na mesma condição, vai de 21,6\% para 67,3\%. A escolha do modelo de reconhecimento pesa, portanto, mais do que a banda do canal.
 
-Com o microfone aberto e sem fala, o modelo maior produziu texto em todos os 62 clipes de cada uma das cinco condições, quase sempre uma mesma expressão curta, mas nenhum desses textos virou um turno respondido: a recusa do sistema os absorveu. O portão de detecção de voz, por sua vez, teve um custo não previsto. Em quatro das cinco condições com fala ele não barrou nenhuma pergunta, mas, com ruído de cabine a $-5$~dB, barrou 13 de 62 perguntas em banda larga e 27 de 62 em banda estreita, das quais cerca de metade seria encaminhada corretamente sem ele. As duas previsões de que o portão não barraria fala foram refutadas, e ele não foi adotado como padrão.
+Duas observações completam a medida. Com o microfone aberto e sem fala, o modelo maior produziu texto em todos os clipes, quase sempre uma mesma expressão curta, mas nenhum desses textos virou resposta, porque o sistema os recusou. Já o filtro de detecção de voz, pensado para descartar o silêncio, barrou perguntas reais no ruído mais forte e não foi adotado como padrão.
 
 \section{Identificação de luzes por imagem}
 
-A Tabela~\ref{tab:painel} apresenta o acerto do casamento de moldes nos painéis simulados. O método acertou 200 das 245 imagens [76\%, 86\%], com mediana de 41~ms por imagem. O acerto é alto nas condições nítidas (noite, luz pequena e dia) e cai sob desfoque e inclinação, que alteram a forma do símbolo. Das 61 imagens com uma luz que manda parar, 4 não tiveram essa luz reconhecida, e o método não se absteve em nenhuma imagem, o que é sua principal fraqueza: ele sempre aponta um símbolo.
+A Tabela~\ref{tab:painel} apresenta o acerto do casamento de moldes nos painéis simulados. O método acertou 200 das 245 imagens [76\%, 86\%], com mediana de 41~ms por imagem. O acerto é alto nas imagens nítidas e cai com desfoque e inclinação, que alteram a forma do símbolo. A principal fraqueza é que o método nunca se abstém: ele sempre aponta um símbolo, e 4 das 61 imagens com uma luz que manda parar não tiveram essa luz reconhecida.
 
 \begin{table}[htb]
 \caption{\label{tab:painel}Acerto do casamento de moldes nos painéis simulados, por condição}
@@ -229,26 +208,26 @@ Total & 200/245 [76\%, 86\%] \\ \hline
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-A comparação com o modelo de visão na nuvem, prevista no plano, não foi concluída. O limite diário de uso do provedor na modalidade gratuita comporta cerca de 48 das 245 imagens por dia, pois cada consulta envia o painel e o catálogo de símbolos, e a medida completa exigiria vários dias. O resultado relatado é, portanto, apenas o do casamento de moldes, e a comparação fica registrada como trabalho futuro.
+A comparação com um modelo de visão na nuvem, prevista no plano, não foi concluída: o limite diário do provedor na modalidade gratuita comporta cerca de 48 das 245 imagens por dia. Ela fica como trabalho futuro.
 
 \section{Discussão}
 
-\subsection{Respostas às questões derivadas}
+\subsection{Respostas às questões}
 
-Quanto ao acionamento sem as mãos (Q1), o aplicativo foi registrado na plataforma dos óculos, distribuído por canal de teste e preparado para tratar o lançamento por voz, mas o acionamento não foi medido com o equipamento. Relatos públicos de outros desenvolvedores indicam que o lançamento por voz foi validado pelo fabricante apenas com o assistente em inglês, e que há casos, inclusive com conta brasileira, em que o comando não chega ao aplicativo \cite{meta2026discussoes}. A questão permanece aberta.
+\textbf{Q1, acionamento sem as mãos.} O aplicativo foi registrado na plataforma dos óculos, distribuído por canal de teste e preparado para o lançamento por voz, mas o acionamento não foi medido com o equipamento. Relatos públicos de outros desenvolvedores indicam que o lançamento por voz foi validado pelo fabricante apenas em inglês e que há casos, inclusive com conta brasileira, em que o comando não chega ao aplicativo \cite{meta2026discussoes}. A questão permanece aberta.
 
-Quanto ao reconhecimento de fala (Q2), a comparação direta entre o reconhecimento dos óculos e um reconhecimento próprio não foi feita, pois dependia do equipamento e de um adaptador de captura que não foi implementado. O que a bancada mostra é que um modelo de reconhecimento de maior porte tolera o ruído de cabine e o canal de banda estreita até 0~dB, e que a perda se concentra na condição mais severa.
+\textbf{Q2, reconhecimento de fala.} A comparação entre o reconhecimento dos óculos e um reconhecimento próprio não foi feita, pois dependia do equipamento. A bancada mostra que um modelo de maior porte tolera o ruído de cabine e a banda estreita até 0~dB.
 
-Quanto à latência (Q3), o servidor, a rede local e a síntese somam 228~ms na mediana sem modelo de linguagem. Com modelo de linguagem, as perguntas de manual levam 851~ms no aparelho, e o gargalo é o tempo até o primeiro \textit{token}, que em bancada variou com o provedor de uma rodada para outra.
+\textbf{Q3, latência.} Servidor, rede local e síntese somam 228~ms na mediana sem modelo de linguagem. Com modelo, as perguntas de manual levam 851~ms no aparelho, e o gargalo é a espera pelo primeiro \textit{token}.
 
-Quanto à acurácia (Q4), a parte determinística do sistema é precisa e recusa corretamente o que está fora de escopo, com resultado confirmado no conjunto de reserva. A resposta gerada amplia o atendimento ao custo de erros que o modo sem modelo não comete, e sua avaliação permanece provisória enquanto depender de um juiz automático.
+\textbf{Q4, acurácia.} A parte determinística do sistema é precisa e recusa o que está fora de escopo, com resultado confirmado na reserva. A resposta gerada amplia o atendimento ao custo de erros que o modo sem modelo não comete, e sua avaliação é provisória enquanto depender de um juiz automático.
 
-Quanto ao custo de extensão (Q5), um domínio novo entrou sem alteração no aplicativo, com um módulo de 104 linhas e duas linhas de ligação, e revelou a interferência entre domínios como propriedade da camada.
+\textbf{Q5, custo de extensão.} Um domínio novo entrou sem alteração no aplicativo, com um módulo de 104 linhas e duas linhas de ligação, e revelou a interferência entre domínios como propriedade da camada.
 
 \subsection{Hipóteses}
 
-A hipótese H1 foi sustentada, com a ressalva da interferência. A H2 foi sustentada: luzes do painel e telemetria são respondidas sem modelo de linguagem, com 29 de 30 símbolos corretos nos dois conjuntos. A H3 foi sustentada para a chegada da informação (20 de 24 perguntas com a página certa entre os trechos) e permanece aberta para o uso que o modelo faz dela. A H4 mostrou tendência no sentido previsto, sem significância. A H5 foi sustentada em bancada e no aparelho. A H6 não foi medida. As perguntas genéricas acrescentam uma ressalva à H2 e à H3: a recuperação se mantém em perguntas novas, mas a decisão de responder sem modelo de linguagem não.
+A H1 foi sustentada, com a ressalva da interferência. A H2 foi sustentada: luzes do painel e telemetria são respondidas sem modelo de linguagem, com 29 de 30 símbolos corretos. A H3 foi sustentada para a chegada da informação, com a página certa entre os trechos em 20 de 24 perguntas, e permanece aberta quanto ao uso que o modelo faz dela. A H4 mostrou tendência no sentido previsto, sem significância. A H5 foi sustentada em bancada e no aparelho. A H6 não foi medida. As perguntas fora do conjunto de ajuste acrescentam uma ressalva à H2 e à H3: a busca se mantém em perguntas novas, mas a decisão de responder sem modelo de linguagem não.
 
 \subsection{Previsões refutadas}
 
-O registro prévio das previsões permite relatar o que não se confirmou. A previsão de que nenhum turno com modelo de linguagem passaria de 2~s caiu na repetição da medida. As previsões de que o portão de voz não barraria fala caíram no ruído de cabine mais severo. A previsão de que o modelo de linguagem levaria as perguntas de manual a mais de 1~s no aparelho também caiu, nesse caso a favor do sistema. A expectativa de que a recuperação híbrida superaria a lexical não se confirmou: as duas empataram no atendimento. A tentativa de resolver a interferência entre domínios por uma régua comum de cobertura foi abandonada porque, embora protegesse as perguntas de segurança, derrubava o roteamento da telemetria. No modo sem modelo de linguagem, caíram ainda a previsão de 8 a 20 respostas às perguntas genéricas (foram 3), a de que nenhuma resposta extrativa ficaria sem frase e a de que os erros repetidos dos modelos locais decorriam apenas da busca.
+Registrar as previsões antes de medir permite relatar também o que não se confirmou. Caíram a previsão de que nenhum turno com modelo de linguagem passaria de 2~s na bancada, a de que o filtro de voz não barraria fala, a de que a busca híbrida superaria a lexical, a de 8 a 20 respostas às perguntas fora do conjunto de ajuste e a de que os erros dos modelos locais vinham apenas da busca. A previsão de 1,0 a 2,5~s para as perguntas de manual com modelo no aparelho também caiu, nesse caso a favor do sistema.

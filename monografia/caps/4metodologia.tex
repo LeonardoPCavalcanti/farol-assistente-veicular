@@ -10,7 +10,7 @@ Este capítulo descreve como o Farol foi avaliado. O trabalho segue a forma de u
 
 A questão de pesquisa desdobra-se em cinco questões derivadas, que retomam os objetivos específicos: (Q1) o acionamento sem as mãos para um usuário brasileiro e o idioma viável; (Q2) o reconhecimento de fala, pelos óculos ou por modelo próprio; (Q3) o orçamento de latência de um turno e os gargalos que o desenvolvedor controla; (Q4) a acurácia das respostas contra o gabarito e sua manutenção em outro domínio; e (Q5) o custo de acrescentar um domínio.
 
-Seis hipóteses de trabalho orientaram as medidas \cite{marconi2021}:
+As medidas foram orientadas por seis hipóteses de trabalho \cite{marconi2021}:
 \begin{itemize}
 \item H1: um domínio novo entra sem alteração no aplicativo;
 \item H2: perguntas sobre luzes do painel e sobre dados gravados podem ser respondidas sem modelo de linguagem, com erro próximo de zero;
@@ -42,7 +42,7 @@ O documento de referência é o manual do proprietário do Volkswagen Polo, ano-
 
 O gabarito tem 90 perguntas, escritas antes da implementação da recuperação, no modo como um leigo falaria. Cada pergunta traz a resposta de referência, o domínio esperado, a página canônica do manual e, quando cabe, o símbolo esperado e a expectativa de alerta. Vinte perguntas, 22\% do total, estão deliberadamente fora do escopo do manual, para medir a recusa, e doze são variações de fraseado de outras perguntas. O conjunto de desenvolvimento tem 62 perguntas (24 de manual, 20 de luzes do painel, 14 fora de escopo e 4 de telemetria), e o de reserva tem 28 (11, 10, 6 e 1, respectivamente).
 
-Além do gabarito, cinco conjuntos de sondas, com 14 a 26 perguntas cada, foram escritos para medir comportamentos específicos: o alerta de parada, o alerta em dois turnos, a guarda de segurança e a interferência entre domínios. Depois do primeiro marco, outros conjuntos foram escritos, cada um antes da medida que o usa e sem consulta aos trechos do manual: 40 perguntas genéricas sobre seções do manual alheias ao gabarito, para medir o comportamento fora das perguntas de ajuste; 80 perguntas de escopo, para o classificador de escopo; três conjuntos de 60, 80 e 60 perguntas, para a regra de entrada do domínio das luzes; e uma reserva nova de 45 perguntas, usada nos marcos seguintes.
+Além do gabarito, conjuntos menores de perguntas, chamados sondas, foram escritos para medir comportamentos específicos, como o alerta de parada, a guarda de segurança e a interferência entre domínios. Depois do primeiro marco, outros conjuntos foram escritos, cada um antes da medida que o usa e sem consulta aos trechos do manual. Os principais são 40 perguntas sobre seções do manual alheias ao gabarito, para medir o comportamento fora do ajuste, e uma reserva nova de 45 perguntas, usada nos marcos seguintes.
 
 \section{Acurácia}
 
@@ -58,7 +58,7 @@ Parte do julgamento foi feita por um modelo de linguagem atuando como juiz, prá
 
 \subsection{Resposta extrativa}
 
-A resposta extrativa, usada quando não há modelo de linguagem, foi avaliada nas 24 perguntas de manual do conjunto de desenvolvimento. A métrica automática é a cobertura da referência: a fração das palavras de conteúdo da resposta de referência do gabarito que aparecem na resposta. Ela foi calculada para a resposta extrativa, para a resposta que apenas cita a página e para as respostas congeladas do modelo de linguagem na nuvem, nas mesmas perguntas. Mediu-se também a forma das frases e se a frase escolhida vem da página canônica. Como a cobertura por palavras não distingue uma frase limpa de uma frase com defeito de diagramação, as respostas foram lidas uma a uma, e as regras de limpeza foram ajustadas a partir dessa leitura, sempre no conjunto de desenvolvimento.
+A resposta extrativa, usada quando não há modelo de linguagem, foi avaliada nas perguntas de manual do conjunto de desenvolvimento. Mediu-se se a frase escolhida vem da página do gabarito e, pela leitura de cada resposta, se ela é própria para ser falada e se responde ao que foi perguntado.
 
 \subsection{Análise estatística}
 
@@ -71,7 +71,7 @@ A \autoref{fig:sequencia} mostra a sequência temporal de um turno, da pergunta 
 \begin{figure}[htb]
 \caption{\label{fig:sequencia}Sequência temporal de um turno, da pergunta falada pelo motorista à entrega da resposta sintetizada}
 \centering
-\input{figs/tikz/sequencia-temporal}
+\resizebox{\textwidth}{!}{\input{figs/tikz/sequencia-temporal}}
 \fonte{Elaborado pelo autor (2026), no formato da sequência temporal de \citeonline{freire2026}.}
 \end{figure}
 

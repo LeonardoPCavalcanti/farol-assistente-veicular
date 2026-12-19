@@ -13,7 +13,7 @@ O Farol é composto por dois processos. O primeiro é um aplicativo Android, esc
 \begin{figure}[htb]
 \caption{\label{fig:arquitetura}Visão geral da arquitetura do Farol}
 \centering
-\input{figs/tikz/visao-geral}
+\resizebox{\textwidth}{!}{\input{figs/tikz/visao-geral}}
 \fonte{Elaborado pelo autor (2026), no formato da visão geral de \citeonline{freire2026}.}
 \end{figure}
 
@@ -25,9 +25,9 @@ O aplicativo tem como alvo o Android~16 (API~36), com versão mínima Android~12
 
 \subsection{Portas de entrada e de saída de voz}
 
-A organização interna segue a arquitetura de portas e adaptadores \cite{cockburn2005}: a lógica do turno depende de duas interfaces, e cada tecnologia de voz é um adaptador que as implementa, em linha com o padrão \textit{Adapter} \cite{gamma2000}. A porta de entrada de voz expõe as operações de ouvir, parar e cancelar, e notifica o início da fala, o nível do sinal, as transcrições parciais, o fim da fala e o texto reconhecido com sua confiança. Há dois adaptadores para ela. O primeiro usa o reconhecedor de fala do próprio Android, configurado para o português do Brasil. O segundo usa a capacidade \textit{Speech} do toolkit, na qual o reconhecimento roda nos óculos e o aplicativo recebe apenas o texto; essa capacidade segue o idioma configurado no assistente dos óculos, e o suporte ao português não é documentado. Um terceiro modo, de teste, usa o simulador de dispositivo do toolkit com o reconhecedor do telefone, o que permite exercitar todo o caminho dos óculos sem o equipamento. A captura do microfone dos óculos pelo perfil \textit{Hands-Free}, com reconhecimento próprio, foi prevista no projeto mas não implementada; o efeito desse canal de banda estreita é avaliado em bancada (Capítulo~\ref{cap:metodologia}).
+A organização interna segue a arquitetura de portas e adaptadores \cite{cockburn2005}: a lógica do turno depende de duas interfaces, e cada tecnologia de voz é um adaptador que as implementa, em linha com o padrão \textit{Adapter} \cite{gamma2000}. A porta de entrada de voz ouve o usuário e devolve o texto reconhecido com sua confiança. Há dois adaptadores para ela. O primeiro usa o reconhecedor de fala do próprio Android, em português do Brasil. O segundo usa a capacidade \textit{Speech} do toolkit, na qual o reconhecimento roda nos óculos e o aplicativo recebe apenas o texto; ela segue o idioma do assistente dos óculos, e o suporte ao português não é documentado. Um modo de teste usa o simulador de dispositivo do toolkit, o que permite exercitar o caminho dos óculos sem o equipamento. A captura do microfone dos óculos pelo perfil \textit{Hands-Free}, com reconhecimento próprio, foi prevista no projeto mas não implementada; o efeito desse canal de banda estreita é avaliado em bancada (Capítulo~\ref{cap:metodologia}).
 
-A porta de saída de voz expõe as operações de falar um texto, tocar um trecho de áudio já sintetizado e calar, e notifica quando o som começa e quando termina. Seu único adaptador mantém uma fila ordenada que aceita tanto o sintetizador de voz do aparelho quanto o áudio sintetizado pelo servidor. No servidor, a síntese é opcional e dispõe de um catálogo de seis vozes em português do Brasil, todas executadas localmente e sem rede: três do sistema Piper \cite{piper} e três do Kokoro \cite{kokoro}, selecionadas por uma única variável de configuração. Como a saída é reproduzida pelo sistema de áudio do telefone, ela segue para os alto-falantes dos óculos quando eles estão conectados por Bluetooth.
+A porta de saída de voz fala um texto ou toca um áudio já sintetizado, e avisa quando o som começa e termina. Seu adaptador mantém uma fila que aceita tanto o sintetizador do aparelho quanto o áudio vindo do servidor. No servidor, a síntese é opcional e dispõe de um catálogo de seis vozes em português do Brasil, todas executadas localmente e sem rede: três do sistema Piper \cite{piper} e três do Kokoro \cite{kokoro}, selecionadas por uma única variável de configuração. Como a saída é reproduzida pelo sistema de áudio do telefone, ela segue para os alto-falantes dos óculos quando eles estão conectados por Bluetooth.
 
 \subsection{Estados do turno}
 
@@ -50,7 +50,7 @@ A partir da versão 1.0 do toolkit, o aplicativo pode ser aberto pelo comando de
 
 \subsection{Instrumentação}
 
-O aplicativo registra, para cada turno, marcos de tempo em um relógio monotônico: o fim da fala, o instante em que o texto foi reconhecido, o envio da pergunta, a chegada da primeira frase da resposta, o primeiro som e o silêncio final. Deles saem três tempos até o primeiro som: a partir do fim da fala, que é o que o motorista percebe; a partir do comando reconhecido, usado nas medidas de bancada; e a partir do envio, que isola rede, servidor e síntese e é o único disponível quando a pergunta é digitada. O primeiro som é marcado quando o áudio começa a tocar, não quando a síntese é pedida. Os marcos vão ao servidor depois que a fala termina.
+O aplicativo registra marcos de tempo em cada turno, do fim da fala ao silêncio final. Deles saem três tempos até o primeiro som: a partir do fim da fala, que é o que o motorista percebe; a partir do comando reconhecido, usado na bancada; e a partir do envio, que isola rede, servidor e síntese e é o único disponível quando a pergunta é digitada. O primeiro som é marcado quando o áudio começa a tocar, não quando a síntese é pedida.
 
 \section{Protocolo entre o aplicativo e o servidor}
 
@@ -97,7 +97,7 @@ Há ainda uma recuperação híbrida, opcional, que combina a busca lexical com 
 
 A resposta pode ser entregue de dois modos. Sem modelo de linguagem, que é o padrão e o único modo disponível quando não há rede nem modelo local, a resposta é extrativa: o sistema fala uma ou duas frases literais do trecho recuperado, seguidas da página.
 
-Para escolher essas frases, o trecho é limpo das marcas de diagramação do documento (remissões a figuras e páginas, cabeçalhos, palavras partidas no fim da linha), dividido em frases, e só são aceitas frases inteiras, de 8 a 45 palavras, que não tragam título de seção colado nem texto de outra coluna intercalado. Entre as aceitas, escolhe-se a que contém os termos da pergunta de maior peso, e a frase seguinte é acrescentada quando o conjunto cabe em 320 caracteres. Como nada é gerado, nada pode ser inventado: o que o motorista ouve está escrito no manual, na página citada. Quando nenhuma frase atende aos critérios, o sistema apenas informa a página.
+Para escolher essas frases, o trecho é limpo das marcas de diagramação, dividido em frases, e só são aceitas frases inteiras, de 8 a 45 palavras. Entre elas, escolhe-se a que contém os termos mais importantes da pergunta, e a frase seguinte é acrescentada quando o conjunto cabe em 320 caracteres. Como nada é gerado, nada pode ser inventado: o que o motorista ouve está escrito no manual, na página citada. Quando nenhuma frase atende aos critérios, o sistema apenas informa a página.
 
 Com um modelo de linguagem, os trechos recuperados são passados ao modelo, no arranjo conhecido como geração aumentada por recuperação \cite{lewis2020}, com a instrução de responder apenas a partir deles, em no máximo duas frases curtas, sem inventar números, prazos ou procedimentos, e de recusar quando os trechos não contêm a resposta. O provedor do modelo é intercambiável: o servidor usa a interface de conversa com resposta em fluxo adotada pelos principais provedores, o que permite alternar entre um serviço na nuvem e um modelo pequeno executado localmente sem alterar o restante do sistema.
 
