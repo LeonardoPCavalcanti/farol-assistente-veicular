@@ -1,4 +1,4 @@
-# Comece aqui: rodar o Farol do zero
+# DEMO: rodar o Farol do zero
 
 Este guia parte de um computador sem nada instalado e termina com o Farol
 inteiro funcionando na sua máquina: o servidor, o console no navegador, o

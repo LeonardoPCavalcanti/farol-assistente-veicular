@@ -158,7 +158,7 @@ docker compose up -d              # Postgres opcional; senha em servidor/.env
 ```
 
 Funciona sem chave de API. Para respostas redigidas: Groq (`LLM_PROVEDOR=groq`,
-chave no `.env`) ou Ollama local. Veja `COMECE-AQUI.md`.
+chave no `.env`) ou Ollama local. Veja `DEMO.md`.
 
 **Mudou recuperação, confiança, prompt ou roteamento: `npm run avaliar` antes e
 depois, com os dois números na mensagem do commit.**

@@ -183,6 +183,9 @@ para a viagem gravada.
 
 ## Experimentar do zero
 
+O caminho rápido está abaixo. A [DEMO](DEMO.md) ensina tudo do computador
+vazio até cada parte opcional, com o que o terminal deve mostrar em cada passo.
+
 O Farol tem duas partes: o **servidor**, que roda no seu computador e sabe
 responder, e o **aplicativo**, que roda no celular e cuida da voz. Sozinho, o
 celular não responde nada, porque precisa alcançar o servidor pela mesma rede
@@ -273,7 +276,7 @@ encontra os passos em [`aplicativo/README.md`](aplicativo/README.md).
 | Ele responde "não achei isso no manual" a muita coisa | é esperado sem modelo de linguagem: veja "Limites conhecidos" |
 
 Para respostas redigidas por modelo de linguagem, na nuvem ou no próprio
-computador, e para as vozes do servidor, veja [`COMECE-AQUI.md`](COMECE-AQUI.md).
+computador, para o banco de dados e para as vozes do servidor, veja a [DEMO](DEMO.md).
 
 ## Onde está cada coisa
 
